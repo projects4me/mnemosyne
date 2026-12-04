@@ -46,12 +46,12 @@ def convention_to_json(convention: Convention) -> dict[str, JsonValue]:
         "kind": convention.kind.value,
         "support": convention.support,
         "total": convention.total,
-        "exceptions": [_exception_to_json(item) for item in convention.exceptions],
+        "exceptions": [exception_to_json(item) for item in convention.exceptions],
         "evidence": [evidence_to_json(item) for item in convention.evidence],
     }
 
 
-def _exception_to_json(exception: ConventionException) -> dict[str, JsonValue]:
+def exception_to_json(exception: ConventionException) -> dict[str, JsonValue]:
     return {
         "subject": exception.subject,
         "value": exception.value,
@@ -99,7 +99,7 @@ def convention_from_json(data: object) -> Convention:
         raise SerialisationError("convention: kind must be 'convention'")
     if _str(obj, "predicate") != CONVENTION_PREDICATE:
         raise SerialisationError("convention: predicate must be 'uses'")
-    exceptions = tuple(_exception_from_json(item) for item in _list(obj, "exceptions"))
+    exceptions = tuple(exception_from_json(item) for item in _list(obj, "exceptions"))
     evidence = _evidence_list(obj)
     return _build(
         "convention",
@@ -115,7 +115,7 @@ def convention_from_json(data: object) -> Convention:
     )
 
 
-def _exception_from_json(data: object) -> ConventionException:
+def exception_from_json(data: object) -> ConventionException:
     obj = _object(data, "convention exception")
     evidence = _evidence_list(obj)
     return _build(
