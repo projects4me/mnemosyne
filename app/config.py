@@ -26,3 +26,8 @@ class Settings(BaseSettings):
     database_url: str | None = Field(
         default=None, validation_alias=AliasChoices("MNEMOSYNE_DATABASE_URL", "DATABASE_URL")
     )
+    # Repository credential keys (decision D-004): `<key id>:<base64 32-byte key>` entries, comma separated. Keep
+    # retired keys listed until `python -m app.cli credentials rotate` has re-encrypted everything sealed with them.
+    credential_keys: SecretStr | None = None
+    # The key id new credentials are sealed with; must be one of credential_keys.
+    credential_key_id: str | None = None
