@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     gaia_client_id: str = ""
     gaia_client_secret: SecretStr = SecretStr("")
     gaia_timeout_seconds: float = Field(default=10.0, gt=0)
+    # How long an introspected caller is reused (decision D-003); never more than 30 seconds, 0 turns caching off.
+    access_cache_seconds: float = Field(default=30.0, ge=0, le=30)
 
     # SQLAlchemy URL, e.g. postgresql+psycopg://user:password@host:5432/mnemosyne; read from DATABASE_URL.
     # Treat it as a secret: never log it.
