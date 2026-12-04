@@ -1,18 +1,23 @@
-"""GET /health: liveness and the running version."""
+"""GET /health: liveness, the running version and database reachability."""
 
-from fastapi import APIRouter
+from typing import Literal
+
+from fastapi import APIRouter, Request
 from pydantic import BaseModel
 
-from app import __version__
+from app.services.health_check import HealthCheck
 
 router = APIRouter()
 
 
 class HealthResponse(BaseModel):
-    status: str
+    status: Literal["ok", "degraded"]
     version: str
+    database: Literal["ok", "unavailable", "not_configured"]
 
 
 @router.get("/health", response_model=HealthResponse)
-async def health() -> HealthResponse:
-    return HealthResponse(status="ok", version=__version__)
+def health(request: Request) -> HealthResponse:
+    health_check: HealthCheck = request.app.state.health_check
+    report = health_check.report()
+    return HealthResponse(status=report.status, version=report.version, database=report.database)
