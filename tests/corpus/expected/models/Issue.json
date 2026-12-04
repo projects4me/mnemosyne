@@ -1,0 +1,2255 @@
+[
+  {
+    "subject": "model:Issue",
+    "predicate": "table",
+    "value": {
+      "table": "issues"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 8,
+        "lineEnd": 8
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "id",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 20,
+        "lineEnd": 27
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.id",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 20,
+        "lineEnd": 27
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "subject",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 28,
+        "lineEnd": 35
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.subject",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 28,
+        "lineEnd": 35
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateCreated",
+      "type": "datetime",
+      "role": "creation_time"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 36,
+        "lineEnd": 42
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.dateCreated",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 36,
+        "lineEnd": 42
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.dateCreated",
+    "predicate": "field_role",
+    "value": {
+      "role": "creation_time"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 36,
+        "lineEnd": 42
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateModified",
+      "type": "datetime",
+      "role": "modification_time"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 43,
+        "lineEnd": 49
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.dateModified",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 43,
+        "lineEnd": 49
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.dateModified",
+    "predicate": "field_role",
+    "value": {
+      "role": "modification_time"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 43,
+        "lineEnd": 49
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "lastActivityDate",
+      "type": "datetime"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 50,
+        "lineEnd": 56
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.lastActivityDate",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 50,
+        "lineEnd": 56
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "deleted",
+      "type": "bool",
+      "role": "soft_delete"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 57,
+        "lineEnd": 66
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.deleted",
+    "predicate": "type",
+    "value": {
+      "type": "bool"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 57,
+        "lineEnd": 66
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.deleted",
+    "predicate": "field_role",
+    "value": {
+      "role": "soft_delete"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 57,
+        "lineEnd": 66
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "description",
+      "type": "text"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 67,
+        "lineEnd": 73
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.description",
+    "predicate": "type",
+    "value": {
+      "type": "text"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 67,
+        "lineEnd": 73
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUser",
+      "type": "varchar",
+      "role": "creator"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 74,
+        "lineEnd": 81
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.createdUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 74,
+        "lineEnd": 81
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.createdUser",
+    "predicate": "field_role",
+    "value": {
+      "role": "creator"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 74,
+        "lineEnd": 81
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUserName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 82,
+        "lineEnd": 89
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.createdUserName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 82,
+        "lineEnd": 89
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "owner",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 90,
+        "lineEnd": 96
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.owner",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 90,
+        "lineEnd": 96
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "assignee",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 97,
+        "lineEnd": 103
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.assignee",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 97,
+        "lineEnd": 103
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "reportedUser",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 104,
+        "lineEnd": 110
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.reportedUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 104,
+        "lineEnd": 110
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "modifiedUser",
+      "type": "varchar",
+      "role": "modifier"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 111,
+        "lineEnd": 118
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.modifiedUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 111,
+        "lineEnd": 118
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.modifiedUser",
+    "predicate": "field_role",
+    "value": {
+      "role": "modifier"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 111,
+        "lineEnd": 118
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "modifiedUserName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 119,
+        "lineEnd": 126
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.modifiedUserName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 119,
+        "lineEnd": 126
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "issueNumber",
+      "type": "int"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 127,
+        "lineEnd": 136
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.issueNumber",
+    "predicate": "type",
+    "value": {
+      "type": "int"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 127,
+        "lineEnd": 136
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "endDate",
+      "type": "date"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 137,
+        "lineEnd": 143
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.endDate",
+    "predicate": "type",
+    "value": {
+      "type": "date"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 137,
+        "lineEnd": 143
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "startDate",
+      "type": "date"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 144,
+        "lineEnd": 150
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.startDate",
+    "predicate": "type",
+    "value": {
+      "type": "date"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 144,
+        "lineEnd": 150
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "typeId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 151,
+        "lineEnd": 157
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.typeId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 151,
+        "lineEnd": 157
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "status",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 158,
+        "lineEnd": 164
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.status",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 158,
+        "lineEnd": 164
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "statusId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 165,
+        "lineEnd": 171
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.statusId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 165,
+        "lineEnd": 171
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "priority",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 172,
+        "lineEnd": 179
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.priority",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 172,
+        "lineEnd": 179
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 180,
+        "lineEnd": 186
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.projectId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 180,
+        "lineEnd": 186
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectShortcode",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 187,
+        "lineEnd": 193
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.projectShortcode",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 187,
+        "lineEnd": 193
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "milestoneId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 194,
+        "lineEnd": 200
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.milestoneId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 194,
+        "lineEnd": 200
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "parentId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 201,
+        "lineEnd": 207
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.parentId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 201,
+        "lineEnd": 207
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "conversationRoomId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 208,
+        "lineEnd": 214
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.conversationRoomId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 208,
+        "lineEnd": 214
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "isPlanned",
+      "type": "bool"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 215,
+        "lineEnd": 223
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.isPlanned",
+    "predicate": "type",
+    "value": {
+      "type": "bool"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 215,
+        "lineEnd": 223
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "isReopened",
+      "type": "bool"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 224,
+        "lineEnd": 232
+      }
+    ]
+  },
+  {
+    "subject": "field:Issue.isReopened",
+    "predicate": "type",
+    "value": {
+      "type": "bool"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 224,
+        "lineEnd": 232
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "assignedTo",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 261,
+        "lineEnd": 266
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.assignedTo",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 261,
+        "lineEnd": 266
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.assignedTo",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 261,
+        "lineEnd": 266
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "createdBy",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 267,
+        "lineEnd": 271
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.createdBy",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 267,
+        "lineEnd": 271
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.createdBy",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 267,
+        "lineEnd": 271
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "modifiedBy",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 272,
+        "lineEnd": 276
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.modifiedBy",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 272,
+        "lineEnd": 276
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.modifiedBy",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 272,
+        "lineEnd": 276
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "ownedBy",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 277,
+        "lineEnd": 281
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.ownedBy",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 277,
+        "lineEnd": 281
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.ownedBy",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 277,
+        "lineEnd": 281
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "reportedBy",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 282,
+        "lineEnd": 286
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.reportedBy",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 282,
+        "lineEnd": 286
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.reportedBy",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 282,
+        "lineEnd": 286
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "project",
+      "type": "hasOne",
+      "target": "Project"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 287,
+        "lineEnd": 291
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.project",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 287,
+        "lineEnd": 291
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.project",
+    "predicate": "target",
+    "value": {
+      "model": "Project"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 287,
+        "lineEnd": 291
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "issuemilestone",
+      "type": "hasOne",
+      "target": "Milestone"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 292,
+        "lineEnd": 296
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.issuemilestone",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 292,
+        "lineEnd": 296
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.issuemilestone",
+    "predicate": "target",
+    "value": {
+      "model": "Milestone"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 292,
+        "lineEnd": 296
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "issuetype",
+      "type": "hasOne",
+      "target": "Issuetype"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 297,
+        "lineEnd": 301
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.issuetype",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 297,
+        "lineEnd": 301
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.issuetype",
+    "predicate": "target",
+    "value": {
+      "model": "Issuetype"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 297,
+        "lineEnd": 301
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "parentissue",
+      "type": "hasOne",
+      "target": "Issue"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 302,
+        "lineEnd": 306
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.parentissue",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 302,
+        "lineEnd": 306
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.parentissue",
+    "predicate": "target",
+    "value": {
+      "model": "Issue"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 302,
+        "lineEnd": 306
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "conversationroom",
+      "type": "hasOne",
+      "target": "Conversationroom"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 307,
+        "lineEnd": 311
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.conversationroom",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 307,
+        "lineEnd": 311
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.conversationroom",
+    "predicate": "target",
+    "value": {
+      "model": "Conversationroom"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 307,
+        "lineEnd": 311
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "issuestatus",
+      "type": "hasOne",
+      "target": "Issuestatus"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 312,
+        "lineEnd": 316
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.issuestatus",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 312,
+        "lineEnd": 316
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.issuestatus",
+    "predicate": "target",
+    "value": {
+      "model": "Issuestatus"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 312,
+        "lineEnd": 316
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "outgoingLinks",
+      "type": "hasMany",
+      "target": "Issuelink"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 319,
+        "lineEnd": 324
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.outgoingLinks",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 319,
+        "lineEnd": 324
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.outgoingLinks",
+    "predicate": "target",
+    "value": {
+      "model": "Issuelink"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 319,
+        "lineEnd": 324
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "incomingLinks",
+      "type": "hasMany",
+      "target": "Issuelink"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 325,
+        "lineEnd": 330
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.incomingLinks",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 325,
+        "lineEnd": 330
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.incomingLinks",
+    "predicate": "target",
+    "value": {
+      "model": "Issuelink"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 325,
+        "lineEnd": 330
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "estimated",
+      "type": "hasMany",
+      "target": "Timelog"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 331,
+        "lineEnd": 336
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.estimated",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 331,
+        "lineEnd": 336
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.estimated",
+    "predicate": "target",
+    "value": {
+      "model": "Timelog"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 331,
+        "lineEnd": 336
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "spent",
+      "type": "hasMany",
+      "target": "Timelog"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 337,
+        "lineEnd": 342
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.spent",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 337,
+        "lineEnd": 342
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.spent",
+    "predicate": "target",
+    "value": {
+      "model": "Timelog"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 337,
+        "lineEnd": 342
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "childissues",
+      "type": "hasMany",
+      "target": "Issue"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 343,
+        "lineEnd": 347
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.childissues",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 343,
+        "lineEnd": 347
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.childissues",
+    "predicate": "target",
+    "value": {
+      "model": "Issue"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 343,
+        "lineEnd": 347
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "comments",
+      "type": "hasMany",
+      "target": "Comment"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 348,
+        "lineEnd": 353
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.comments",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 348,
+        "lineEnd": 353
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.comments",
+    "predicate": "target",
+    "value": {
+      "model": "Comment"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 348,
+        "lineEnd": 353
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "activities",
+      "type": "hasMany",
+      "target": "Activity"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 354,
+        "lineEnd": 359
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.activities",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 354,
+        "lineEnd": 359
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.activities",
+    "predicate": "target",
+    "value": {
+      "model": "Activity"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 354,
+        "lineEnd": 359
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "files",
+      "type": "hasMany",
+      "target": "Upload"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 360,
+        "lineEnd": 365
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.files",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 360,
+        "lineEnd": 365
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.files",
+    "predicate": "target",
+    "value": {
+      "model": "Upload"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 360,
+        "lineEnd": 365
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "watchers",
+      "type": "hasMany",
+      "target": "Issuewatcher"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 366,
+        "lineEnd": 370
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.watchers",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 366,
+        "lineEnd": 370
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.watchers",
+    "predicate": "target",
+    "value": {
+      "model": "Issuewatcher"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 366,
+        "lineEnd": 370
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "tagged",
+      "type": "hasMany",
+      "target": "Tagged"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 371,
+        "lineEnd": 376
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.tagged",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 371,
+        "lineEnd": 376
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.tagged",
+    "predicate": "target",
+    "value": {
+      "model": "Tagged"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 371,
+        "lineEnd": 376
+      }
+    ]
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "tag",
+      "type": "hasManyToMany",
+      "target": "Tagged"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 379,
+        "lineEnd": 387
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.tag",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasManyToMany"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 379,
+        "lineEnd": 387
+      }
+    ]
+  },
+  {
+    "subject": "relation:Issue.tag",
+    "predicate": "target",
+    "value": {
+      "model": "Tagged"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Issue.php",
+        "lineStart": 379,
+        "lineEnd": 387
+      }
+    ]
+  }
+]

@@ -1,0 +1,547 @@
+[
+  {
+    "subject": "model:Membership",
+    "predicate": "table",
+    "value": {
+      "table": "memberships"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 8,
+        "lineEnd": 8
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "id",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 10,
+        "lineEnd": 17
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.id",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 10,
+        "lineEnd": 17
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateCreated",
+      "type": "datetime",
+      "role": "creation_time"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 18,
+        "lineEnd": 23
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.dateCreated",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 18,
+        "lineEnd": 23
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.dateCreated",
+    "predicate": "field_role",
+    "value": {
+      "role": "creation_time"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 18,
+        "lineEnd": 23
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "lastActivityDate",
+      "type": "datetime"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 24,
+        "lineEnd": 30
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.lastActivityDate",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 24,
+        "lineEnd": 30
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUser",
+      "type": "varchar",
+      "role": "creator"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 31,
+        "lineEnd": 38
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.createdUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 31,
+        "lineEnd": 38
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.createdUser",
+    "predicate": "field_role",
+    "value": {
+      "role": "creator"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 31,
+        "lineEnd": 38
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUserName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 39,
+        "lineEnd": 46
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.createdUserName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 39,
+        "lineEnd": 46
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateModified",
+      "type": "datetime",
+      "role": "modification_time"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 47,
+        "lineEnd": 52
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.dateModified",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 47,
+        "lineEnd": 52
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.dateModified",
+    "predicate": "field_role",
+    "value": {
+      "role": "modification_time"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 47,
+        "lineEnd": 52
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "modifiedUser",
+      "type": "varchar",
+      "role": "modifier"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 53,
+        "lineEnd": 60
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.modifiedUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 53,
+        "lineEnd": 60
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.modifiedUser",
+    "predicate": "field_role",
+    "value": {
+      "role": "modifier"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 53,
+        "lineEnd": 60
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "modifiedUserName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 61,
+        "lineEnd": 68
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.modifiedUserName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 61,
+        "lineEnd": 68
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 69,
+        "lineEnd": 76
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.projectId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 69,
+        "lineEnd": 76
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "userId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 77,
+        "lineEnd": 83
+      }
+    ]
+  },
+  {
+    "subject": "field:Membership.userId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 77,
+        "lineEnd": 83
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "project",
+      "type": "hasOne",
+      "target": "Project"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 99,
+        "lineEnd": 103
+      }
+    ]
+  },
+  {
+    "subject": "relation:Membership.project",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 99,
+        "lineEnd": 103
+      }
+    ]
+  },
+  {
+    "subject": "relation:Membership.project",
+    "predicate": "target",
+    "value": {
+      "model": "Project"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 99,
+        "lineEnd": 103
+      }
+    ]
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "user",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 104,
+        "lineEnd": 108
+      }
+    ]
+  },
+  {
+    "subject": "relation:Membership.user",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 104,
+        "lineEnd": 108
+      }
+    ]
+  },
+  {
+    "subject": "relation:Membership.user",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Membership.php",
+        "lineStart": 104,
+        "lineEnd": 108
+      }
+    ]
+  }
+]

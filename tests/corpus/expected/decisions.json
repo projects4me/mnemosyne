@@ -1,0 +1,342 @@
+[
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-001",
+    "predicate": "title",
+    "value": {
+      "title": "Docs is independent of Wiki"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 15,
+        "lineEnd": 19
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-001",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted; consequence settled by D-009 (Wiki is dropped, nothing is migrated)"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 15,
+        "lineEnd": 19
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-002",
+    "predicate": "title",
+    "value": {
+      "title": "The Yjs state in Doccontent is the master copy"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 24,
+        "lineEnd": 28
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-002",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 24,
+        "lineEnd": 28
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-006",
+    "predicate": "title",
+    "value": {
+      "title": "Version history is a separate Docversion resource"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 60,
+        "lineEnd": 64
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-006",
+    "predicate": "status",
+    "value": {
+      "status": "Proposed"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 60,
+        "lineEnd": 64
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-009",
+    "predicate": "title",
+    "value": {
+      "title": "Wiki is dropped"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 87,
+        "lineEnd": 91
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-009",
+    "predicate": "status",
+    "value": {
+      "status": "Proposed"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 87,
+        "lineEnd": 91
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-012",
+    "predicate": "title",
+    "value": {
+      "title": "A Docassist ask may carry the person's selection as blockIds"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 114,
+        "lineEnd": 118
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/docs/decisions.md#D-012",
+    "predicate": "status",
+    "value": {
+      "status": "Proposed"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/docs/decisions.md",
+        "lineStart": 114,
+        "lineEnd": 118
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-001",
+    "predicate": "title",
+    "value": {
+      "title": "Split policy from persistence"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 24,
+        "lineEnd": 28
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-001",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 24,
+        "lineEnd": 28
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-003",
+    "predicate": "title",
+    "value": {
+      "title": "Permission model loads effective rows only"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 42,
+        "lineEnd": 46
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-003",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 42,
+        "lineEnd": 46
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-010",
+    "predicate": "title",
+    "value": {
+      "title": "Binary permission flags with legacy normalization"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 54,
+        "lineEnd": 58
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-010",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 54,
+        "lineEnd": 58
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-011",
+    "predicate": "title",
+    "value": {
+      "title": "Catalog defaults materialize at role create; missing rows follow live mode"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 63,
+        "lineEnd": 67
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-011",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 63,
+        "lineEnd": 67
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-013",
+    "predicate": "title",
+    "value": {
+      "title": "Action mapping for REST verbs"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 80,
+        "lineEnd": 84
+      }
+    ]
+  },
+  {
+    "subject": "decision:docs/architecture/rbac/decisions.md#D-013",
+    "predicate": "status",
+    "value": {
+      "status": "Accepted"
+    },
+    "kind": "decision",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "docs/architecture/rbac/decisions.md",
+        "lineStart": 80,
+        "lineEnd": 84
+      }
+    ]
+  }
+]

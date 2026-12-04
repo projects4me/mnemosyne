@@ -1,0 +1,83 @@
+{
+  "path": "db/manual/workspaces_default.sql",
+  "commit": "e9288af005664c0a79dc68270d298031db164af5",
+  "tables": [
+    {
+      "table": "agents",
+      "columns": [
+        "deleted",
+        "workspaceId"
+      ]
+    },
+    {
+      "table": "memberships",
+      "columns": [
+        "createdUser",
+        "createdUserName",
+        "dateCreated",
+        "dateModified",
+        "id",
+        "modifiedUser",
+        "modifiedUserName",
+        "projectId",
+        "userId"
+      ]
+    },
+    {
+      "table": "projects",
+      "columns": [
+        "dateCreated",
+        "deleted",
+        "id",
+        "shortCode",
+        "workspaceId",
+        "workspaceJoinedAt"
+      ]
+    },
+    {
+      "table": "skills",
+      "columns": [
+        "deleted",
+        "workspaceId"
+      ]
+    },
+    {
+      "table": "tool_servers",
+      "columns": [
+        "deleted",
+        "workspaceId"
+      ]
+    },
+    {
+      "table": "users",
+      "columns": [
+        "dateCreated",
+        "id"
+      ]
+    },
+    {
+      "table": "workflows",
+      "columns": [
+        "deleted",
+        "workspaceId"
+      ]
+    },
+    {
+      "table": "workspaces",
+      "columns": [
+        "createdUser",
+        "createdUserName",
+        "dateCreated",
+        "dateModified",
+        "deleted",
+        "description",
+        "id",
+        "managerId",
+        "modifiedUser",
+        "modifiedUserName",
+        "name",
+        "shortCode"
+      ]
+    }
+  ]
+}
