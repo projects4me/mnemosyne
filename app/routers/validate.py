@@ -2,13 +2,14 @@
 
 from typing import Literal
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, FastAPI, Request
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.routers.caller import CurrentCaller
 from app.routers.errors import ApiError
 from app.routers.models import CamelModel, EvidenceModel, IndexModel, index_model
 from app.serialisation.contract_json import evidence_to_json
+from app.services.access import Caller
 from app.services.facts_service import InvalidSubject
 from app.services.validate_service import DraftTooLarge, ValidateAnswer, ValidateService, Violation
 
@@ -77,16 +78,23 @@ def _response(answer: ValidateAnswer) -> ValidateResponse:
     )
 
 
-@router.post("/validate", response_model=ValidateResponse, response_model_by_alias=True)
-def post_validate(request: Request, caller: CurrentCaller, body: ValidateRequest) -> ValidateResponse:
-    service: ValidateService | None = request.app.state.validate_service
+def answer_validate(
+    app: FastAPI, caller: Caller, draft: str, subject: str | None, repository: str | None
+) -> ValidateResponse:
+    """The validate use case as the contract answers it, shared by REST and MCP; failures are `ApiError`s."""
+    service: ValidateService | None = app.state.validate_service
     if service is None:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.")
     try:
-        return _response(service.validate(caller, body.draft, body.subject, body.repository))
+        return _response(service.validate(caller, draft, subject, repository))
     except DraftTooLarge as error:
         raise ApiError(413, "draft_too_large", str(error)) from None
     except InvalidSubject as error:
         raise ApiError(400, "invalid_request", str(error)) from None
     except SQLAlchemyError:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.") from None
+
+
+@router.post("/validate", response_model=ValidateResponse, response_model_by_alias=True)
+def post_validate(request: Request, caller: CurrentCaller, body: ValidateRequest) -> ValidateResponse:
+    return answer_validate(request.app, caller, body.draft, body.subject, body.repository)
