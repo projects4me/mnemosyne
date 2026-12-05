@@ -13,11 +13,11 @@ from typing import Protocol
 
 from app.domain.conventions import Convention
 from app.domain.facts import Fact, Kind
-from app.repositories.fact_store import Build
 from app.services.access import Caller, RegistryReader, visible_repository_ids
+from app.services.index_freshness import IndexInfo, IndexSource, describe_index
 
 
-class FactsView(Protocol):
+class FactsView(IndexSource, Protocol):
     """Everything the use case reads, from one consistent view of the index (the SQL one is a transaction)."""
 
     @property
@@ -26,12 +26,6 @@ class FactsView(Protocol):
     def facts_about(self, subject: str, repository_ids: Collection[str]) -> list[Fact]: ...
 
     def conventions_of(self, repository_ids: Collection[str]) -> list[Convention]: ...
-
-    def latest_successful_builds(self, repository_ids: Collection[str]) -> dict[str, Build]: ...
-
-    def repositories_with_failed_last_build(self, repository_ids: Collection[str]) -> frozenset[str]: ...
-
-    def repositories_with_pending(self, repository_ids: Collection[str]) -> frozenset[str]: ...
 
 
 FactsViewOpener = Callable[[], AbstractContextManager[FactsView]]
@@ -44,26 +38,6 @@ class InvalidSubject(ValueError):
 class FactsStatus(StrEnum):
     OK = "ok"
     NOT_FOUND = "not_found"
-
-
-class StaleReason(StrEnum):
-    SOURCE_CHANGED = "source_changed"
-    INDEX_OLD = "index_old"
-    BUILD_FAILED = "build_failed"
-
-
-@dataclass(frozen=True)
-class IndexInfo:
-    """When and at which commit one repository was indexed, and whether that may be out of date."""
-
-    repository: str
-    indexed_at: datetime
-    indexed_commit: str
-    reasons: tuple[StaleReason, ...]
-
-    @property
-    def stale(self) -> bool:
-        return bool(self.reasons)
 
 
 @dataclass(frozen=True)
@@ -118,22 +92,6 @@ class FactsService:
             found = view.facts_about(normalised, indexed)
             is_model = normalised.startswith(f"{Kind.MODEL.value}:")
             applicable = view.conventions_of(indexed) if is_model else []
-            failed = view.repositories_with_failed_last_build(indexed)
-            pending = view.repositories_with_pending(indexed)
-        index = tuple(
-            self._index_info(builds[repository_id], repository_id in pending, repository_id in failed, now)
-            for repository_id in indexed
-        )
+            index = describe_index(view, builds, self._stale_after, now)
         status = FactsStatus.OK if found else FactsStatus.NOT_FOUND
         return FactsAnswer(normalised, status, tuple(found), tuple(applicable), index)
-
-    def _index_info(self, build: Build, source_changed: bool, build_failed: bool, now: datetime) -> IndexInfo:
-        indexed_at = build.finished_at or build.started_at
-        reasons: list[StaleReason] = []
-        if source_changed:
-            reasons.append(StaleReason.SOURCE_CHANGED)
-        if now - indexed_at > self._stale_after:
-            reasons.append(StaleReason.INDEX_OLD)
-        if build_failed:
-            reasons.append(StaleReason.BUILD_FAILED)
-        return IndexInfo(build.repository_id, indexed_at, build.to_commit, tuple(reasons))

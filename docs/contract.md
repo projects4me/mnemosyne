@@ -45,9 +45,10 @@ illustrative, not measured from Gaia.
 
 | Status | `error.code` | When |
 |--------|--------------|------|
-| 400 | `invalid_request` | Missing or malformed parameter or body (e.g. no `subject`, a draft without `fields`) |
+| 400 | `invalid_request` | Missing or malformed parameter or body (e.g. no `subject`, a body without `draft`) |
 | 401 | `invalid_token` | No bearer token, or Gaia reports it inactive (missing, expired, revoked) |
 | 403 | `forbidden` | Active token that may not call Mnemosyne at all (a service token of another kind) |
+| 413 | `draft_too_large` | The `validate` draft is longer than the limit |
 | 503 | `gaia_unavailable` | Gaia could not be reached to introspect the token or read repositories; never unfiltered facts (D-003) |
 | 503 | `index_unavailable` | The index (Postgres) is not configured or cannot be read |
 
@@ -170,31 +171,32 @@ Response: the facts about the subject, and the conventions that apply to subject
 
 ## POST /validate
 
-Checks a draft (what Clio is about to suggest) against the facts and conventions. v1 checks fields: field roles
-(D-008) and, for an existing subject, field names and types that contradict its facts.
+Checks a draft (what Clio is about to suggest) against the conventions. v1 checks field roles (D-008): a field name
+written in the draft that is a lexicon variant of a role whose convention uses another name.
 
 ### Request
 
 ```json
 {
   "repository": "8f1c…-gaia",
-  "draft": {
-    "subject": "model:Contact",
-    "fields": [
-      { "name": "id", "type": "uuid" },
-      { "name": "name", "type": "string" },
-      { "name": "isDeleted", "type": "boolean" },
-      { "name": "createdAt", "type": "datetime" }
-    ]
-  }
+  "subject": "model:Contact",
+  "draft": "| Field | Type |
+|---|---|
+| `isDeleted` | boolean |
+| `createdAt` | datetime |
+"
 }
 ```
 
 | Key | Required | Meaning |
 |-----|----------|---------|
+| `draft` | yes | The suggestion as markdown or HTML text; at most `MNEMOSYNE_MAX_DRAFT_CHARS` characters (default 100000), longer is `413 draft_too_large` |
+| `subject` | no | The subject the draft describes; it need not exist yet. Only decides `status` |
 | `repository` | no | As in `GET /facts` |
-| `draft.subject` | yes | The subject the draft describes; it need not exist yet |
-| `draft.fields` | yes | `name` required, `type` optional |
+
+Only names written as names are checked: table cells holding one identifier, code spans (`` `x` ``, `<code>`) and
+code blocks (fenced, `<pre>`). Words in prose are never flagged. Each violation carries the `position` of the name
+in the draft (`offset` from 0, `line` and `column` from 1, counted in Unicode code points; the length limit applies to the parsed text, not the raw body). In HTML, a `td`/`th` counts only when it holds a single identifier; `code` and `pre` count every name.
 
 ### Response: violations found
 
@@ -205,7 +207,8 @@ Checks a draft (what Clio is about to suggest) against the facts and conventions
   "valid": false,
   "violations": [
     {
-      "field": "isDeleted",
+      "identifier": "isDeleted",
+      "position": { "offset": 30, "line": 3, "column": 4 },
       "rule": "field_role_name",
       "role": "soft_delete",
       "expected": "deleted",
@@ -218,7 +221,8 @@ Checks a draft (what Clio is about to suggest) against the facts and conventions
       ]
     },
     {
-      "field": "createdAt",
+      "identifier": "createdAt",
+      "position": { "offset": 56, "line": 4, "column": 4 },
       "rule": "field_role_name",
       "role": "creation_time",
       "expected": "dateCreated",
@@ -295,24 +299,9 @@ Input schema:
 {
   "type": "object",
   "properties": {
-    "repository": { "type": "string" },
-    "draft": {
-      "type": "object",
-      "properties": {
-        "subject": { "type": "string" },
-        "fields": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": { "name": { "type": "string" }, "type": { "type": "string" } },
-            "required": ["name"],
-            "additionalProperties": false
-          }
-        }
-      },
-      "required": ["subject", "fields"],
-      "additionalProperties": false
-    }
+    "draft": { "type": "string", "description": "The suggestion as markdown or HTML text" },
+    "subject": { "type": "string", "description": "The subject the draft describes, if any" },
+    "repository": { "type": "string", "description": "Gaia Repository id; omit for every repository you can see" }
   },
   "required": ["draft"],
   "additionalProperties": false
