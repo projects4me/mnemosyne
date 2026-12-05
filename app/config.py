@@ -25,6 +25,14 @@ class Settings(BaseSettings):
     gaia_client_id: str = ""
     gaia_client_secret: SecretStr = SecretStr("")
     gaia_timeout_seconds: float = Field(default=10.0, gt=0)
+    # Enrollment (decision D-009): without a fixed client id and secret, Mnemosyne enrolls itself with Gaia and keeps
+    # the credential in MNEMOSYNE_DATA_DIR, sealed with the credential keys. The single-use enrollment token (Gaia
+    # D-070) skips the admin approval; without it an admin approves the logged user code in Settings > Services.
+    gaia_enroll: bool = True
+    gaia_enrollment_token: SecretStr | None = None
+    gaia_service_name: str = "Mnemosyne"
+    gaia_enroll_poll_seconds: float = Field(default=5.0, gt=0)
+    gaia_enroll_retry_seconds: float = Field(default=30.0, gt=0)
     # How long an introspected caller is reused (decision D-003); never more than 30 seconds, 0 turns caching off.
     access_cache_seconds: float = Field(default=30.0, ge=0, le=30)
 
