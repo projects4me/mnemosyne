@@ -1,0 +1,2 @@
+# Malformed inputs are kept byte-exact (one is not valid UTF-8).
+* -text
