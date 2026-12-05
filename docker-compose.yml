@@ -1,0 +1,66 @@
+# Local development: `docker compose up -d --build` starts Mnemosyne and its own pgvector Postgres.
+# Not for the test suite (docker-compose.test.yml) and not a deployment. No host ports are published: reach the
+# service as mnemosyne-dev:8000 over the shared network (the stack's proxy does). Settings come from the environment
+# (MNEMOSYNE_*, see .env.example); the Postgres password below is a local-only development default.
+services:
+  mnemosyne:
+    container_name: mnemosyne-dev
+    build:
+      context: .
+      target: serve
+    depends_on:
+      mnemosyne-db:
+        condition: service_healthy
+    environment:
+      MNEMOSYNE_LOG_LEVEL: ${MNEMOSYNE_LOG_LEVEL:-info}
+      MNEMOSYNE_DATABASE_URL: ${MNEMOSYNE_DATABASE_URL:-postgresql+psycopg://postgres:postgres@mnemosyne-db:5432/mnemosyne}
+      MNEMOSYNE_DATA_DIR: ${MNEMOSYNE_DATA_DIR:-/data}
+      MNEMOSYNE_GAIA_URL: ${MNEMOSYNE_GAIA_URL:-}
+      MNEMOSYNE_GAIA_CLIENT_ID: ${MNEMOSYNE_GAIA_CLIENT_ID:-}
+      MNEMOSYNE_GAIA_CLIENT_SECRET: ${MNEMOSYNE_GAIA_CLIENT_SECRET:-}
+      MNEMOSYNE_GAIA_TIMEOUT_SECONDS: ${MNEMOSYNE_GAIA_TIMEOUT_SECONDS:-10}
+      MNEMOSYNE_ACCESS_CACHE_SECONDS: ${MNEMOSYNE_ACCESS_CACHE_SECONDS:-30}
+      MNEMOSYNE_CREDENTIAL_KEYS: ${MNEMOSYNE_CREDENTIAL_KEYS:-}
+      MNEMOSYNE_CREDENTIAL_KEY_ID: ${MNEMOSYNE_CREDENTIAL_KEY_ID:-}
+      MNEMOSYNE_GIT_TIMEOUT_SECONDS: ${MNEMOSYNE_GIT_TIMEOUT_SECONDS:-300}
+      MNEMOSYNE_CONVENTION_MIN_SUPPORT: ${MNEMOSYNE_CONVENTION_MIN_SUPPORT:-0.5}
+      MNEMOSYNE_PARSER_GLOBS: ${MNEMOSYNE_PARSER_GLOBS:-{}}
+      MNEMOSYNE_POLL_SECONDS: ${MNEMOSYNE_POLL_SECONDS:-300}
+      MNEMOSYNE_BUILD_AT: ${MNEMOSYNE_BUILD_AT:-02:00}
+      MNEMOSYNE_STALE_AFTER_HOURS: ${MNEMOSYNE_STALE_AFTER_HOURS:-36}
+      MNEMOSYNE_MAX_DRAFT_CHARS: ${MNEMOSYNE_MAX_DRAFT_CHARS:-100000}
+    volumes:
+      - mnemosyne-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    restart: unless-stopped
+    networks: [stack]
+
+  mnemosyne-db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mnemosyne
+    volumes:
+      - mnemosyne-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mnemosyne"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+    networks: [stack]
+
+volumes:
+  mnemosyne-data:
+  mnemosyne-db-data:
+
+# The caller's network (p4m's is `backend`); set MNEMOSYNE_NETWORK to join another. It must already exist.
+networks:
+  stack:
+    external: true
+    name: ${MNEMOSYNE_NETWORK:-backend}

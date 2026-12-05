@@ -34,6 +34,14 @@ The first consumer is Clio, the doc agent in Ares.
 - `GET /health` returns `{"status": "ok", "version": "<version>"}`.
 
 ## Running it locally
+With Docker (starts Mnemosyne and its own pgvector Postgres, migrated on start; data survives restarts in named volumes):
+`docker compose up -d --build`. No host ports are published: the service is `mnemosyne-dev:8000` on the external network
+`backend` (the one p4m uses; set `MNEMOSYNE_NETWORK` to join another, it must already exist), so the stack's proxy
+reaches it there. Every `MNEMOSYNE_*` setting is passed through from the environment (see `.env.example`); set the Gaia
+and credential-key ones in your shell or a compose `.env` file. Check: `docker compose ps` shows both healthy.
+
+The manual way:
+
 1. Start your own Postgres with pgvector (image `pgvector/pgvector:pg16`, port 5432 published; the test compose file is
    not for local runs, its network is internal), create a database and set `MNEMOSYNE_DATABASE_URL` to it.
 2. Migrate: `alembic upgrade head`.
