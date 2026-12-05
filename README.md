@@ -32,3 +32,27 @@ The first consumer is Clio, the doc agent in Ares.
   `docker compose -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from tests`.
 - Configuration: environment variables with the `MNEMOSYNE_` prefix; see `.env.example`.
 - `GET /health` returns `{"status": "ok", "version": "<version>"}`.
+
+## Running it locally
+1. Start your own Postgres with pgvector (image `pgvector/pgvector:pg16`, port 5432 published; the test compose file is
+   not for local runs, its network is internal), create a database and set `MNEMOSYNE_DATABASE_URL` to it.
+2. Migrate: `alembic upgrade head`.
+3. Generate a credential key (see `.env.example`), set `MNEMOSYNE_CREDENTIAL_KEYS` and `MNEMOSYNE_CREDENTIAL_KEY_ID`.
+4. Set `MNEMOSYNE_GAIA_URL`, `MNEMOSYNE_GAIA_CLIENT_ID` and `MNEMOSYNE_GAIA_CLIENT_SECRET`. With these, the database and
+   the keys all set, the app runs the scheduler: registry sync and poll every `MNEMOSYNE_POLL_SECONDS`, an incremental
+   build at `MNEMOSYNE_BUILD_AT` (and a full one when a poll asks for it).
+5. Store a repository's credential (secret on stdin only): `python -m app.cli credentials set <repositoryId> < secret.txt`.
+6. Serve: `python -m app`. Ask with a Gaia token: `GET /facts?subject=Contact`, `POST /validate`, or the MCP tools at `/mcp`.
+
+## Acceptance scenario (v1)
+`tests/acceptance/test_v1.py` runs it with everything real except Gaia (a fake gateway):
+1. A temporary git repository holding the frozen Gaia corpus (`tests/corpus`) is registered in the fake Gaia; its
+   credential is set through the CLI.
+2. One registry sync, one poll and one build run through the scheduler's jobs.
+3. Over REST and MCP (same answers), `facts(Contacts)` is `not_found` but returns the model conventions `deleted`,
+   `dateCreated` and `createdUser` with their support counts (58, 66, 59 of 87) and source files.
+4. `validate` flags a draft that uses `isDeleted` and `createdAt`.
+5. A caller from another project gets no facts, conventions or index, and `valid: null` from `validate`.
+6. A commit that changes a metadata file makes the answer stale with `source_changed` until the next build.
+
+`dev-tools/ai/ai test mnemosyne` (from the Pr4M workspace) runs the whole suite, including it; for this scenario alone use `pytest tests/acceptance` with `DATABASE_URL` set.
