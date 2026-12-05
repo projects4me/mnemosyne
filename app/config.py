@@ -1,5 +1,6 @@
 """Settings read from the environment (prefix MNEMOSYNE_); never hard-code configuration."""
 
+from datetime import time
 from pathlib import Path
 from typing import Literal
 
@@ -39,6 +40,11 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     # How long one git command (a fetch, a diff) may run before it is stopped.
     git_timeout_seconds: float = Field(default=300.0, gt=0)
+
+    # The scheduler inside the service (off unless the Gaia, database and credential settings are all present):
+    # seconds between registry syncs and polls, and the UTC time of day of the nightly incremental build.
+    poll_seconds: float = Field(default=300.0, gt=0)
+    build_at: time = time(2, 0)
 
     # The share of a repository's subjects that must follow a convention before it is emitted (decision D-008).
     convention_min_support: float = Field(default=0.5, gt=0, le=1)
