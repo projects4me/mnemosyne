@@ -1,0 +1,31 @@
+{
+  "soft_delete": {
+    "variants": ["deleted", "isDeleted", "is_deleted", "deletedAt", "deleted_at", "deletedOn", "deleted_on"],
+    "behaviours": ["softDeleteBehavior"]
+  },
+  "creation_time": {
+    "variants": ["dateCreated", "createdAt", "created_at", "creationDate", "createdOn", "created_on", "date_created"],
+    "behaviours": ["dateCreatedBehavior"]
+  },
+  "creator": {
+    "variants": ["createdUser", "createdBy", "created_by", "creatorId", "creator_id", "created_user"],
+    "behaviours": ["createdUserBehavior"]
+  },
+  "modification_time": {
+    "variants": [
+      "dateModified",
+      "modifiedAt",
+      "modified_at",
+      "updatedAt",
+      "updated_at",
+      "modificationDate",
+      "lastModified",
+      "date_modified"
+    ],
+    "behaviours": ["dateModifiedBehavior"]
+  },
+  "modifier": {
+    "variants": ["modifiedUser", "modifiedBy", "modified_by", "updatedBy", "updated_by", "modified_user"],
+    "behaviours": ["modifiedUserBehavior"]
+  }
+}

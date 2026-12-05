@@ -65,6 +65,9 @@ class ModelMetadata:
     relationships: tuple[RelationshipMetadata, ...]
     acl_group: bool | None
     lines: Lines
+    # From `$models[...]` to the end of `fields` (the whole declaration when there is no `fields`): what shows
+    # that the model lacks a field.
+    declaration: Lines
 
 
 @dataclass(frozen=True)
@@ -113,6 +116,7 @@ class _ModelReader:
         elif table_name is None:
             self._note(table.line_start, "'tableName' is not a string")
         acl = self.body.get("acl")
+        fields = self.body.entry("fields")
         return ModelMetadata(
             name=self.name,
             table_name=table_name,
@@ -123,6 +127,7 @@ class _ModelReader:
             relationships=self._relationships(),
             acl_group=_bool(acl.get("group")) if isinstance(acl, PhpArray) else None,
             lines=lines,
+            declaration=lines if fields is None else Lines(lines.start, fields.line_end),
         )
 
     def _section(self, key: str, required: bool) -> PhpArray | None:
