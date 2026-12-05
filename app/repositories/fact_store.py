@@ -16,8 +16,9 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.domain.conventions import Convention, ConventionException
 from app.domain.facts import Evidence, Fact, Kind
+from app.parsers.base import Diagnostic
 from app.repositories.credential_store import require_repository_id
-from app.repositories.fact_tables import builds, conventions, facts, source_files
+from app.repositories.fact_tables import build_diagnostics, builds, conventions, facts, source_files
 from app.serialisation.contract_json import (
     SerialisationError,
     evidence_from_json,
@@ -108,6 +109,26 @@ class FactStore:
             delete(source_files).where(source_files.c.repository_id == repository_id, source_files.c.path == path)
         )
         return result.rowcount > 0
+
+    def delete_repository_files(self, repository_id: str) -> int:
+        """Removes every file of the repository and their facts (a full rebuild starts from nothing); returns how
+        many files were removed."""
+        require_repository_id(repository_id)
+        result = self._connection.execute(delete(source_files).where(source_files.c.repository_id == repository_id))
+        return result.rowcount
+
+    def advance_commit(self, repository_id: str, commit: str) -> None:
+        """Points every indexed file of the repository at `commit`.
+
+        For the files an incremental build did not touch: they are byte-equal at `commit`, so their facts and
+        evidence lines hold there too, and the store reads as a full rebuild at `commit` would.
+        """
+        require_repository_id(repository_id)
+        self._connection.execute(
+            update(source_files)
+            .where(source_files.c.repository_id == repository_id, source_files.c.commit != commit)
+            .values(commit=commit)
+        )
 
     def file_hashes(self, repository_id: str) -> dict[str, str]:
         """Path to content hash of every indexed file of the repository, for deciding what changed."""
@@ -222,6 +243,26 @@ class FactStore:
         )
         if result.rowcount == 0:
             raise ValueError(f"build {build_id} is not a running build")
+
+    def record_diagnostics(self, build_id: int, diagnostics: Sequence[Diagnostic]) -> None:
+        """Keeps what the parsers could not read during a build, under that build."""
+        if diagnostics:
+            self._connection.execute(
+                insert(build_diagnostics),
+                [
+                    {"build_id": build_id, "path": item.path, "line": item.line, "message": item.message}
+                    for item in diagnostics
+                ],
+            )
+
+    def diagnostics_of(self, build_id: int) -> list[Diagnostic]:
+        """The diagnostics recorded for a build, in the order they were recorded."""
+        rows = self._connection.execute(
+            select(build_diagnostics.c.path, build_diagnostics.c.line, build_diagnostics.c.message)
+            .where(build_diagnostics.c.build_id == build_id)
+            .order_by(build_diagnostics.c.id)
+        )
+        return [Diagnostic(row.path, row.line, row.message) for row in rows]
 
     def latest_successful_builds(self, repository_ids: Collection[str]) -> dict[str, Build]:
         """The most recently finished successful build of each given repository that has one."""

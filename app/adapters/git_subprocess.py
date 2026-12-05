@@ -111,6 +111,22 @@ class SubprocessGitGateway:
         _require_commit(commit)
         return self._run(["--git-dir", mirror, "cat-file", "blob", f"{commit}:{path}"], "cat-file").stdout
 
+    def read_files(self, repository_id: str, commit: str, paths: Sequence[str]) -> dict[str, bytes]:
+        """The contents of `paths` at `commit` from one `git cat-file --batch`; a path git cannot take on a request
+        line (one with a newline) is read on its own."""
+        mirror = str(self._existing_mirror(repository_id))
+        _require_commit(commit)
+        batched = [path for path in dict.fromkeys(paths) if "\n" not in path and "\r" not in path]
+        contents: dict[str, bytes] = {}
+        if batched:
+            request = "".join(f"{commit}:{path}\n" for path in batched).encode()
+            result = self._run(["--git-dir", mirror, "cat-file", "--batch"], "cat-file", stdin=request)
+            contents.update(parse_batch(result.stdout, batched))
+        for path in paths:
+            if path not in contents:
+                contents[path] = self.show(repository_id, commit, path)
+        return contents
+
     def list_files(self, repository_id: str, commit: str) -> list[str]:
         mirror = str(self._existing_mirror(repository_id))
         _require_commit(commit)
@@ -162,14 +178,19 @@ class SubprocessGitGateway:
         return environment
 
     def _run(
-        self, args: Sequence[str], what: str, check: bool = True, secret: Secret | None = None
+        self,
+        args: Sequence[str],
+        what: str,
+        check: bool = True,
+        secret: Secret | None = None,
+        stdin: bytes | None = None,
     ) -> "subprocess.CompletedProcess[bytes]":
         options: Mapping[str, Any] = {
             "capture_output": True,
             "env": self._environment(secret),
             "timeout": self._timeout,
-            "stdin": subprocess.DEVNULL,
             "check": False,
+            **({"stdin": subprocess.DEVNULL} if stdin is None else {"input": stdin}),
         }
         try:
             result = self._runner([self._git, *args], **options)
@@ -193,6 +214,27 @@ def parse_name_status(output: bytes) -> list[FileChange]:
         return _parse_tokens(tokens)
     except IndexError:
         raise GitError("git diff returned output that could not be parsed") from None
+
+
+def parse_batch(output: bytes, paths: Sequence[str]) -> dict[str, bytes]:
+    """Parses `git cat-file --batch` output for `paths`, asked in that order: per object a `<id> <type> <size>`
+    line, the content and a newline; `<request> missing` when the path is not in the commit."""
+    contents: dict[str, bytes] = {}
+    position = 0
+    for path in paths:
+        end = output.find(b"\n", position)
+        if end < 0:
+            raise GitError("git cat-file returned output that could not be parsed")
+        header = output[position:end].split(b" ")
+        position = end + 1
+        if len(header) != 3 or header[1] != b"blob" or not header[2].isdigit():
+            raise GitError(f"{path!r} is not a file in the commit")
+        size = int(header[2])
+        if len(output) < position + size + 1:
+            raise GitError("git cat-file returned output that could not be parsed")
+        contents[path] = output[position : position + size]
+        position += size + 1
+    return contents
 
 
 def _parse_tokens(tokens: list[str]) -> list[FileChange]:

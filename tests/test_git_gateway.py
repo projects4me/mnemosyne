@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from app.adapters.git_gateway import GitError
-from app.adapters.git_subprocess import ASKPASS_SCRIPT, SubprocessGitGateway, parse_name_status
+from app.adapters.git_subprocess import ASKPASS_SCRIPT, SubprocessGitGateway, parse_batch, parse_name_status
 from app.config import Settings
 from app.domain.journal import ChangeStatus, FileChange
 from app.factories.git import build_git_gateway
@@ -133,6 +133,46 @@ def test_reads_need_a_fetched_mirror_and_full_commit_ids(gateway: SubprocessGitG
         gateway.show("r1", head, "missing.txt")
     with pytest.raises(GitError, match="repository id is required"):
         gateway.fetch(" ", origin.url, "main", None)
+
+
+def test_read_files_returns_every_path_from_one_batch(tmp_path: Path, origin: Origin) -> None:
+    odd = "line\nbreak.txt"
+    origin.write("docs/b c.md", "spaces\n")
+    (origin.path / "bin.dat").write_bytes(b"\x00\xff\n\n")
+    origin.write(odd, "odd name\n")
+    origin.commit("more")
+    runner = RecordingRunner()
+    gateway = SubprocessGitGateway(tmp_path / "data", runner=runner)
+    head = gateway.fetch("r1", origin.url, "main", None)
+
+    contents = gateway.read_files("r1", head, ["README.md", "docs/b c.md", "bin.dat", odd, "README.md"])
+
+    assert contents == {
+        "README.md": b"hello\n",
+        "docs/b c.md": b"spaces\n",
+        "bin.dat": b"\x00\xff\n\n",
+        odd: b"odd name\n",
+    }
+    batches = [args for args, _ in runner.calls if "--batch" in args]
+    assert len(batches) == 1
+    assert gateway.read_files("r1", head, []) == {}
+
+
+def test_read_files_fails_on_a_path_missing_from_the_commit(gateway: SubprocessGitGateway, origin: Origin) -> None:
+    head = gateway.fetch("r1", origin.url, "main", None)
+    with pytest.raises(GitError, match="'missing.txt' is not a file in the commit"):
+        gateway.read_files("r1", head, ["README.md", "missing.txt"])
+    with pytest.raises(GitError, match="'docs' is not a file in the commit"):
+        gateway.read_files("r1", head, ["docs"])
+    with pytest.raises(GitError, match="not a full commit id"):
+        gateway.read_files("r1", "HEAD", ["README.md"])
+
+
+def test_parse_batch_refuses_truncated_output() -> None:
+    with pytest.raises(GitError, match="could not be parsed"):
+        parse_batch(b"", ["a"])
+    with pytest.raises(GitError, match="could not be parsed"):
+        parse_batch(b"0123 blob 10\nshort\n", ["a"])
 
 
 def test_a_merge_base_error_is_raised(tmp_path: Path, origin: Origin) -> None:

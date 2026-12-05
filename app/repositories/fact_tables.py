@@ -1,4 +1,4 @@
-"""The tables of the fact store (migration 0003)."""
+"""The tables of the fact store (migrations 0004 and 0006)."""
 
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, MetaData, Table, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB
@@ -58,4 +58,14 @@ builds = Table(
     Column("started_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
     Column("finished_at", DateTime(timezone=True), nullable=True),
     Column("error", Text, nullable=True),
+)
+
+build_diagnostics = Table(
+    "build_diagnostics",
+    metadata,
+    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    Column("build_id", BigInteger, ForeignKey("builds.id", ondelete="CASCADE"), nullable=False),
+    Column("path", Text, nullable=False),
+    Column("line", Integer, nullable=True),
+    Column("message", Text, nullable=False),
 )

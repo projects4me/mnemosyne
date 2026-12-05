@@ -3,6 +3,7 @@
 SubprocessGitGateway (app/adapters/git_subprocess.py) is the implementation.
 """
 
+from collections.abc import Sequence
 from typing import Protocol
 
 from app.domain.journal import FileChange
@@ -28,6 +29,10 @@ class GitGateway(Protocol):
 
     def show(self, repository_id: str, commit: str, path: str) -> bytes:
         """The content of `path` at `commit`."""
+        ...
+
+    def read_files(self, repository_id: str, commit: str, paths: Sequence[str]) -> dict[str, bytes]:
+        """The content of each of `paths` at `commit`, by path."""
         ...
 
     def list_files(self, repository_id: str, commit: str) -> list[str]:
