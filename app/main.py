@@ -13,7 +13,8 @@ from app.factories.facts import build_facts_service
 from app.factories.gaia import build_gaia_client
 from app.factories.health import build_health_check
 from app.factories.schedule import build_scheduler
-from app.routers import facts, health
+from app.factories.validate import build_validate_service
+from app.routers import facts, health, validate
 from app.routers.errors import install_error_handlers
 
 
@@ -41,7 +42,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.health_check = build_health_check(settings)
     app.state.caller_resolver = build_caller_resolver(settings, gaia)
     app.state.facts_service = build_facts_service(settings, engine)
+    app.state.validate_service = build_validate_service(settings, engine)
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(facts.router)
+    app.include_router(validate.router)
     return app

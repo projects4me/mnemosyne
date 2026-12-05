@@ -55,3 +55,6 @@ class Settings(BaseSettings):
     # Per repository, the path globs that replace a parser's Gaia defaults, as JSON:
     # {"<repository id>": {"sql-ddl": ["db/**/*.sql"]}}. Parser names: gaia-model-metadata, sql-ddl, decision_records.
     parser_globs: dict[str, dict[str, list[str]]] = Field(default_factory=dict)
+
+    # The longest draft POST /validate accepts, in characters; a longer one is answered with 413.
+    max_draft_chars: int = Field(default=100_000, gt=0)
