@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, FastAPI, Query, Request
 from pydantic import JsonValue
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -10,6 +10,7 @@ from app.routers.caller import CurrentCaller
 from app.routers.errors import ApiError
 from app.routers.models import CamelModel, EvidenceModel, IndexModel, index_model
 from app.serialisation.contract_json import convention_to_json, fact_to_json
+from app.services.access import Caller
 from app.services.facts_service import FactsAnswer, FactsService, InvalidSubject
 
 router = APIRouter()
@@ -56,14 +57,9 @@ def _response(answer: FactsAnswer) -> FactsResponse:
     )
 
 
-@router.get("/facts", response_model=FactsResponse, response_model_by_alias=True)
-def get_facts(
-    request: Request,
-    caller: CurrentCaller,
-    subject: Annotated[str, Query()],
-    repository: Annotated[str | None, Query()] = None,
-) -> FactsResponse:
-    service: FactsService | None = request.app.state.facts_service
+def answer_facts(app: FastAPI, caller: Caller, subject: str, repository: str | None) -> FactsResponse:
+    """The facts use case as the contract answers it, shared by REST and MCP; failures are `ApiError`s."""
+    service: FactsService | None = app.state.facts_service
     if service is None:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.")
     try:
@@ -72,3 +68,13 @@ def get_facts(
         raise ApiError(400, "invalid_request", str(error)) from None
     except SQLAlchemyError:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.") from None
+
+
+@router.get("/facts", response_model=FactsResponse, response_model_by_alias=True)
+def get_facts(
+    request: Request,
+    caller: CurrentCaller,
+    subject: Annotated[str, Query()],
+    repository: Annotated[str | None, Query()] = None,
+) -> FactsResponse:
+    return answer_facts(request.app, caller, subject, repository)
