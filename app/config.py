@@ -17,6 +17,9 @@ class Settings(BaseSettings):
 
     log_level: LogLevel = "info"
 
+    # The address the service binds to; the container image sets 0.0.0.0 so the stack's proxy can reach it.
+    host: str = "127.0.0.1"
+
     # The Gaia service client (kind mnemosyne). The secret is never shown by repr() or logged.
     gaia_url: str = ""
     gaia_client_id: str = ""

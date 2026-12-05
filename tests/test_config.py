@@ -49,3 +49,11 @@ def test_convention_min_support_must_be_a_share(monkeypatch: pytest.MonkeyPatch,
     monkeypatch.setenv("MNEMOSYNE_CONVENTION_MIN_SUPPORT", value)
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_host_defaults_to_localhost_and_reads_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("MNEMOSYNE_HOST", raising=False)
+    assert Settings(_env_file=None).host == "127.0.0.1"
+
+    monkeypatch.setenv("MNEMOSYNE_HOST", "0.0.0.0")
+    assert Settings(_env_file=None).host == "0.0.0.0"
