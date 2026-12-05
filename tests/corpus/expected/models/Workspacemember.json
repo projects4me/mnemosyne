@@ -1,0 +1,370 @@
+[
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "table",
+    "value": {
+      "table": "workspace_members"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 21,
+        "lineEnd": 21
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "id",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 45,
+        "lineEnd": 52
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.id",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 45,
+        "lineEnd": 52
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "workspaceId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 53,
+        "lineEnd": 60
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.workspaceId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 53,
+        "lineEnd": 60
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "userId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 61,
+        "lineEnd": 68
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.userId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 61,
+        "lineEnd": 68
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "userName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 69,
+        "lineEnd": 75
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.userName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 69,
+        "lineEnd": 75
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "kind",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 76,
+        "lineEnd": 82
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.kind",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 76,
+        "lineEnd": 82
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectCount",
+      "type": "int"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 83,
+        "lineEnd": 88
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.projectCount",
+    "predicate": "type",
+    "value": {
+      "type": "int"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 83,
+        "lineEnd": 88
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_field",
+    "value": {
+      "field": "openIssueCount",
+      "type": "int"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 89,
+        "lineEnd": 94
+      }
+    ]
+  },
+  {
+    "subject": "field:Workspacemember.openIssueCount",
+    "predicate": "type",
+    "value": {
+      "type": "int"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 89,
+        "lineEnd": 94
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "workspace",
+      "type": "hasOne",
+      "target": "Workspace"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 104,
+        "lineEnd": 108
+      }
+    ]
+  },
+  {
+    "subject": "relation:Workspacemember.workspace",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 104,
+        "lineEnd": 108
+      }
+    ]
+  },
+  {
+    "subject": "relation:Workspacemember.workspace",
+    "predicate": "target",
+    "value": {
+      "model": "Workspace"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 104,
+        "lineEnd": 108
+      }
+    ]
+  },
+  {
+    "subject": "model:Workspacemember",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "user",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 109,
+        "lineEnd": 113
+      }
+    ]
+  },
+  {
+    "subject": "relation:Workspacemember.user",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 109,
+        "lineEnd": 113
+      }
+    ]
+  },
+  {
+    "subject": "relation:Workspacemember.user",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Workspacemember.php",
+        "lineStart": 109,
+        "lineEnd": 113
+      }
+    ]
+  }
+]

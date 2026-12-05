@@ -1,0 +1,741 @@
+[
+  {
+    "subject": "model:Vote",
+    "predicate": "table",
+    "value": {
+      "table": "votes"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 8,
+        "lineEnd": 8
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "id",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 10,
+        "lineEnd": 17
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.id",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 10,
+        "lineEnd": 17
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateCreated",
+      "type": "datetime",
+      "role": "creation_time"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 18,
+        "lineEnd": 23
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.dateCreated",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 18,
+        "lineEnd": 23
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.dateCreated",
+    "predicate": "field_role",
+    "value": {
+      "role": "creation_time"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 18,
+        "lineEnd": 23
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateModified",
+      "type": "datetime",
+      "role": "modification_time"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 24,
+        "lineEnd": 29
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.dateModified",
+    "predicate": "type",
+    "value": {
+      "type": "datetime"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 24,
+        "lineEnd": 29
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.dateModified",
+    "predicate": "field_role",
+    "value": {
+      "role": "modification_time"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 24,
+        "lineEnd": 29
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUser",
+      "type": "varchar",
+      "role": "creator"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 30,
+        "lineEnd": 37
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.createdUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 30,
+        "lineEnd": 37
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.createdUser",
+    "predicate": "field_role",
+    "value": {
+      "role": "creator"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 30,
+        "lineEnd": 37
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUserName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 38,
+        "lineEnd": 45
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.createdUserName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 38,
+        "lineEnd": 45
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "modifiedUser",
+      "type": "varchar",
+      "role": "modifier"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 46,
+        "lineEnd": 53
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.modifiedUser",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 46,
+        "lineEnd": 53
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.modifiedUser",
+    "predicate": "field_role",
+    "value": {
+      "role": "modifier"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 46,
+        "lineEnd": 53
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "modifiedUserName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 54,
+        "lineEnd": 61
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.modifiedUserName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 54,
+        "lineEnd": 61
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "vote",
+      "type": "bool"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 62,
+        "lineEnd": 68
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.vote",
+    "predicate": "type",
+    "value": {
+      "type": "bool"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 62,
+        "lineEnd": 68
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "relatedTo",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 69,
+        "lineEnd": 76
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.relatedTo",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 69,
+        "lineEnd": 76
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "relatedId",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 77,
+        "lineEnd": 84
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.relatedId",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 77,
+        "lineEnd": 84
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_field",
+    "value": {
+      "field": "relatedName",
+      "type": "varchar"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 85,
+        "lineEnd": 91
+      }
+    ]
+  },
+  {
+    "subject": "field:Vote.relatedName",
+    "predicate": "type",
+    "value": {
+      "type": "varchar"
+    },
+    "kind": "field",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 85,
+        "lineEnd": 91
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "createdBy",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 105,
+        "lineEnd": 109
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.createdBy",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 105,
+        "lineEnd": 109
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.createdBy",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 105,
+        "lineEnd": 109
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "modifiedBy",
+      "type": "hasOne",
+      "target": "User"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 110,
+        "lineEnd": 114
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.modifiedBy",
+    "predicate": "relation_type",
+    "value": {
+      "type": "hasOne"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 110,
+        "lineEnd": 114
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.modifiedBy",
+    "predicate": "target",
+    "value": {
+      "model": "User"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 110,
+        "lineEnd": 114
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "wiki",
+      "type": "belongsTo",
+      "target": "Wiki"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 117,
+        "lineEnd": 122
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.wiki",
+    "predicate": "relation_type",
+    "value": {
+      "type": "belongsTo"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 117,
+        "lineEnd": 122
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.wiki",
+    "predicate": "target",
+    "value": {
+      "model": "Wiki"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 117,
+        "lineEnd": 122
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "comment",
+      "type": "belongsTo",
+      "target": "Comment"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 123,
+        "lineEnd": 128
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.comment",
+    "predicate": "relation_type",
+    "value": {
+      "type": "belongsTo"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 123,
+        "lineEnd": 128
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.comment",
+    "predicate": "target",
+    "value": {
+      "model": "Comment"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 123,
+        "lineEnd": 128
+      }
+    ]
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "has_relation",
+    "value": {
+      "relation": "conversationroom",
+      "type": "belongsTo",
+      "target": "Conversationroom"
+    },
+    "kind": "model",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 129,
+        "lineEnd": 134
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.conversationroom",
+    "predicate": "relation_type",
+    "value": {
+      "type": "belongsTo"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 129,
+        "lineEnd": 134
+      }
+    ]
+  },
+  {
+    "subject": "relation:Vote.conversationroom",
+    "predicate": "target",
+    "value": {
+      "model": "Conversationroom"
+    },
+    "kind": "relation",
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Vote.php",
+        "lineStart": 129,
+        "lineEnd": 134
+      }
+    ]
+  }
+]

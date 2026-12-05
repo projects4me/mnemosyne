@@ -1,0 +1,2438 @@
+[
+  {
+    "subject": "convention:field_role.soft_delete",
+    "repository": "gaia",
+    "predicate": "uses",
+    "value": {
+      "role": "soft_delete",
+      "field": "deleted",
+      "type": "bool"
+    },
+    "kind": "convention",
+    "support": 58,
+    "total": 87,
+    "exceptions": [
+      {
+        "subject": "model:Conversationroomcount",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Conversationroomcount.php",
+            "lineStart": 19,
+            "lineEnd": 89
+          }
+        ]
+      },
+      {
+        "subject": "model:Converser",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Converser.php",
+            "lineStart": 7,
+            "lineEnd": 32
+          }
+        ]
+      },
+      {
+        "subject": "model:Downloadtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Downloadtoken.php",
+            "lineStart": 7,
+            "lineEnd": 65
+          }
+        ]
+      },
+      {
+        "subject": "model:Issuewatcher",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Issuewatcher.php",
+            "lineStart": 6,
+            "lineEnd": 82
+          }
+        ]
+      },
+      {
+        "subject": "model:Membership",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Membership.php",
+            "lineStart": 7,
+            "lineEnd": 84
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthaccesstoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthaccesstoken.php",
+            "lineStart": 7,
+            "lineEnd": 45
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthauthorizationcode",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthauthorizationcode.php",
+            "lineStart": 8,
+            "lineEnd": 53
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthclient",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthclient.php",
+            "lineStart": 8,
+            "lineEnd": 87
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthjwt",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthjwt.php",
+            "lineStart": 7,
+            "lineEnd": 31
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthrefreshtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthrefreshtoken.php",
+            "lineStart": 8,
+            "lineEnd": 59
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthscope",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthscope.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Permission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Permission.php",
+            "lineStart": 7,
+            "lineEnd": 51
+          }
+        ]
+      },
+      {
+        "subject": "model:Systemnotification",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Systemnotification.php",
+            "lineStart": 7,
+            "lineEnd": 87
+          }
+        ]
+      },
+      {
+        "subject": "model:Systemnotificationrecipient",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Systemnotificationrecipient.php",
+            "lineStart": 6,
+            "lineEnd": 79
+          }
+        ]
+      },
+      {
+        "subject": "model:Tagged",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Tagged.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Upload",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Upload.php",
+            "lineStart": 7,
+            "lineEnd": 140
+          }
+        ]
+      },
+      {
+        "subject": "model:Usercollaboration",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usercollaboration.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Userecentactivity",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userecentactivity.php",
+            "lineStart": 7,
+            "lineEnd": 86
+          }
+        ]
+      },
+      {
+        "subject": "model:Usergrouppermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usergrouppermission.php",
+            "lineStart": 7,
+            "lineEnd": 43
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestproject.php",
+            "lineStart": 7,
+            "lineEnd": 67
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedissue.php",
+            "lineStart": 7,
+            "lineEnd": 42
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedproject.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Userpermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userpermission.php",
+            "lineStart": 7,
+            "lineEnd": 38
+          }
+        ]
+      },
+      {
+        "subject": "model:Usertimespent",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usertimespent.php",
+            "lineStart": 7,
+            "lineEnd": 35
+          }
+        ]
+      },
+      {
+        "subject": "model:Userworkmostwith",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userworkmostwith.php",
+            "lineStart": 7,
+            "lineEnd": 47
+          }
+        ]
+      },
+      {
+        "subject": "model:Vote",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Vote.php",
+            "lineStart": 7,
+            "lineEnd": 92
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemember",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemember.php",
+            "lineStart": 20,
+            "lineEnd": 95
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemilestone",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemilestone.php",
+            "lineStart": 22,
+            "lineEnd": 112
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Aclcontroller.php",
+        "lineStart": 64,
+        "lineEnd": 72
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Activity.php",
+        "lineStart": 65,
+        "lineEnd": 75
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agent.php",
+        "lineStart": 143,
+        "lineEnd": 151
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentcredential.php",
+        "lineStart": 89,
+        "lineEnd": 97
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentskill.php",
+        "lineStart": 77,
+        "lineEnd": 85
+      }
+    ]
+  },
+  {
+    "subject": "convention:field_role.creation_time",
+    "repository": "gaia",
+    "predicate": "uses",
+    "value": {
+      "role": "creation_time",
+      "field": "dateCreated",
+      "type": "datetime"
+    },
+    "kind": "convention",
+    "support": 66,
+    "total": 87,
+    "exceptions": [
+      {
+        "subject": "model:Conversationroomcount",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Conversationroomcount.php",
+            "lineStart": 19,
+            "lineEnd": 89
+          }
+        ]
+      },
+      {
+        "subject": "model:Converser",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Converser.php",
+            "lineStart": 7,
+            "lineEnd": 32
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthaccesstoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthaccesstoken.php",
+            "lineStart": 7,
+            "lineEnd": 45
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthauthorizationcode",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthauthorizationcode.php",
+            "lineStart": 8,
+            "lineEnd": 53
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthclient",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthclient.php",
+            "lineStart": 8,
+            "lineEnd": 87
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthjwt",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthjwt.php",
+            "lineStart": 7,
+            "lineEnd": 31
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthrefreshtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthrefreshtoken.php",
+            "lineStart": 8,
+            "lineEnd": 59
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthscope",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthscope.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Tagged",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Tagged.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Usercollaboration",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usercollaboration.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Userecentactivity",
+        "value": {
+          "field": "dateCreated",
+          "type": "varchar"
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userecentactivity.php",
+            "lineStart": 45,
+            "lineEnd": 49
+          }
+        ]
+      },
+      {
+        "subject": "model:Usergrouppermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usergrouppermission.php",
+            "lineStart": 7,
+            "lineEnd": 43
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestproject.php",
+            "lineStart": 7,
+            "lineEnd": 67
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedissue.php",
+            "lineStart": 7,
+            "lineEnd": 42
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedproject.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Userpermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userpermission.php",
+            "lineStart": 7,
+            "lineEnd": 38
+          }
+        ]
+      },
+      {
+        "subject": "model:Usertimespent",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usertimespent.php",
+            "lineStart": 7,
+            "lineEnd": 35
+          }
+        ]
+      },
+      {
+        "subject": "model:Userworkmostwith",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userworkmostwith.php",
+            "lineStart": 7,
+            "lineEnd": 47
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemember",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemember.php",
+            "lineStart": 20,
+            "lineEnd": 95
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemilestone",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemilestone.php",
+            "lineStart": 22,
+            "lineEnd": 112
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Aclcontroller.php",
+        "lineStart": 52,
+        "lineEnd": 57
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Activity.php",
+        "lineStart": 19,
+        "lineEnd": 25
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agent.php",
+        "lineStart": 131,
+        "lineEnd": 136
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentcredential.php",
+        "lineStart": 77,
+        "lineEnd": 82
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentskill.php",
+        "lineStart": 65,
+        "lineEnd": 70
+      }
+    ]
+  },
+  {
+    "subject": "convention:field_role.creator",
+    "repository": "gaia",
+    "predicate": "uses",
+    "value": {
+      "role": "creator",
+      "field": "createdUser",
+      "type": "varchar"
+    },
+    "kind": "convention",
+    "support": 59,
+    "total": 87,
+    "exceptions": [
+      {
+        "subject": "model:Conversationroomcount",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Conversationroomcount.php",
+            "lineStart": 19,
+            "lineEnd": 89
+          }
+        ]
+      },
+      {
+        "subject": "model:Converser",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Converser.php",
+            "lineStart": 7,
+            "lineEnd": 32
+          }
+        ]
+      },
+      {
+        "subject": "model:Dashboard",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Dashboard.php",
+            "lineStart": 7,
+            "lineEnd": 60
+          }
+        ]
+      },
+      {
+        "subject": "model:Ideaplanissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Ideaplanissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthaccesstoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthaccesstoken.php",
+            "lineStart": 7,
+            "lineEnd": 45
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthauthorizationcode",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthauthorizationcode.php",
+            "lineStart": 8,
+            "lineEnd": 53
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthclient",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthclient.php",
+            "lineStart": 8,
+            "lineEnd": 87
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthjwt",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthjwt.php",
+            "lineStart": 7,
+            "lineEnd": 31
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthrefreshtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthrefreshtoken.php",
+            "lineStart": 8,
+            "lineEnd": 59
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthscope",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthscope.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Permission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Permission.php",
+            "lineStart": 7,
+            "lineEnd": 51
+          }
+        ]
+      },
+      {
+        "subject": "model:Scheduletick",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Scheduletick.php",
+            "lineStart": 13,
+            "lineEnd": 69
+          }
+        ]
+      },
+      {
+        "subject": "model:Tagged",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Tagged.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Usercollaboration",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usercollaboration.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Userecentactivity",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userecentactivity.php",
+            "lineStart": 7,
+            "lineEnd": 86
+          }
+        ]
+      },
+      {
+        "subject": "model:Usergrouppermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usergrouppermission.php",
+            "lineStart": 7,
+            "lineEnd": 43
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestproject.php",
+            "lineStart": 7,
+            "lineEnd": 67
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedissue.php",
+            "lineStart": 7,
+            "lineEnd": 42
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedproject.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Userpermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userpermission.php",
+            "lineStart": 7,
+            "lineEnd": 38
+          }
+        ]
+      },
+      {
+        "subject": "model:Usertimespent",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usertimespent.php",
+            "lineStart": 7,
+            "lineEnd": 35
+          }
+        ]
+      },
+      {
+        "subject": "model:Userworkmostwith",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userworkmostwith.php",
+            "lineStart": 7,
+            "lineEnd": 47
+          }
+        ]
+      },
+      {
+        "subject": "model:Workflowactorstep",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workflowactorstep.php",
+            "lineStart": 21,
+            "lineEnd": 187
+          }
+        ]
+      },
+      {
+        "subject": "model:Workflowrun",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workflowrun.php",
+            "lineStart": 16,
+            "lineEnd": 150
+          }
+        ]
+      },
+      {
+        "subject": "model:Workflowrunstep",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workflowrunstep.php",
+            "lineStart": 16,
+            "lineEnd": 135
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemember",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemember.php",
+            "lineStart": 20,
+            "lineEnd": 95
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemilestone",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemilestone.php",
+            "lineStart": 22,
+            "lineEnd": 112
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Aclcontroller.php",
+        "lineStart": 73,
+        "lineEnd": 79
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Activity.php",
+        "lineStart": 33,
+        "lineEnd": 40
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agent.php",
+        "lineStart": 99,
+        "lineEnd": 106
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentcredential.php",
+        "lineStart": 45,
+        "lineEnd": 52
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentskill.php",
+        "lineStart": 33,
+        "lineEnd": 40
+      }
+    ]
+  },
+  {
+    "subject": "convention:field_role.modification_time",
+    "repository": "gaia",
+    "predicate": "uses",
+    "value": {
+      "role": "modification_time",
+      "field": "dateModified",
+      "type": "datetime"
+    },
+    "kind": "convention",
+    "support": 56,
+    "total": 87,
+    "exceptions": [
+      {
+        "subject": "model:Activity",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Activity.php",
+            "lineStart": 7,
+            "lineEnd": 112
+          }
+        ]
+      },
+      {
+        "subject": "model:Conversationroomcount",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Conversationroomcount.php",
+            "lineStart": 19,
+            "lineEnd": 89
+          }
+        ]
+      },
+      {
+        "subject": "model:Converser",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Converser.php",
+            "lineStart": 7,
+            "lineEnd": 32
+          }
+        ]
+      },
+      {
+        "subject": "model:Docassist",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Docassist.php",
+            "lineStart": 13,
+            "lineEnd": 152
+          }
+        ]
+      },
+      {
+        "subject": "model:Docversion",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Docversion.php",
+            "lineStart": 12,
+            "lineEnd": 120
+          }
+        ]
+      },
+      {
+        "subject": "model:Docversionstate",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Docversionstate.php",
+            "lineStart": 13,
+            "lineEnd": 84
+          }
+        ]
+      },
+      {
+        "subject": "model:Downloadtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Downloadtoken.php",
+            "lineStart": 7,
+            "lineEnd": 65
+          }
+        ]
+      },
+      {
+        "subject": "model:Ideamessage",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Ideamessage.php",
+            "lineStart": 7,
+            "lineEnd": 96
+          }
+        ]
+      },
+      {
+        "subject": "model:Ideaplanissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Ideaplanissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Mention",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Mention.php",
+            "lineStart": 7,
+            "lineEnd": 88
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthaccesstoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthaccesstoken.php",
+            "lineStart": 7,
+            "lineEnd": 45
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthauthorizationcode",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthauthorizationcode.php",
+            "lineStart": 8,
+            "lineEnd": 53
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthclient",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthclient.php",
+            "lineStart": 8,
+            "lineEnd": 87
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthjwt",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthjwt.php",
+            "lineStart": 7,
+            "lineEnd": 31
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthrefreshtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthrefreshtoken.php",
+            "lineStart": 8,
+            "lineEnd": 59
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthscope",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthscope.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Savedsearch",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Savedsearch.php",
+            "lineStart": 7,
+            "lineEnd": 86
+          }
+        ]
+      },
+      {
+        "subject": "model:Scheduletick",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Scheduletick.php",
+            "lineStart": 13,
+            "lineEnd": 69
+          }
+        ]
+      },
+      {
+        "subject": "model:Tagged",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Tagged.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Usercollaboration",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usercollaboration.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Userecentactivity",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userecentactivity.php",
+            "lineStart": 7,
+            "lineEnd": 86
+          }
+        ]
+      },
+      {
+        "subject": "model:Usergrouppermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usergrouppermission.php",
+            "lineStart": 7,
+            "lineEnd": 43
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestproject.php",
+            "lineStart": 7,
+            "lineEnd": 67
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedissue.php",
+            "lineStart": 7,
+            "lineEnd": 42
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedproject.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Userpermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userpermission.php",
+            "lineStart": 7,
+            "lineEnd": 38
+          }
+        ]
+      },
+      {
+        "subject": "model:Usertimespent",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usertimespent.php",
+            "lineStart": 7,
+            "lineEnd": 35
+          }
+        ]
+      },
+      {
+        "subject": "model:Userworkmostwith",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userworkmostwith.php",
+            "lineStart": 7,
+            "lineEnd": 47
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemember",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemember.php",
+            "lineStart": 20,
+            "lineEnd": 95
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemilestone",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemilestone.php",
+            "lineStart": 22,
+            "lineEnd": 112
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Aclcontroller.php",
+        "lineStart": 58,
+        "lineEnd": 63
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agent.php",
+        "lineStart": 137,
+        "lineEnd": 142
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentcredential.php",
+        "lineStart": 83,
+        "lineEnd": 88
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentskill.php",
+        "lineStart": 71,
+        "lineEnd": 76
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agenttool.php",
+        "lineStart": 91,
+        "lineEnd": 96
+      }
+    ]
+  },
+  {
+    "subject": "convention:field_role.modifier",
+    "repository": "gaia",
+    "predicate": "uses",
+    "value": {
+      "role": "modifier",
+      "field": "modifiedUser",
+      "type": "varchar"
+    },
+    "kind": "convention",
+    "support": 51,
+    "total": 87,
+    "exceptions": [
+      {
+        "subject": "model:Activity",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Activity.php",
+            "lineStart": 7,
+            "lineEnd": 112
+          }
+        ]
+      },
+      {
+        "subject": "model:Conversationroomcount",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Conversationroomcount.php",
+            "lineStart": 19,
+            "lineEnd": 89
+          }
+        ]
+      },
+      {
+        "subject": "model:Converser",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Converser.php",
+            "lineStart": 7,
+            "lineEnd": 32
+          }
+        ]
+      },
+      {
+        "subject": "model:Dashboard",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Dashboard.php",
+            "lineStart": 7,
+            "lineEnd": 60
+          }
+        ]
+      },
+      {
+        "subject": "model:Docassist",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Docassist.php",
+            "lineStart": 13,
+            "lineEnd": 152
+          }
+        ]
+      },
+      {
+        "subject": "model:Docversion",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Docversion.php",
+            "lineStart": 12,
+            "lineEnd": 120
+          }
+        ]
+      },
+      {
+        "subject": "model:Docversionstate",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Docversionstate.php",
+            "lineStart": 13,
+            "lineEnd": 84
+          }
+        ]
+      },
+      {
+        "subject": "model:Downloadtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Downloadtoken.php",
+            "lineStart": 7,
+            "lineEnd": 65
+          }
+        ]
+      },
+      {
+        "subject": "model:Ideamessage",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Ideamessage.php",
+            "lineStart": 7,
+            "lineEnd": 96
+          }
+        ]
+      },
+      {
+        "subject": "model:Ideaplanissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Ideaplanissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Mention",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Mention.php",
+            "lineStart": 7,
+            "lineEnd": 88
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthaccesstoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthaccesstoken.php",
+            "lineStart": 7,
+            "lineEnd": 45
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthauthorizationcode",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthauthorizationcode.php",
+            "lineStart": 8,
+            "lineEnd": 53
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthclient",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthclient.php",
+            "lineStart": 8,
+            "lineEnd": 87
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthjwt",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthjwt.php",
+            "lineStart": 7,
+            "lineEnd": 31
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthrefreshtoken",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthrefreshtoken.php",
+            "lineStart": 8,
+            "lineEnd": 59
+          }
+        ]
+      },
+      {
+        "subject": "model:Oauthscope",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Oauthscope.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Permission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Permission.php",
+            "lineStart": 7,
+            "lineEnd": 51
+          }
+        ]
+      },
+      {
+        "subject": "model:Savedsearch",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Savedsearch.php",
+            "lineStart": 7,
+            "lineEnd": 86
+          }
+        ]
+      },
+      {
+        "subject": "model:Scheduletick",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Scheduletick.php",
+            "lineStart": 13,
+            "lineEnd": 69
+          }
+        ]
+      },
+      {
+        "subject": "model:Tagged",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Tagged.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Usercollaboration",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usercollaboration.php",
+            "lineStart": 7,
+            "lineEnd": 33
+          }
+        ]
+      },
+      {
+        "subject": "model:Userecentactivity",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userecentactivity.php",
+            "lineStart": 7,
+            "lineEnd": 86
+          }
+        ]
+      },
+      {
+        "subject": "model:Usergrouppermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usergrouppermission.php",
+            "lineStart": 7,
+            "lineEnd": 43
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestissue.php",
+            "lineStart": 7,
+            "lineEnd": 62
+          }
+        ]
+      },
+      {
+        "subject": "model:Userlatestproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userlatestproject.php",
+            "lineStart": 7,
+            "lineEnd": 67
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedissue",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedissue.php",
+            "lineStart": 7,
+            "lineEnd": 42
+          }
+        ]
+      },
+      {
+        "subject": "model:Useropenclosedproject",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Useropenclosedproject.php",
+            "lineStart": 7,
+            "lineEnd": 41
+          }
+        ]
+      },
+      {
+        "subject": "model:Userpermission",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userpermission.php",
+            "lineStart": 7,
+            "lineEnd": 38
+          }
+        ]
+      },
+      {
+        "subject": "model:Usertimespent",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Usertimespent.php",
+            "lineStart": 7,
+            "lineEnd": 35
+          }
+        ]
+      },
+      {
+        "subject": "model:Userworkmostwith",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Userworkmostwith.php",
+            "lineStart": 7,
+            "lineEnd": 47
+          }
+        ]
+      },
+      {
+        "subject": "model:Workflowactorstep",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workflowactorstep.php",
+            "lineStart": 21,
+            "lineEnd": 187
+          }
+        ]
+      },
+      {
+        "subject": "model:Workflowrun",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workflowrun.php",
+            "lineStart": 16,
+            "lineEnd": 150
+          }
+        ]
+      },
+      {
+        "subject": "model:Workflowrunstep",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workflowrunstep.php",
+            "lineStart": 16,
+            "lineEnd": 135
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemember",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemember.php",
+            "lineStart": 20,
+            "lineEnd": 95
+          }
+        ]
+      },
+      {
+        "subject": "model:Workspacemilestone",
+        "value": {
+          "field": null
+        },
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspacemilestone.php",
+            "lineStart": 22,
+            "lineEnd": 112
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Aclcontroller.php",
+        "lineStart": 87,
+        "lineEnd": 93
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agent.php",
+        "lineStart": 115,
+        "lineEnd": 122
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentcredential.php",
+        "lineStart": 61,
+        "lineEnd": 68
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agentskill.php",
+        "lineStart": 49,
+        "lineEnd": 56
+      },
+      {
+        "repository": "gaia",
+        "commit": "e9288af005664c0a79dc68270d298031db164af5",
+        "path": "app/metadata/model/Agenttool.php",
+        "lineStart": 69,
+        "lineEnd": 76
+      }
+    ]
+  }
+]

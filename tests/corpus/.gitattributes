@@ -1,0 +1,2 @@
+# Frozen copies of Gaia sources: byte-exact, never line-ending normalised (the manifest hashes the bytes).
+gaia/** -text
