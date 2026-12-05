@@ -3,6 +3,7 @@
 from typing import cast
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 
@@ -26,5 +27,11 @@ async def _api_error_response(_request: Request, error: Exception) -> JSONRespon
     )
 
 
+async def _invalid_request_response(_request: Request, _error: Exception) -> JSONResponse:
+    message = "A parameter is missing or malformed."
+    return JSONResponse({"error": {"code": "invalid_request", "message": message}}, status_code=400)
+
+
 def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(ApiError, _api_error_response)
+    app.add_exception_handler(RequestValidationError, _invalid_request_response)

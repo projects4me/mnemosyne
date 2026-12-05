@@ -275,7 +275,7 @@ class FactStore:
                 builds.c.repository_id.in_(bindparam("repository_ids", expanding=True)),
             )
             .distinct(builds.c.repository_id)
-            .order_by(builds.c.repository_id, builds.c.finished_at.desc(), builds.c.id.desc()),
+            .order_by(builds.c.repository_id, builds.c.finished_at.desc().nulls_last(), builds.c.id.desc()),
             {"repository_ids": list(repository_ids)},
         )
         return {
@@ -292,6 +292,22 @@ class FactStore:
             )
             for row in rows
         }
+
+    def repositories_with_failed_last_build(self, repository_ids: Collection[str]) -> frozenset[str]:
+        """The given repositories whose most recent finished build failed (a running build does not count)."""
+        if not repository_ids:
+            return frozenset()
+        rows = self._connection.execute(
+            select(builds.c.repository_id, builds.c.status)
+            .where(
+                builds.c.status != BuildStatus.RUNNING.value,
+                builds.c.repository_id.in_(bindparam("repository_ids", expanding=True)),
+            )
+            .distinct(builds.c.repository_id)
+            .order_by(builds.c.repository_id, builds.c.finished_at.desc().nulls_last(), builds.c.id.desc()),
+            {"repository_ids": list(repository_ids)},
+        )
+        return frozenset(row.repository_id for row in rows if row.status == BuildStatus.FAILED.value)
 
     def _lock_file(self, source: SourceFile) -> int:
         """Inserts or updates the file's row, which also locks it until the transaction ends."""

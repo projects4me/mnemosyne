@@ -4,7 +4,7 @@ between polls (`change_journal`).
 Like the other stores, it works on a connection the caller opened and owns the transaction of (unit of work).
 """
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -174,6 +174,20 @@ class JournalStore:
             )
             for row in rows
         ]
+
+    def repositories_with_pending(self, repository_ids: Collection[str]) -> frozenset[str]:
+        """The given repositories that have a journaled change no build consumed yet."""
+        if not repository_ids:
+            return frozenset()
+        rows = self._connection.execute(
+            select(change_journal.c.repository_id)
+            .where(
+                change_journal.c.consumed_by_build.is_(None),
+                change_journal.c.repository_id.in_(list(repository_ids)),
+            )
+            .distinct()
+        )
+        return frozenset(row.repository_id for row in rows)
 
     def mark_consumed(self, entry_ids: Sequence[int], build_id: int) -> None:
         """Records that `build_id` consumed the given entries; an entry already consumed keeps its build."""
