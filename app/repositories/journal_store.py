@@ -22,6 +22,7 @@ from sqlalchemy import (
     literal,
     or_,
     select,
+    update,
 )
 from sqlalchemy.dialects.postgresql import insert
 
@@ -59,6 +60,7 @@ change_journal = Table(
 class JournalEntry:
     """One journaled change, as stored."""
 
+    id: int
     repository_id: str
     from_commit: str
     to_commit: str
@@ -162,6 +164,7 @@ class JournalStore:
         rows = self._connection.execute(query.order_by(change_journal.c.id)).all()
         return [
             JournalEntry(
+                row.id,
                 row.repository_id,
                 row.from_commit,
                 row.to_commit,
@@ -171,3 +174,21 @@ class JournalStore:
             )
             for row in rows
         ]
+
+    def mark_consumed(self, entry_ids: Sequence[int], build_id: int) -> None:
+        """Records that `build_id` consumed the given entries; an entry already consumed keeps its build."""
+        if not entry_ids:
+            return
+        self._connection.execute(
+            update(change_journal)
+            .where(change_journal.c.id.in_(entry_ids), change_journal.c.consumed_by_build.is_(None))
+            .values(consumed_by_build=build_id)
+        )
+
+    def clear_full_build_request(self, repository_id: str) -> None:
+        """A full rebuild ran: the request the poller made is answered."""
+        self._connection.execute(
+            update(repository_heads)
+            .where(repository_heads.c.repository_id == repository_id)
+            .values(full_build_requested=False)
+        )

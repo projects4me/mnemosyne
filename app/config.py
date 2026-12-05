@@ -42,3 +42,7 @@ class Settings(BaseSettings):
 
     # The share of a repository's subjects that must follow a convention before it is emitted (decision D-008).
     convention_min_support: float = Field(default=0.5, gt=0, le=1)
+
+    # Per repository, the path globs that replace a parser's Gaia defaults, as JSON:
+    # {"<repository id>": {"sql-ddl": ["db/**/*.sql"]}}. Parser names: gaia-model-metadata, sql-ddl, decision_records.
+    parser_globs: dict[str, dict[str, list[str]]] = Field(default_factory=dict)
