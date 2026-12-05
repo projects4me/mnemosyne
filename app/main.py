@@ -6,12 +6,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import __version__
+from app.adapters.database import create_db_engine
 from app.config import Settings
 from app.factories.access import build_caller_resolver
+from app.factories.facts import build_facts_service
 from app.factories.gaia import build_gaia_client
 from app.factories.health import build_health_check
 from app.factories.schedule import build_scheduler
-from app.routers import health
+from app.routers import facts, health
 from app.routers.errors import install_error_handlers
 
 
@@ -20,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
     gaia = build_gaia_client(settings)
     scheduler = build_scheduler(settings, gaia)
+    engine = create_db_engine(settings.database_url) if settings.database_url else None
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -31,10 +34,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if scheduler is not None:
                 await scheduler.stop()
             await gaia.aclose()
+            if engine is not None:
+                engine.dispose()
 
     app = FastAPI(title="Mnemosyne", version=__version__, lifespan=lifespan)
     app.state.health_check = build_health_check(settings)
     app.state.caller_resolver = build_caller_resolver(settings, gaia)
+    app.state.facts_service = build_facts_service(settings, engine)
     install_error_handlers(app)
     app.include_router(health.router)
+    app.include_router(facts.router)
     return app

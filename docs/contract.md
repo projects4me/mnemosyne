@@ -49,6 +49,7 @@ illustrative, not measured from Gaia.
 | 401 | `invalid_token` | No bearer token, or Gaia reports it inactive (missing, expired, revoked) |
 | 403 | `forbidden` | Active token that may not call Mnemosyne at all (a service token of another kind) |
 | 503 | `gaia_unavailable` | Gaia could not be reached to introspect the token or read repositories; never unfiltered facts (D-003) |
+| 503 | `index_unavailable` | The index (Postgres) is not configured or cannot be read |
 
 ```json
 { "error": { "code": "gaia_unavailable", "message": "Access could not be checked; try again later." } }
