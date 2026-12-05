@@ -9,6 +9,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /code
 
+# git: the repository poller drives it (tests use real temporary repositories)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
 # Dependencies first, so code changes reuse the cached layer
 COPY pyproject.toml ./
 COPY app/__init__.py app/__init__.py

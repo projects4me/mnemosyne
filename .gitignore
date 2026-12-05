@@ -11,3 +11,5 @@ htmlcov/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Repository mirrors (MNEMOSYNE_DATA_DIR)
+/data/
