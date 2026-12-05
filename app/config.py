@@ -1,5 +1,6 @@
 """Settings read from the environment (prefix MNEMOSYNE_); never hard-code configuration."""
 
+from pathlib import Path
 from typing import Literal
 
 from pydantic import AliasChoices, Field, SecretStr
@@ -33,3 +34,8 @@ class Settings(BaseSettings):
     credential_keys: SecretStr | None = None
     # The key id new credentials are sealed with; must be one of credential_keys.
     credential_key_id: str | None = None
+
+    # Where Mnemosyne keeps its bare repository mirrors and the git askpass helper.
+    data_dir: Path = Path("data")
+    # How long one git command (a fetch, a diff) may run before it is stopped.
+    git_timeout_seconds: float = Field(default=300.0, gt=0)
