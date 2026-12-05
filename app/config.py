@@ -39,3 +39,6 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     # How long one git command (a fetch, a diff) may run before it is stopped.
     git_timeout_seconds: float = Field(default=300.0, gt=0)
+
+    # The share of a repository's subjects that must follow a convention before it is emitted (decision D-008).
+    convention_min_support: float = Field(default=0.5, gt=0, le=1)

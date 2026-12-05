@@ -35,3 +35,17 @@ def test_database_url_defaults_to_none(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("MNEMOSYNE_DATABASE_URL", raising=False)
 
     assert Settings(_env_file=None).database_url is None
+
+
+def test_convention_min_support_defaults_to_half_and_reads_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("MNEMOSYNE_CONVENTION_MIN_SUPPORT", raising=False)
+    assert Settings(_env_file=None).convention_min_support == 0.5
+    monkeypatch.setenv("MNEMOSYNE_CONVENTION_MIN_SUPPORT", "0.8")
+    assert Settings(_env_file=None).convention_min_support == 0.8
+
+
+@pytest.mark.parametrize("value", ["0", "1.5"])
+def test_convention_min_support_must_be_a_share(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+    monkeypatch.setenv("MNEMOSYNE_CONVENTION_MIN_SUPPORT", value)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

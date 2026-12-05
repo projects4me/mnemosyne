@@ -179,3 +179,10 @@ def test_a_duplicate_field_or_relationship_keeps_the_last_and_is_reported() -> N
     messages = [message for _, message in reading.diagnostics]
     assert "model A: field x is declared again (first on line 5); the last one is kept" in messages
     assert "model A: hasMany relationship r is declared again (first on line 9); the last one is kept" in messages
+
+
+def test_the_declaration_runs_from_the_model_to_the_end_of_its_fields() -> None:
+    converser = read_corpus("Converser")
+    assert (converser.lines.start, converser.declaration) == (7, Lines(7, 32))
+    (model,) = read_models("<?php\n$models['A'] = array(\n  'tableName' => 'a',\n);\n").models
+    assert model.declaration == model.lines
