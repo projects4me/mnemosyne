@@ -22,17 +22,35 @@ async def get_health(monkeypatch: pytest.MonkeyPatch, database_url: str | None) 
 async def test_health_without_a_database_url_reports_not_configured(monkeypatch: pytest.MonkeyPatch) -> None:
     body = await get_health(monkeypatch, None)
 
-    assert body == {"status": "ok", "version": __version__, "database": "not_configured", "repositories": []}
+    assert body == {
+        "status": "ok",
+        "version": __version__,
+        "database": "not_configured",
+        "repositories": [],
+        "gaiaIdentity": "not_configured",
+    }
 
 
 async def test_health_reports_database_ok_when_reachable(monkeypatch: pytest.MonkeyPatch) -> None:
     # SQLite is not used by the service; here it only stands in for "a database that answers".
     body = await get_health(monkeypatch, "sqlite://")
 
-    assert body == {"status": "ok", "version": __version__, "database": "ok", "repositories": []}
+    assert body == {
+        "status": "ok",
+        "version": __version__,
+        "database": "ok",
+        "repositories": [],
+        "gaiaIdentity": "not_configured",
+    }
 
 
 async def test_health_reports_degraded_when_the_database_is_unreachable(monkeypatch: pytest.MonkeyPatch) -> None:
     body = await get_health(monkeypatch, "postgresql+psycopg://u:p@127.0.0.1:1/none")
 
-    assert body == {"status": "degraded", "version": __version__, "database": "unavailable", "repositories": []}
+    assert body == {
+        "status": "degraded",
+        "version": __version__,
+        "database": "unavailable",
+        "repositories": [],
+        "gaiaIdentity": "not_configured",
+    }

@@ -16,6 +16,7 @@ from app.adapters import gaia_transport as transport
 from app.adapters.gaia_auth import GaiaAuth
 from app.adapters.gaia_errors import GaiaUnavailable
 from app.adapters.gaia_gateway import GaiaProject, GaiaRepository, Introspection
+from app.domain.service_credential import ServiceCredential
 
 PAGE_SIZE = 100
 # A safety stop against a Gaia that never ends the paging.
@@ -31,6 +32,10 @@ class GaiaClient:
 
     async def aclose(self) -> None:
         await self._http.aclose()
+
+    def use_credential(self, credential: ServiceCredential) -> None:
+        """Sign in with this credential from now on; called once Mnemosyne has its enrolled credential."""
+        self._auth.use_credential(credential.client_id, credential.client_secret.reveal())
 
     async def introspect(self, token: str) -> Introspection:
         response = await transport.send(self._http, self._auth, "POST", "introspect", data={"token": token})

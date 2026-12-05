@@ -6,6 +6,7 @@ from app.config import Settings
 from app.factories.builder import build_builder
 from app.factories.credentials import build_secret_box
 from app.factories.git import build_git_gateway
+from app.factories.identity import credential_keys_set, enrollment_enabled, fixed_credential_set
 from app.repositories.unit_of_work import SqlUnitOfWork
 from app.security.redaction import SecretRedactor
 from app.services.maintenance import Maintenance
@@ -15,15 +16,13 @@ from app.services.schedule import Scheduler
 
 
 def scheduler_configured(settings: Settings) -> bool:
-    """True when Gaia, the database and the credential keys are all set; without them nothing can be polled."""
+    """True when Gaia (a fixed credential or enrollment, D-009), the database and the credential keys are all set;
+    without them nothing can be polled. The scheduler starts once the service credential exists."""
     return bool(
         settings.gaia_url
-        and settings.gaia_client_id
-        and settings.gaia_client_secret.get_secret_value()
+        and (fixed_credential_set(settings) or enrollment_enabled(settings))
         and settings.database_url
-        and settings.credential_keys is not None
-        and settings.credential_keys.get_secret_value().strip()
-        and settings.credential_key_id
+        and credential_keys_set(settings)
     )
 
 

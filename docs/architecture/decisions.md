@@ -112,6 +112,17 @@ Mnemosyne's behaviour is agreed or changed.
 
 ---
 
+### D-009 — Mnemosyne enrolls itself with Gaia and keeps its credential in a sealed file
+
+| | |
+|---|---|
+| Status | Accepted |
+| Decision | Mnemosyne gets its Gaia identity (service client of kind `mnemosyne`) through Gaia's `serviceenrollment` resource (Gaia RBAC D-066), as Hermes does (Hermes D-019). A fixed `MNEMOSYNE_GAIA_CLIENT_ID`/`_SECRET` wins when either is set: the service then never enrolls. Otherwise, when Gaia and the credential keys are set and `MNEMOSYNE_GAIA_ENROLL` is not `false`, it loads `MNEMOSYNE_DATA_DIR/gaia-service-client.json`; only when there is no file does it enroll: with `MNEMOSYNE_GAIA_ENROLLMENT_TOKEN` Gaia approves the request at once (Gaia D-070); without one Mnemosyne logs the user code once for an admin to approve in Settings > Services and polls `GET /api/v1/serviceenrollment/{id}?pollToken=…` until the secret is delivered. The file holds `clientId` and `serviceClientId` in clear and the secret sealed with the repository credential keys (D-004, AES-256-GCM bound to the client id); it is written to a new mode-600 temp file, synced and renamed. A secret sealed with an older key is sealed again with the current one when loaded. Gaia calls go through `app/adapters/gaia_enrollment.py` (interface `enrollment_gateway.py`), the file through `app/repositories/service_credential_file.py`, the polling and retries through `app/services/enrollment.py`, and `app/services/service_identity.py` decides which credential is used and when it is ready. |
+| Rationale | Gaia creates service clients only through enrollment, so a fixed id and secret must be copied by hand from somewhere; enrolling sends the secret straight from Gaia to Mnemosyne. Sealing it with the keys Mnemosyne already holds keeps the file useless without them. Keeping the fixed settings first changes nothing for existing setups. |
+| Implications | The scheduler starts only once the credential exists; introspection before then fails closed (503 `gaia_unavailable`, D-003). `GET /health` keeps answering and reports `gaiaIdentity`: `ready`, `pending`, `failed` (stored file unreadable; status `degraded`) or `not_configured`. Enrollment failures never stop the service: they are logged (error type and status only) and retried after `MNEMOSYNE_GAIA_ENROLL_RETRY_SECONDS`; network, 5xx and 429 poll answers count as still pending; any other 4xx, `denied`, `expired` or 16 minutes without approval (Gaia's requests live 15) file a new request. The enrollment token is single use: only the first request sends it, and a refused token falls back to approval. A delivered credential is used at once and its save retried until it succeeds, so a failed save never causes a second enrollment while the service runs. An unreadable file (wrong keys, tampered) is not replaced by a new enrollment: the operator fixes the keys or deletes the file. The secret, the enrollment token and the poll token are never logged; the poll token travels in the query string because Gaia's contract puts it there, so `httpx` request logging is kept at WARNING. Secret rotation (Gaia D-068) and deployment are out of scope. |
+
+---
+
 ## Open questions
 
 - How repository credentials are entered and by whom (D-004): admin API, CLI, or a Gaia-side flow that never stores them.

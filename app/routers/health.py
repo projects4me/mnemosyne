@@ -1,4 +1,4 @@
-"""GET /health: liveness, the running version and database reachability."""
+"""GET /health: liveness, the running version, database reachability and the Gaia service identity state."""
 
 from datetime import datetime
 from typing import Literal
@@ -24,6 +24,7 @@ class HealthResponse(BaseModel):
     version: str
     database: Literal["ok", "unavailable", "not_configured"]
     repositories: list[RepositoryActivityResponse]
+    gaiaIdentity: Literal["ready", "pending", "failed", "not_configured"]
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -44,4 +45,5 @@ def health(request: Request) -> HealthResponse:
             )
             for item in report.repositories
         ],
+        gaiaIdentity=report.gaia_identity,
     )

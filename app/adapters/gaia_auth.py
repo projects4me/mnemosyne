@@ -49,6 +49,13 @@ class GaiaAuth:
     def __repr__(self) -> str:
         return f"GaiaAuth(base_url={self._base_url!r}, client_id={self._client_id!r})"
 
+    def use_credential(self, client_id: str, client_secret: str) -> None:
+        """Sign in as this client from now on (an enrolled credential); the cached token is dropped."""
+        self._client_id = client_id.strip()
+        self._client_secret = client_secret.strip()
+        self._token = None
+        self._expires_at = 0.0
+
     async def token(self) -> str:
         """A valid access token, signing in when there is none or it is about to expire."""
         async with self._lock:

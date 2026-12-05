@@ -31,7 +31,8 @@ The first consumer is Clio, the doc agent in Ares.
 - Checks (as CI): `sh scripts/check.sh`, or in Docker:
   `docker compose -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from tests`.
 - Configuration: environment variables with the `MNEMOSYNE_` prefix; see `.env.example`.
-- `GET /health` returns `{"status": "ok", "version": "<version>"}`.
+- `GET /health` returns `status`, `version`, `database`, `repositories` and `gaiaIdentity` (`ready`, `pending` while
+  enrollment waits, `failed` when the stored credential cannot be read, or `not_configured`).
 
 ## Running it locally
 With Docker (starts Mnemosyne and its own pgvector Postgres, migrated on start; data survives restarts in named volumes):
@@ -46,9 +47,14 @@ The manual way:
    not for local runs, its network is internal), create a database and set `MNEMOSYNE_DATABASE_URL` to it.
 2. Migrate: `alembic upgrade head`.
 3. Generate a credential key (see `.env.example`), set `MNEMOSYNE_CREDENTIAL_KEYS` and `MNEMOSYNE_CREDENTIAL_KEY_ID`.
-4. Set `MNEMOSYNE_GAIA_URL`, `MNEMOSYNE_GAIA_CLIENT_ID` and `MNEMOSYNE_GAIA_CLIENT_SECRET`. With these, the database and
-   the keys all set, the app runs the scheduler: registry sync and poll every `MNEMOSYNE_POLL_SECONDS`, an incremental
-   build at `MNEMOSYNE_BUILD_AT` (and a full one when a poll asks for it).
+4. Set `MNEMOSYNE_GAIA_URL`. Mnemosyne enrolls itself with Gaia as a `mnemosyne` service client on first start
+   (decision D-009): with `MNEMOSYNE_GAIA_ENROLLMENT_TOKEN` (a single-use token from Gaia) it is approved at once;
+   without one it logs a user code for an admin to approve in Settings > Services and polls until Gaia delivers the
+   secret. The credential is kept in `MNEMOSYNE_DATA_DIR/gaia-service-client.json`, sealed with the credential keys,
+   so restarts reuse it; delete the file to enroll again. A fixed `MNEMOSYNE_GAIA_CLIENT_ID`/`_SECRET` still wins
+   when set. With Gaia, the database and the keys all set, the app runs the scheduler once the credential exists:
+   registry sync and poll every `MNEMOSYNE_POLL_SECONDS`, an incremental build at `MNEMOSYNE_BUILD_AT` (and a full one
+   when a poll asks for it).
 5. Store a repository's credential (secret on stdin only): `python -m app.cli credentials set <repositoryId> < secret.txt`.
 6. Serve: `python -m app`. Ask with a Gaia token: `GET /facts?subject=Contact`, `POST /validate`, or the MCP tools at `/mcp`.
 
