@@ -1,0 +1,248 @@
+[
+  {
+    "subject": "field:Workspace.projectCount",
+    "predicate": "field_type",
+    "value": {
+      "field": "projectCount",
+      "type": "int"
+    },
+    "quote": "projectCount\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 154,
+      "offsetEnd": 173
+    }
+  },
+  {
+    "subject": "field:Workspace.memberCount",
+    "predicate": "field_type",
+    "value": {
+      "field": "memberCount",
+      "type": "int"
+    },
+    "quote": "memberCount\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 179,
+      "offsetEnd": 197
+    }
+  },
+  {
+    "subject": "field:Workspace.repositoryCount",
+    "predicate": "field_type",
+    "value": {
+      "field": "repositoryCount",
+      "type": "int"
+    },
+    "quote": "repositoryCount\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 203,
+      "offsetEnd": 225
+    }
+  },
+  {
+    "subject": "field:Workspace.agentCount",
+    "predicate": "field_type",
+    "value": {
+      "field": "agentCount",
+      "type": "int"
+    },
+    "quote": "agentCount\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 231,
+      "offsetEnd": 248
+    }
+  },
+  {
+    "subject": "field:Workspace.runsInProgress",
+    "predicate": "field_type",
+    "value": {
+      "field": "runsInProgress",
+      "type": "int"
+    },
+    "quote": "runsInProgress\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 254,
+      "offsetEnd": 275
+    }
+  },
+  {
+    "subject": "field:Workspace.runtimeOnline",
+    "predicate": "field_type",
+    "value": {
+      "field": "runtimeOnline",
+      "type": "boolean"
+    },
+    "quote": "runtimeOnline\n\n\n\nboolean",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 281,
+      "offsetEnd": 305
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "shortCode"
+    },
+    "quote": "Workspace has shortCode and managerId.",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 307,
+      "offsetEnd": 345
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "managerId"
+    },
+    "quote": "Workspace has shortCode and managerId.",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 307,
+      "offsetEnd": 345
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "issueCount"
+    },
+    "quote": "Workspace has no issueCount field; the overview sums the projects' counts.",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 346,
+      "offsetEnd": 420
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectCount"
+    },
+    "quote": "projectCount",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 154,
+      "offsetEnd": 166
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "memberCount"
+    },
+    "quote": "memberCount",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 179,
+      "offsetEnd": 190
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "repositoryCount"
+    },
+    "quote": "repositoryCount",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 203,
+      "offsetEnd": 218
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "agentCount"
+    },
+    "quote": "agentCount",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 231,
+      "offsetEnd": 241
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "runsInProgress"
+    },
+    "quote": "runsInProgress",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 254,
+      "offsetEnd": 268
+    }
+  },
+  {
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "value": {
+      "field": "runtimeOnline"
+    },
+    "quote": "runtimeOnline",
+    "source": {
+      "type": "doc",
+      "id": "workspace-counters",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 281,
+      "offsetEnd": 294
+    }
+  }
+]

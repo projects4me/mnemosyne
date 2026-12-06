@@ -1,0 +1,10 @@
+{
+  "id": "3735",
+  "project": "aprom",
+  "number": 3735,
+  "subject": "Remove owner (assignee) from project model",
+  "description": "As project manager field is added, so there is no need to have owner (assignee) of the project. Remove that and before removal, update the data of the production by mapping assignee data to project manager field.",
+  "comments": [
+    "PR Link: https://github.com/projects4me/prometheus/pull/362"
+  ]
+}

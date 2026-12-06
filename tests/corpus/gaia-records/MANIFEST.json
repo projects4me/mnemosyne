@@ -1,0 +1,359 @@
+{
+  "corpus": "gaia-records",
+  "mnemosyneCommit": "a660c3a",
+  "renderer": "deltos editorExtensions() -> generateHTML / generateText (as Hermes writes Doccontent)",
+  "files": [
+    {
+      "path": "decisions/D-005.md",
+      "sha256": "8f1b93a86d64c48312fba9c53175e6bf2e1151824ba1242866b121e8d95dae2c"
+    },
+    {
+      "path": "decisions/D-008.md",
+      "sha256": "c1336608dee6114b38665c3b82ae35909f50a5455016daddbb310d4ba40de8b0"
+    },
+    {
+      "path": "decisions/D-010.md",
+      "sha256": "ff1c87df9404f3fef4bf0aec0714b8fa556274ec4bc85dd88d52180f8f430c73"
+    },
+    {
+      "path": "decisions/D-012.md",
+      "sha256": "ae1c5fb7d89663dffb53fd9deb23c8df01ddcea7f7e47de261d0a14520251834"
+    },
+    {
+      "path": "decisions/D-013.md",
+      "sha256": "02522c07a5ab1186fe99f0a20b1580afb44e623b1ed40d62d1e0ff863a1113b3"
+    },
+    {
+      "path": "docs/agent-configuration.html",
+      "sha256": "013a45387f02d5e5d5036846d8283ea1f9454205e03dbdc336bc1f5ad3c35c69"
+    },
+    {
+      "path": "docs/agent-configuration.txt",
+      "sha256": "f7b8927a0ec30c58e09c699ed008b0865184af74517c7b650eceb409e1a89ff2"
+    },
+    {
+      "path": "docs/ambiguous-subjects.html",
+      "sha256": "10ffa4f221912f12116854b7e648795821dc3e3bdd200b9b15ae01f4f03f7d3a"
+    },
+    {
+      "path": "docs/ambiguous-subjects.txt",
+      "sha256": "2657e4209fa81be5445ff391e7dc57231fa03bb83b0b2e31de062328c0306b37"
+    },
+    {
+      "path": "docs/comments-and-mentions.html",
+      "sha256": "e195a15c9b9d79c1db18d4baabadcc04f6c81e0b5a822627e67747fbc1b6db08"
+    },
+    {
+      "path": "docs/comments-and-mentions.txt",
+      "sha256": "f96582f5ab0b277e1f02a0f9921ea4c2a4f27f8830636a9cd3421699c209794e"
+    },
+    {
+      "path": "docs/dashboard-widgets.html",
+      "sha256": "7343b899ab8ba0f4eb603397e5ff7d2f5bf337aa1aed7da5e583704824c450ef"
+    },
+    {
+      "path": "docs/dashboard-widgets.txt",
+      "sha256": "0a490125539ef35e04a10a275e1ae223cec028861343b9b5717419470b37344f"
+    },
+    {
+      "path": "docs/doc-storage-design.html",
+      "sha256": "2dfed05c1aa5604ee9bdd7e7ea087884e24eb4bb8a335dedbc091e295564788a"
+    },
+    {
+      "path": "docs/doc-storage-design.txt",
+      "sha256": "3d95f2cda39c3e82998278bf86a30e486d84aafa1f8dff8016f97f8f83301b0c"
+    },
+    {
+      "path": "docs/field-role-conventions.html",
+      "sha256": "18eac05787112a3ce65e867381b6c33a0ba6a9676f023db6e8ea2c2c33479c50"
+    },
+    {
+      "path": "docs/field-role-conventions.txt",
+      "sha256": "e0a467a6e57da700935a9d35704b630ee1c9e1cd40c425698355a6a1c31fb0a1"
+    },
+    {
+      "path": "docs/index.json",
+      "sha256": "3db72262ac61843a2e0b67ca1d4a5318fb2a598dae521d859153345d5b419d92"
+    },
+    {
+      "path": "docs/issue-model-reference.html",
+      "sha256": "1399b97a38986f5d6a0bbf2c6b8478071707c680aab7370a6b18e5d49e20f95a"
+    },
+    {
+      "path": "docs/issue-model-reference.txt",
+      "sha256": "98b99d2e5b3182e153bffee537eb6c1339471efcae1962f242f0955e7ac6e62c"
+    },
+    {
+      "path": "docs/issuelink-architecture.html",
+      "sha256": "8f014dac4c0e7b17e9df210d12804372c0f1a345aeeee8e1a8c1997e6873c72f"
+    },
+    {
+      "path": "docs/issuelink-architecture.txt",
+      "sha256": "f26c57c5106b986ed2544dfdc22ae0638067d53b3f4e93f553337abd6a2f475c"
+    },
+    {
+      "path": "docs/markdown-paste.html",
+      "sha256": "fece2cf785e23d18f58f40f18a5584efae081e9f4e5559f2c2549eac6f29986b"
+    },
+    {
+      "path": "docs/markdown-paste.txt",
+      "sha256": "4c933d46f3e2c8917b1e218f36231cec1f573f4eb0a6ee20e89adb0045bc720c"
+    },
+    {
+      "path": "docs/milestone-notes-stale.html",
+      "sha256": "ed20039f825232c4e3a1781c9f507428d82a79df193667b2e6b16f1c8dd3530b"
+    },
+    {
+      "path": "docs/milestone-notes-stale.txt",
+      "sha256": "c9b288d6378f3781d8fd89eafcfdd3a42cd2dd5882f9801245337866671808e8"
+    },
+    {
+      "path": "docs/planned-notification-rules.html",
+      "sha256": "e7a2fa6b3fc2e23eb58022155682b296b0b35358f1fa355f3b2b0603c23093db"
+    },
+    {
+      "path": "docs/planned-notification-rules.txt",
+      "sha256": "ffe5c1bd2dca39d9e9f5829b8c8153b391182cea15982299920fc7001831060b"
+    },
+    {
+      "path": "docs/project-fields-no-types.html",
+      "sha256": "c17d9305273559df227ea1e5afd306fbc7ef7f60994521ce8f98649da320c258"
+    },
+    {
+      "path": "docs/project-fields-no-types.txt",
+      "sha256": "1a0b5ae86ff0e41e2b34b771cd578f1fbf31de141fe737f2d1d361f59ff28e5b"
+    },
+    {
+      "path": "docs/release-checklist-tasks.html",
+      "sha256": "0d7ab614c9ee1e78701ac7b0a57adda00e4457515a0703dd68c90edbf6f906f2"
+    },
+    {
+      "path": "docs/release-checklist-tasks.txt",
+      "sha256": "4e692394c9e830fe1860ce511e0dff9c2409e3e49c1a2fd1009246bed971bac3"
+    },
+    {
+      "path": "docs/repository-registry.html",
+      "sha256": "bdb7d36c2eae4e274b8ef7d34b227e7a05f20189ec1c8d08a7106a8ed122a1b5"
+    },
+    {
+      "path": "docs/repository-registry.txt",
+      "sha256": "af9a359836eb63378a3f561ae39a42eb4c543e423f7c228bcadfd131660c033f"
+    },
+    {
+      "path": "docs/roles-and-permissions.html",
+      "sha256": "b8bfb5d4fde8bbff2d1b57c5fb18e99b35cf72612d804536cdc78803b03bc534"
+    },
+    {
+      "path": "docs/roles-and-permissions.txt",
+      "sha256": "110bb32af05ba354182366b629582f17490a89bab7603b8f6424422fabfc38bf"
+    },
+    {
+      "path": "docs/saved-searches.html",
+      "sha256": "b2222bd97e56ec680c75ba255c3ded36fd60d6f1ff462aed4d41f320a4719389"
+    },
+    {
+      "path": "docs/saved-searches.txt",
+      "sha256": "eabacbd3c4a2f2fd6c971662672c343a91b98731ea4839002cddfb41e296b4dd"
+    },
+    {
+      "path": "docs/scheduletick-runbook.html",
+      "sha256": "a69d32d928910a3cdac82cba69c5f631ca0c18629496174e397034dd5f81ad40"
+    },
+    {
+      "path": "docs/scheduletick-runbook.txt",
+      "sha256": "32f732db1ba1c60ed8a50ade0fc2b35048170891f564524df2921e44acbf1d07"
+    },
+    {
+      "path": "docs/standup-notes-no-claims.html",
+      "sha256": "c37b6dd2059c56a6041bbfff21bb8ac742aa9385ee31a6ec1a6f7a87490c4a59"
+    },
+    {
+      "path": "docs/standup-notes-no-claims.txt",
+      "sha256": "a16638e8bd5b6044ac02772821127bad91861a3cfd2e7f9056370eabda73f686"
+    },
+    {
+      "path": "docs/timelog-api-guide.html",
+      "sha256": "c31989bc8c11bd4fd17c6654bef3621d38a849487a018404738e134534f5c73c"
+    },
+    {
+      "path": "docs/timelog-api-guide.txt",
+      "sha256": "770d63e5408e9527eb8cf5bdf773f9dba45b8c17285e8255554c3c609a76d8d3"
+    },
+    {
+      "path": "docs/unicode-offsets.html",
+      "sha256": "70d9d623787139d2cf73eb751796c814278bcc46174bb01a6b1008bcc886c820"
+    },
+    {
+      "path": "docs/unicode-offsets.txt",
+      "sha256": "3893149b3fdb4685e6e71b9e9057ce503f5f3f22ef28d9dab48ceef17d34704c"
+    },
+    {
+      "path": "docs/uploads-limits.html",
+      "sha256": "31dcd3b3c45acf956c52fe28a12ca00c72fc700f289fa5996c6cd3cfd1e5c2de"
+    },
+    {
+      "path": "docs/uploads-limits.txt",
+      "sha256": "55b3d2d8f6f8496007236b733426c0bbfe0fcabb94630e8190dd5e18c5a886aa"
+    },
+    {
+      "path": "docs/uploads-old.html",
+      "sha256": "d2e6c370040dbcbe445e5169f5e65e8893bfb34948b8a737d9cc619b4c6aee86"
+    },
+    {
+      "path": "docs/uploads-old.txt",
+      "sha256": "ada228f391fa934d4a86dd5433e984b4ba6287364d7f99b65a425de7a8548d8a"
+    },
+    {
+      "path": "docs/user-profile-privacy.html",
+      "sha256": "7ee340a880ef1dfbd732c43b38470c556ea511af6016082008231dd1e8dc6c22"
+    },
+    {
+      "path": "docs/user-profile-privacy.txt",
+      "sha256": "74484ccded5d79aa635fd8d529e876f9ec61a71bba182bd4372a99b52391fce3"
+    },
+    {
+      "path": "docs/wiki-cleanup-plan.html",
+      "sha256": "a7241740189eefbd36f02e04d77294d0e88e82ed49ebda76c50b0dd64db5f12d"
+    },
+    {
+      "path": "docs/wiki-cleanup-plan.txt",
+      "sha256": "e08f9640b850aec11fbb823a323c34aa027eb1c6bdae87e13c3b4e7facf18edf"
+    },
+    {
+      "path": "docs/wiki-locking.html",
+      "sha256": "04d0573bf3163b9de55daf94f24b0bd0305a607bce6ba42b280a389f94b0356f"
+    },
+    {
+      "path": "docs/wiki-locking.txt",
+      "sha256": "49c1c6631f172e362333bb01880dfba508643f98c7dca4c4e9190f13950f2830"
+    },
+    {
+      "path": "docs/workspace-counters.html",
+      "sha256": "b3774e206af96c81d75d39b1c6f7077f4e9b62fb7985fc72a0b2fd7f2c2c6372"
+    },
+    {
+      "path": "docs/workspace-counters.txt",
+      "sha256": "cd52554f8b17603b9e5d45ccb0b2448affb0081969d69f32de8b8f92fc288b0c"
+    },
+    {
+      "path": "issues/3048.json",
+      "sha256": "fb90baeefebd0013bb14835d63252fcbc3a7ea60b96de5ad5f03465bac196e3f"
+    },
+    {
+      "path": "issues/3220.json",
+      "sha256": "b888d33843bd77e135eeefa0fb696e2fd9330cbedc37701d467823aa2f07524b"
+    },
+    {
+      "path": "issues/3230.json",
+      "sha256": "e96d44c4fd0089659aeac6f62a2f93bf27e57a9c71c541c5e5e8affacafa4449"
+    },
+    {
+      "path": "issues/3246.json",
+      "sha256": "b26749d42f5841f880fbddba342267a5eaa20c6aa55624f85c00e2df6bc4c795"
+    },
+    {
+      "path": "issues/3291.json",
+      "sha256": "ac9821c102402b2f8ea50f8a425c17335b54ee6632d4c849fa9e2ae75469f841"
+    },
+    {
+      "path": "issues/3314.json",
+      "sha256": "6ec9a597d4fb4765062c1cf2abbe97c6e358a372f71d6aa315747f3dbba91624"
+    },
+    {
+      "path": "issues/3317.json",
+      "sha256": "1f5e4162c839f320375bbcdc59eea810ec1718cd0b9fe6c982b4f4a538ca9df5"
+    },
+    {
+      "path": "issues/3330.json",
+      "sha256": "73ccd18da8a253999524be50277c3f788d8944e4d117a387336de756feae3517"
+    },
+    {
+      "path": "issues/3376.json",
+      "sha256": "e74419e4dfb6785446e68626cce94b5354df56a441ea9649c884de7b797e9944"
+    },
+    {
+      "path": "issues/3436.json",
+      "sha256": "3b44e23832b4c0038d9723759899c7cc03a436831837592b1f8fcac7c8a44f70"
+    },
+    {
+      "path": "issues/3437.json",
+      "sha256": "c620ff04e90cb2e19fc0e0c56ca88380ae9ce13c6f119392d5d628617c4998c2"
+    },
+    {
+      "path": "issues/3465.json",
+      "sha256": "83521d895875f3f4b1aa6b4f0e249eacc4caf833be787c17c931e819009e553f"
+    },
+    {
+      "path": "issues/3495.json",
+      "sha256": "28445cd991dfca3ac1b26be94c40bfd801a4969c00a0394fdfec0c427988f1ae"
+    },
+    {
+      "path": "issues/3552.json",
+      "sha256": "9ba6e2ff80666f9503d3db8f9763fdd7bf60aa0de2e7ceede59d056cb85d988b"
+    },
+    {
+      "path": "issues/3648.json",
+      "sha256": "7565565fcc77dd14b323d12c5b4f562e423932074d44b1b23d3fbd8b5e0fe21d"
+    },
+    {
+      "path": "issues/3656.json",
+      "sha256": "5e3deed5f1932359afbbea0cfe042e36cd379437a5ac89c29d41d503a882bd31"
+    },
+    {
+      "path": "issues/3696.json",
+      "sha256": "6bed584b45e3e31738909f6cf89b7822d6fb5f9493edae67f16cab664b116c12"
+    },
+    {
+      "path": "issues/3732.json",
+      "sha256": "0a85b4e09c56bdf9dfcc4010ba5f2cc6d66e741ea30b4ac393428efbf4d659e4"
+    },
+    {
+      "path": "issues/3733.json",
+      "sha256": "58d129271d82d37036a5ea042115367e691be2b04aaa5aed9655a07b04fe2d24"
+    },
+    {
+      "path": "issues/3735.json",
+      "sha256": "f19dc04670d57f6334f238b5dfa8c5001770b31f69acfc83d0d588ec5123dc10"
+    },
+    {
+      "path": "issues/3736.json",
+      "sha256": "14540e4c894e286a982246510eac3fd324adc1f32948ce710cec7d05713dcbd6"
+    },
+    {
+      "path": "issues/3878.json",
+      "sha256": "50fea57b99ab48227f270a8b670170b6551e5702c737b81540720474994d5f43"
+    },
+    {
+      "path": "issues/3891.json",
+      "sha256": "6a17e17af2df49a0863e467f9b5eeb8593a23a0f1dd3fc7659d3e526194a0313"
+    },
+    {
+      "path": "issues/3906.json",
+      "sha256": "9bc6285a0529f3a2307cb2a3ac72be69ad05209f0131dabcc6c8aced6e5ce2c6"
+    },
+    {
+      "path": "issues/3937.json",
+      "sha256": "427c39250b0b59b8ae740b7bc3f265ced0ea94d1861b8ad30621aec92ce541cc"
+    },
+    {
+      "path": "issues/4007.json",
+      "sha256": "b0073f454a565b8246b1ae6e66fd4641e687d6aa531166a9a319b0d4cefe1657"
+    },
+    {
+      "path": "issues/4044.json",
+      "sha256": "af90e4586ed0cae21871c79d7611cdb33a62d6cb84595b41cc7c7fa66fd5cccc"
+    },
+    {
+      "path": "issues/4653.json",
+      "sha256": "6a860d07b707c7ca039c2b02eb931476bae299a40ea186d82c1eed64122135fe"
+    },
+    {
+      "path": "issues/4747.json",
+      "sha256": "7d941317035363414f13dc5eff5c266dac50661c26bf0499b9a04291b39fc869"
+    },
+    {
+      "path": "issues/4941.json",
+      "sha256": "60712c02e04337811d637807dcba0a78a579284cf4d64a7d2b66ba7daa52391d"
+    }
+  ]
+}

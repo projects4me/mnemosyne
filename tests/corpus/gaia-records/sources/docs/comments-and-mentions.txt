@@ -1,0 +1,11 @@
+Comments and mentions
+
+A comment belongs to any record through relatedTo and relatedId. Mentions are rows of their own so notifications can be sent once.
+
+Comment
+
+Comment has comment, the HTML body. comment is a text. Comment has no projectId field: the project comes from the related record.
+
+Mention
+
+Mention has userId, projectId and isNotified. isNotified is a bool. Mentions are never edited, so Mention has no dateModified field.

@@ -1,0 +1,199 @@
+[
+  {
+    "subject": "field:Savedsearch.name",
+    "predicate": "field_type",
+    "value": {
+      "field": "name",
+      "type": "varchar"
+    },
+    "quote": "name\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 135,
+      "offsetEnd": 150
+    }
+  },
+  {
+    "subject": "field:Savedsearch.searchquery",
+    "predicate": "field_type",
+    "value": {
+      "field": "searchquery",
+      "type": "text"
+    },
+    "quote": "searchquery\n\n\n\ntext",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 180,
+      "offsetEnd": 199
+    }
+  },
+  {
+    "subject": "field:Savedsearch.public",
+    "predicate": "field_type",
+    "value": {
+      "field": "public",
+      "type": "bool"
+    },
+    "quote": "public\n\n\n\nbool",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 222,
+      "offsetEnd": 236
+    }
+  },
+  {
+    "subject": "field:Savedsearch.projectId",
+    "predicate": "field_type",
+    "value": {
+      "field": "projectId",
+      "type": "varchar"
+    },
+    "quote": "projectId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 272,
+      "offsetEnd": 292
+    }
+  },
+  {
+    "subject": "field:Savedsearch.relatedTo",
+    "predicate": "field_type",
+    "value": {
+      "field": "relatedTo",
+      "type": "varchar"
+    },
+    "quote": "relatedTo\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 303,
+      "offsetEnd": 323
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "has_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "Savedsearch has deleted; it has no dateModified field.",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 405,
+      "offsetEnd": 459
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "dateModified"
+    },
+    "quote": "Savedsearch has deleted; it has no dateModified field.",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 405,
+      "offsetEnd": 459
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "has_field",
+    "value": {
+      "field": "name"
+    },
+    "quote": "name",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 135,
+      "offsetEnd": 139
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "has_field",
+    "value": {
+      "field": "searchquery"
+    },
+    "quote": "searchquery",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 180,
+      "offsetEnd": 191
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "has_field",
+    "value": {
+      "field": "public"
+    },
+    "quote": "public",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 222,
+      "offsetEnd": 228
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "projectId",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 272,
+      "offsetEnd": 281
+    }
+  },
+  {
+    "subject": "model:Savedsearch",
+    "predicate": "has_field",
+    "value": {
+      "field": "relatedTo"
+    },
+    "quote": "relatedTo",
+    "source": {
+      "type": "doc",
+      "id": "saved-searches",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 303,
+      "offsetEnd": 312
+    }
+  }
+]

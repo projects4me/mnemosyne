@@ -1,0 +1,10 @@
+{
+  "id": "3736",
+  "project": "agaia",
+  "number": 3736,
+  "subject": "Remove assignee field from project model",
+  "description": "Details:\n\nhttps://prom.projects4.me/app/project/aprom/issue/3735",
+  "comments": [
+    "PR Link:     https://github.com/projects4me/gaia/pull/145"
+  ]
+}

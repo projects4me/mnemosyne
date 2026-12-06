@@ -1,0 +1,380 @@
+[
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "subject"
+    },
+    "quote": "subject",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 240,
+      "offsetEnd": 247
+    }
+  },
+  {
+    "subject": "field:Issue.subject",
+    "predicate": "field_type",
+    "value": {
+      "field": "subject",
+      "type": "varchar"
+    },
+    "quote": "subject\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 240,
+      "offsetEnd": 258
+    }
+  },
+  {
+    "subject": "field:Issue.description",
+    "predicate": "field_type",
+    "value": {
+      "field": "description",
+      "type": "text"
+    },
+    "quote": "description\n\n\n\ntext",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 293,
+      "offsetEnd": 312
+    }
+  },
+  {
+    "subject": "field:Issue.issueNumber",
+    "predicate": "field_type",
+    "value": {
+      "field": "issueNumber",
+      "type": "int"
+    },
+    "quote": "issueNumber\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 343,
+      "offsetEnd": 361
+    }
+  },
+  {
+    "subject": "field:Issue.startDate",
+    "predicate": "field_type",
+    "value": {
+      "field": "startDate",
+      "type": "date"
+    },
+    "quote": "startDate\n\n\n\ndate",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 409,
+      "offsetEnd": 426
+    }
+  },
+  {
+    "subject": "field:Issue.endDate",
+    "predicate": "field_type",
+    "value": {
+      "field": "endDate",
+      "type": "date"
+    },
+    "quote": "endDate\n\n\n\ndate",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 445,
+      "offsetEnd": 460
+    }
+  },
+  {
+    "subject": "field:Issue.isPlanned",
+    "predicate": "field_type",
+    "value": {
+      "field": "isPlanned",
+      "type": "bool"
+    },
+    "quote": "isPlanned\n\n\n\nbool",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 479,
+      "offsetEnd": 496
+    }
+  },
+  {
+    "subject": "field:Issue.isReopened",
+    "predicate": "field_type",
+    "value": {
+      "field": "isReopened",
+      "type": "bool"
+    },
+    "quote": "isReopened\n\n\n\nbool",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 525,
+      "offsetEnd": 543
+    }
+  },
+  {
+    "subject": "field:Issue.lastActivityDate",
+    "predicate": "field_type",
+    "value": {
+      "field": "lastActivityDate",
+      "type": "datetime"
+    },
+    "quote": "lastActivityDate\n\n\n\ndatetime",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 589,
+      "offsetEnd": 617
+    }
+  },
+  {
+    "subject": "field:Issue.deleted",
+    "predicate": "field_type",
+    "value": {
+      "field": "deleted",
+      "type": "bool"
+    },
+    "quote": "deleted\n\n\n\nbool",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 660,
+      "offsetEnd": 675
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "assignee"
+    },
+    "quote": "Issue has assignee, owner and reportedUser; all three hold user ids.",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 743,
+      "offsetEnd": 811
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "owner"
+    },
+    "quote": "Issue has assignee, owner and reportedUser; all three hold user ids.",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 743,
+      "offsetEnd": 811
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "reportedUser"
+    },
+    "quote": "Issue has assignee, owner and reportedUser; all three hold user ids.",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 743,
+      "offsetEnd": 811
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "role_name",
+    "value": {
+      "role": "creator",
+      "field": "createdUser"
+    },
+    "quote": "The creator is kept apart in createdUser, which the framework sets on create.",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 812,
+      "offsetEnd": 889
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectShortcode"
+    },
+    "quote": "The issue keeps the project's short code next to the id: Issue has projectShortcode, so lists can build links without a join.",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 891,
+      "offsetEnd": 1016
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "description"
+    },
+    "quote": "description",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 293,
+      "offsetEnd": 304
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "issueNumber"
+    },
+    "quote": "issueNumber",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 343,
+      "offsetEnd": 354
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "startDate"
+    },
+    "quote": "startDate",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 409,
+      "offsetEnd": 418
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "endDate"
+    },
+    "quote": "endDate",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 445,
+      "offsetEnd": 452
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "isPlanned"
+    },
+    "quote": "isPlanned",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 479,
+      "offsetEnd": 488
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "isReopened"
+    },
+    "quote": "isReopened",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 525,
+      "offsetEnd": 535
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "lastActivityDate"
+    },
+    "quote": "lastActivityDate",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 589,
+      "offsetEnd": 605
+    }
+  },
+  {
+    "subject": "model:Issue",
+    "predicate": "has_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "deleted",
+    "source": {
+      "type": "doc",
+      "id": "issue-model-reference",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 660,
+      "offsetEnd": 667
+    }
+  }
+]

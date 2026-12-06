@@ -1,0 +1,8 @@
+{
+  "id": "3436",
+  "project": "agaia",
+  "number": 3436,
+  "subject": "Remove searchF field from permission model",
+  "description": "As readF and searchF do the same thing (GET action) So remove searchF from the model.",
+  "comments": []
+}

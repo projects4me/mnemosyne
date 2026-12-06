@@ -1,0 +1,35 @@
+[
+  {
+    "subject": "model:Doccontent",
+    "predicate": "has_field",
+    "value": {
+      "field": "plainText"
+    },
+    "quote": "Doccontent has plainText (Mnemosyne indexes it).",
+    "source": {
+      "type": "doc",
+      "id": "release-checklist-tasks",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 108,
+      "offsetEnd": 156
+    }
+  },
+  {
+    "subject": "field:Doccontent.byteSize",
+    "predicate": "field_type",
+    "value": {
+      "field": "byteSize",
+      "type": "int"
+    },
+    "quote": "byteSize is an int.",
+    "source": {
+      "type": "doc",
+      "id": "release-checklist-tasks",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 160,
+      "offsetEnd": 179
+    }
+  }
+]

@@ -1,0 +1,63 @@
+Standup notes, week 49
+
+Present: Person A, Person B, Person C. Person D sent notes.
+
+Release rota
+
+
+
+
+
+
+
+Name
+
+
+
+Week
+
+
+
+
+
+Person A
+
+
+
+49
+
+
+
+
+
+Person C
+
+
+
+50
+
+Updates
+
+
+
+
+
+Person B shipped claude-issue-5417 with ai ship; review is with Person A.
+
+
+
+The deleted rows from Friday's import were restored from the backup; nobody needs to re-enter time.
+
+
+
+The issue has a deleted flag in the old export, so the CSV still shows them. Ignore it.
+
+
+
+Field trip to the client office is on Thursday. The type of the meeting is a workshop.
+
+
+
+git merge origin/dev is the fix when ai commit refuses; dev is a branch, not a field.
+
+Next standup: Monday.

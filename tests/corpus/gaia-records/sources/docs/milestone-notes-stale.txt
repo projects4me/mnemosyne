@@ -1,0 +1,25 @@
+Milestone notes (2024)
+
+Notes from when milestones were added. Some of this was never built; check the model before relying on it.
+
+Milestone
+
+
+
+
+
+Milestone has isClosed, set when every issue in it is done.
+
+
+
+milestoneType is an int: 1 for a sprint, 2 for a release.
+
+
+
+There is no projectId field; milestones are global and issues pick one.
+
+
+
+Milestone has status and endDate.
+
+Old screenshots show a Closed badge; it was computed in the UI.

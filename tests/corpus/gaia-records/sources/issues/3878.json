@@ -1,0 +1,10 @@
+{
+  "id": "3878",
+  "project": "agaia",
+  "number": 3878,
+  "subject": "Add more fields to User Model",
+  "description": "Extend the User model by introducing lastActivityAt and dateJoined fields to improve user lifecycle tracking and activity visibility across the platform.\n\nThese fields will support enhanced user management capabilities by enabling the system to track when a user joined the platform and when they were last active. This information will be used for administrative insights, activity monitoring, and future reporting features.",
+  "comments": [
+    "PR Link: https://github.com/projects4me/gaia/pull/154"
+  ]
+}

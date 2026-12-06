@@ -1,0 +1,13 @@
+Ideas and plans — field guide 🧭
+
+Nestor turns an idea into a plan 📋 and the plan into issues. This page is for people who read the raw records — “what is in a plan?”
+
+Idea
+
+👉 Idea has title and status. Ein Idee hat einen Titel; ایک آئیڈیا کا عنوان ہوتا ہے۔ description is a text.
+
+Ideaplan
+
+Each re-plan adds a version — never edits one ✅. Ideaplan has ideaId, version and body. version is an int — the pair (ideaId, version) is unique. body is a text holding the plan JSON.
+
+Fehler 🚫: error is a text, empty when the plan succeeded.

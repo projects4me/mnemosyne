@@ -1,0 +1,131 @@
+[
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "name"
+    },
+    "quote": "name",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 199,
+      "offsetEnd": 203
+    }
+  },
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "shortCode"
+    },
+    "quote": "shortCode",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 225,
+      "offsetEnd": 234
+    }
+  },
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "workspaceId"
+    },
+    "quote": "workspaceId",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 279,
+      "offsetEnd": 290
+    }
+  },
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectManager"
+    },
+    "quote": "projectManager",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 309,
+      "offsetEnd": 323
+    }
+  },
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "estimatedBudget"
+    },
+    "quote": "estimatedBudget",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 340,
+      "offsetEnd": 355
+    }
+  },
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "vision"
+    },
+    "quote": "vision",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 371,
+      "offsetEnd": 377
+    }
+  },
+  {
+    "subject": "field:Project.estimatedBudget",
+    "predicate": "field_type",
+    "value": {
+      "field": "estimatedBudget",
+      "type": "float"
+    },
+    "quote": "estimatedBudget is a float, so the input accepts decimals.",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 457,
+      "offsetEnd": 515
+    }
+  },
+  {
+    "subject": "model:Project",
+    "predicate": "has_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "Deleting a project is a soft delete: Project has deleted, and the list filters on it.",
+    "source": {
+      "type": "doc",
+      "id": "project-fields-no-types",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 517,
+      "offsetEnd": 602
+    }
+  }
+]

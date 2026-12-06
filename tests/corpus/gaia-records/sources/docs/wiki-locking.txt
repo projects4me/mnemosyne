@@ -1,0 +1,7 @@
+Wiki page locking
+
+Locked pages can be read by everyone and edited by the project manager only.
+
+Wiki has locked, and the editor hides the toolbar when it is set. locked is a bool.
+
+Votes on a page are counted in upvotes; upvotes is an int.

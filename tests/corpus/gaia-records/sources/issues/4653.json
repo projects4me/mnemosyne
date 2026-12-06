@@ -1,0 +1,14 @@
+{
+  "id": "4653",
+  "project": "agaia",
+  "number": 4653,
+  "subject": "Metadata: `system` field flag for fields hidden from the API and not audited",
+  "description": "Gaia has no way to mark a column as managed by the system. Search is about to add columns to module tables (an embedding vector, the text it was made from, hashes, timestamps) that must never reach API clients, never be written by users and never be audited. This issue adds a generic field flag for that.\nChanges\n- Field property 'system' => true in model metadata, read through the meta manager (core/libs/meta/manager.php), with a helper listing a model's system fields.\n- Responses: system fields are never serialized, for the record itself, included relationships, fields= (silently omitted, like denied fields in D-033) and CSV export.\n- Writes: system fields in a user request body (POST/PUT/PATCH) are discarded, like denied write fields (D-034).\n- Not in the field-ACL catalog (AclMapCatalog) and not usable by users in query clauses or sort (rejected like an unknown field).\n- auditBehavior skips system fields.\n- Opt-in access for specific internal paths is left to the code that needs it (first: the Ares search-column access); no generic bypass.\n- Record it as a decision in the relevant docs/architecture/*/decisions.md; regenerate docs/generated.\n- Tests on a fixture model: absent from GET/list/include/fields=, discarded on PATCH, rejected in a query clause, not in the audit diff, not in the permission catalog.\nAcceptance: a field flagged system is invisible and read-only through the REST API and never appears in audit rows; unflagged fields behave as before.\nOut of scope: any real model using the flag.\nEstimated files: 9",
+  "comments": [
+    "Agent Agamemnon: left with the owner, no triage\nincident type 'other' is outside Agent Agamemnon's premise.",
+    "Agent Odysseus: run failed\nClaude run ended with success: Failed to authenticate: OAuth session expired and could not be refreshed\nTalos log: dev-tools/talos/state/logs/odysseus-4653-20261118-141812.json",
+    "Agent Agamemnon: left with the owner, no triage\nincident type 'other' is outside Agent Agamemnon's premise.",
+    "PR opened: gaia#276 (commit b497b828, based on c4746edc).\nDecisions:\n- No generic bypass. Internal code that needs a system field (Ares search columns) uses the model directly.\n- CSV export needs no change: its headers come from the ACL-filtered data.\n- Review fixes in the ship run: Acl::isSystemField now fails closed (denies) if the metadata cannot be read, and delegates to metaManager; only a literal 'system' => true sets the flag (shared Manager::isSystemFieldMeta, also used by AclMapCatalog).\nFollow-ups (not done here):\n- Relationship wildcard selects (rel.*) still fetch system columns fro …",
+    "Agent Agamemnon: merged by a person\nPR gaia#276 merged by Person A; set done."
+  ]
+}

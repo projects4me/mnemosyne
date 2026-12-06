@@ -1,4 +1,4 @@
-"""JSON form of facts, evidence and conventions, as docs/contract.md shows them (camelCase keys).
+"""JSON form of facts, evidence, conventions and claims, as docs/contract.md shows them (camelCase keys).
 
 Used by the fixture corpus' expected files and the API. Reading raises `SerialisationError` on anything that is
 not a valid domain object, so a malformed expected file or row fails loudly instead of yielding a partial fact.
@@ -7,6 +7,7 @@ not a valid domain object, so a malformed expected file or row fails loudly inst
 from collections.abc import Callable, Mapping
 from typing import TypeGuard, TypeVar
 
+from app.domain.claims import Claim, ClaimPredicate, SourceRef, SourceType
 from app.domain.conventions import Convention, ConventionException
 from app.domain.facts import CONVENTION_PREDICATE, Evidence, Fact, JsonValue, Kind
 
@@ -34,6 +35,29 @@ def fact_to_json(fact: Fact) -> dict[str, JsonValue]:
         "value": fact.value,
         "kind": fact.kind.value,
         "evidence": [evidence_to_json(item) for item in fact.evidence],
+    }
+
+
+def source_to_json(source: SourceRef) -> dict[str, JsonValue]:
+    data: dict[str, JsonValue] = {"type": source.type.value}
+    if source.type is SourceType.DECISION:
+        data["path"] = source.path
+    else:
+        data["id"] = source.gaia_id
+        data["projectId"] = source.project_id
+    data["field"] = source.field
+    data["offsetStart"] = source.offset_start
+    data["offsetEnd"] = source.offset_end
+    return data
+
+
+def claim_to_json(claim: Claim) -> dict[str, JsonValue]:
+    return {
+        "subject": claim.subject,
+        "predicate": claim.predicate.value,
+        "value": dict(claim.value),
+        "quote": claim.quote,
+        "source": source_to_json(claim.source),
     }
 
 
@@ -89,6 +113,47 @@ def fact_from_json(data: object) -> Fact:
             value=_value(obj),
             kind=kind,
             evidence=evidence,
+        ),
+    )
+
+
+def source_from_json(data: object) -> SourceRef:
+    obj = _object(data, "claim source")
+    type_name = _str(obj, "type")
+    try:
+        source_type = SourceType(type_name)
+    except ValueError:
+        raise SerialisationError(f"claim source: unknown type {type_name!r}") from None
+    is_decision = source_type is SourceType.DECISION
+    return _build(
+        "claim source",
+        lambda: SourceRef(
+            type=source_type,
+            field=_str(obj, "field"),
+            offset_start=_int(obj, "offsetStart"),
+            offset_end=_int(obj, "offsetEnd"),
+            gaia_id=None if is_decision else _str(obj, "id"),
+            project_id=None if is_decision else _str(obj, "projectId"),
+            path=_str(obj, "path") if is_decision else None,
+        ),
+    )
+
+
+def claim_from_json(data: object) -> Claim:
+    obj = _object(data, "claim")
+    predicate_name = _str(obj, "predicate")
+    try:
+        predicate = ClaimPredicate(predicate_name)
+    except ValueError:
+        raise SerialisationError(f"claim: unknown predicate {predicate_name!r}") from None
+    value = _value(obj)
+    if not isinstance(value, dict):
+        raise SerialisationError("claim: 'value' must be a JSON object")
+    source = source_from_json(_field(obj, "source"))
+    return _build(
+        "claim",
+        lambda: Claim(
+            subject=_str(obj, "subject"), predicate=predicate, value=value, quote=_str(obj, "quote"), source=source
         ),
     )
 

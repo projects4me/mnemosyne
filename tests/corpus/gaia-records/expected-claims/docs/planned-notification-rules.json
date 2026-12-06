@@ -1,0 +1,215 @@
+[
+  {
+    "subject": "field:Notificationrule.userId",
+    "predicate": "field_type",
+    "value": {
+      "field": "userId",
+      "type": "varchar"
+    },
+    "quote": "userId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 233,
+      "offsetEnd": 250
+    }
+  },
+  {
+    "subject": "field:Notificationrule.eventType",
+    "predicate": "field_type",
+    "value": {
+      "field": "eventType",
+      "type": "varchar"
+    },
+    "quote": "eventType\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 256,
+      "offsetEnd": 276
+    }
+  },
+  {
+    "subject": "field:Notificationrule.projectId",
+    "predicate": "field_type",
+    "value": {
+      "field": "projectId",
+      "type": "varchar"
+    },
+    "quote": "projectId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 282,
+      "offsetEnd": 302
+    }
+  },
+  {
+    "subject": "field:Notificationrule.muted",
+    "predicate": "field_type",
+    "value": {
+      "field": "muted",
+      "type": "bool"
+    },
+    "quote": "muted\n\n\n\nbool",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 308,
+      "offsetEnd": 321
+    }
+  },
+  {
+    "subject": "field:Notificationrule.deleted",
+    "predicate": "field_type",
+    "value": {
+      "field": "deleted",
+      "type": "bool"
+    },
+    "quote": "deleted\n\n\n\nbool",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 327,
+      "offsetEnd": 342
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "dateCreated"
+    },
+    "quote": "Like every model, Notificationrule has dateCreated and createdUser.",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 344,
+      "offsetEnd": 411
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "createdUser"
+    },
+    "quote": "Like every model, Notificationrule has dateCreated and createdUser.",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 344,
+      "offsetEnd": 411
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "dateModified"
+    },
+    "quote": "It has no dateModified field: a change replaces the rule.",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 412,
+      "offsetEnd": 469
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "userId"
+    },
+    "quote": "userId",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 233,
+      "offsetEnd": 239
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "eventType"
+    },
+    "quote": "eventType",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 256,
+      "offsetEnd": 265
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "projectId",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 282,
+      "offsetEnd": 291
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "muted"
+    },
+    "quote": "muted",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 308,
+      "offsetEnd": 313
+    }
+  },
+  {
+    "subject": "model:Notificationrule",
+    "predicate": "has_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "deleted",
+    "source": {
+      "type": "doc",
+      "id": "planned-notification-rules",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 327,
+      "offsetEnd": 334
+    }
+  }
+]

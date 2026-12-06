@@ -1,0 +1,83 @@
+[
+  {
+    "subject": "model:Milestone",
+    "predicate": "has_field",
+    "value": {
+      "field": "isClosed"
+    },
+    "quote": "Milestone has isClosed, set when every issue in it is done.",
+    "source": {
+      "type": "doc",
+      "id": "milestone-notes-stale",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 147,
+      "offsetEnd": 206
+    }
+  },
+  {
+    "subject": "field:Milestone.milestoneType",
+    "predicate": "field_type",
+    "value": {
+      "field": "milestoneType",
+      "type": "int"
+    },
+    "quote": "milestoneType is an int: 1 for a sprint, 2 for a release.",
+    "source": {
+      "type": "doc",
+      "id": "milestone-notes-stale",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 210,
+      "offsetEnd": 267
+    }
+  },
+  {
+    "subject": "model:Milestone",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "There is no projectId field; milestones are global and issues pick one.",
+    "source": {
+      "type": "doc",
+      "id": "milestone-notes-stale",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 271,
+      "offsetEnd": 342
+    }
+  },
+  {
+    "subject": "model:Milestone",
+    "predicate": "has_field",
+    "value": {
+      "field": "status"
+    },
+    "quote": "Milestone has status and endDate.",
+    "source": {
+      "type": "doc",
+      "id": "milestone-notes-stale",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 346,
+      "offsetEnd": 379
+    }
+  },
+  {
+    "subject": "model:Milestone",
+    "predicate": "has_field",
+    "value": {
+      "field": "endDate"
+    },
+    "quote": "Milestone has status and endDate.",
+    "source": {
+      "type": "doc",
+      "id": "milestone-notes-stale",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 346,
+      "offsetEnd": 379
+    }
+  }
+]

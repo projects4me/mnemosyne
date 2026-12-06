@@ -1,0 +1,69 @@
+[
+  {
+    "subject": "model:User",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "password"
+    },
+    "quote": "User has no password field: passwords live in the identity provider.",
+    "source": {
+      "type": "doc",
+      "id": "user-profile-privacy",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 213,
+      "offsetEnd": 281
+    }
+  },
+  {
+    "subject": "field:User.email",
+    "predicate": "field_type",
+    "value": {
+      "field": "email",
+      "type": "varchar"
+    },
+    "quote": "email is a varchar and dateOfBirth is a date.",
+    "source": {
+      "type": "doc",
+      "id": "user-profile-privacy",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 282,
+      "offsetEnd": 327
+    }
+  },
+  {
+    "subject": "field:User.dateOfBirth",
+    "predicate": "field_type",
+    "value": {
+      "field": "dateOfBirth",
+      "type": "date"
+    },
+    "quote": "email is a varchar and dateOfBirth is a date.",
+    "source": {
+      "type": "doc",
+      "id": "user-profile-privacy",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 282,
+      "offsetEnd": 327
+    }
+  },
+  {
+    "subject": "field:User.failedLoginAttempts",
+    "predicate": "field_type",
+    "value": {
+      "field": "failedLoginAttempts",
+      "type": "int"
+    },
+    "quote": "failedLoginAttempts is an int, reset on a good login.",
+    "source": {
+      "type": "doc",
+      "id": "user-profile-privacy",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 329,
+      "offsetEnd": 382
+    }
+  }
+]

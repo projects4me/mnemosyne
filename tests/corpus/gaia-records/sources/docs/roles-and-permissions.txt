@@ -1,0 +1,11 @@
+Roles and permissions
+
+A role is a named set of permissions; a user gets roles per project through memberships.
+
+Role
+
+Role has name, description and groupEntity. Role has deleted. The creation time of a role is dateCreated; the creator is createdUser.
+
+Membership
+
+Membership has userId and projectId. Memberships track when someone was last active: lastActivityDate is a datetime. The creation time of a membership is createdAt.

@@ -1,0 +1,52 @@
+[
+  {
+    "subject": "model:Wiki",
+    "predicate": "has_field",
+    "value": {
+      "field": "locked"
+    },
+    "quote": "Wiki has locked, and the editor hides the toolbar when it is set.",
+    "source": {
+      "type": "doc",
+      "id": "wiki-locking",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 97,
+      "offsetEnd": 162
+    }
+  },
+  {
+    "subject": "field:Wiki.locked",
+    "predicate": "field_type",
+    "value": {
+      "field": "locked",
+      "type": "bool"
+    },
+    "quote": "locked is a bool.",
+    "source": {
+      "type": "doc",
+      "id": "wiki-locking",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 163,
+      "offsetEnd": 180
+    }
+  },
+  {
+    "subject": "field:Wiki.upvotes",
+    "predicate": "field_type",
+    "value": {
+      "field": "upvotes",
+      "type": "int"
+    },
+    "quote": "Votes on a page are counted in upvotes; upvotes is an int.",
+    "source": {
+      "type": "doc",
+      "id": "wiki-locking",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 182,
+      "offsetEnd": 240
+    }
+  }
+]

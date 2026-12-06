@@ -1,0 +1,167 @@
+[
+  {
+    "subject": "field:Issuelink.sourceIssueId",
+    "predicate": "field_type",
+    "value": {
+      "field": "sourceIssueId",
+      "type": "varchar"
+    },
+    "quote": "sourceIssueId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 634,
+      "offsetEnd": 658
+    }
+  },
+  {
+    "subject": "field:Issuelink.targetIssueId",
+    "predicate": "field_type",
+    "value": {
+      "field": "targetIssueId",
+      "type": "varchar"
+    },
+    "quote": "targetIssueId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 698,
+      "offsetEnd": 722
+    }
+  },
+  {
+    "subject": "field:Issuelink.type",
+    "predicate": "field_type",
+    "value": {
+      "field": "type",
+      "type": "varchar"
+    },
+    "quote": "type\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 754,
+      "offsetEnd": 769
+    }
+  },
+  {
+    "subject": "field:Issuelink.projectId",
+    "predicate": "field_type",
+    "value": {
+      "field": "projectId",
+      "type": "varchar"
+    },
+    "quote": "projectId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 803,
+      "offsetEnd": 823
+    }
+  },
+  {
+    "subject": "field:Issuelink.targetProjectId",
+    "predicate": "field_type",
+    "value": {
+      "field": "targetProjectId",
+      "type": "varchar"
+    },
+    "quote": "targetProjectId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 859,
+      "offsetEnd": 885
+    }
+  },
+  {
+    "subject": "model:Issuelink",
+    "predicate": "has_field",
+    "value": {
+      "field": "sourceIssueId"
+    },
+    "quote": "sourceIssueId",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 634,
+      "offsetEnd": 647
+    }
+  },
+  {
+    "subject": "model:Issuelink",
+    "predicate": "has_field",
+    "value": {
+      "field": "targetIssueId"
+    },
+    "quote": "targetIssueId",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 698,
+      "offsetEnd": 711
+    }
+  },
+  {
+    "subject": "model:Issuelink",
+    "predicate": "has_field",
+    "value": {
+      "field": "type"
+    },
+    "quote": "type",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 754,
+      "offsetEnd": 758
+    }
+  },
+  {
+    "subject": "model:Issuelink",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "projectId",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 803,
+      "offsetEnd": 812
+    }
+  },
+  {
+    "subject": "model:Issuelink",
+    "predicate": "has_field",
+    "value": {
+      "field": "targetProjectId"
+    },
+    "quote": "targetProjectId",
+    "source": {
+      "type": "doc",
+      "id": "issuelink-architecture",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 859,
+      "offsetEnd": 874
+    }
+  }
+]

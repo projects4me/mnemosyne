@@ -1,0 +1,99 @@
+[
+  {
+    "subject": "model:Scheduletick",
+    "predicate": "has_field",
+    "value": {
+      "field": "name"
+    },
+    "quote": "Scheduletick has name, slot and serviceClientId.",
+    "source": {
+      "type": "doc",
+      "id": "scheduletick-runbook",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 152,
+      "offsetEnd": 200
+    }
+  },
+  {
+    "subject": "model:Scheduletick",
+    "predicate": "has_field",
+    "value": {
+      "field": "slot"
+    },
+    "quote": "Scheduletick has name, slot and serviceClientId.",
+    "source": {
+      "type": "doc",
+      "id": "scheduletick-runbook",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 152,
+      "offsetEnd": 200
+    }
+  },
+  {
+    "subject": "model:Scheduletick",
+    "predicate": "has_field",
+    "value": {
+      "field": "serviceClientId"
+    },
+    "quote": "Scheduletick has name, slot and serviceClientId.",
+    "source": {
+      "type": "doc",
+      "id": "scheduletick-runbook",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 152,
+      "offsetEnd": 200
+    }
+  },
+  {
+    "subject": "field:Scheduletick.slot",
+    "predicate": "field_type",
+    "value": {
+      "field": "slot",
+      "type": "datetime"
+    },
+    "quote": "slot is a datetime, truncated to the minute.",
+    "source": {
+      "type": "doc",
+      "id": "scheduletick-runbook",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 201,
+      "offsetEnd": 245
+    }
+  },
+  {
+    "subject": "model:Scheduletick",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "dateModified"
+    },
+    "quote": "Ticks are never edited: Scheduletick has no dateModified field and no createdUser field.",
+    "source": {
+      "type": "doc",
+      "id": "scheduletick-runbook",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 246,
+      "offsetEnd": 334
+    }
+  },
+  {
+    "subject": "model:Scheduletick",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "createdUser"
+    },
+    "quote": "Ticks are never edited: Scheduletick has no dateModified field and no createdUser field.",
+    "source": {
+      "type": "doc",
+      "id": "scheduletick-runbook",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 246,
+      "offsetEnd": 334
+    }
+  }
+]

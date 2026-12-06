@@ -1,0 +1,11 @@
+User profile: what other people see
+
+The profile page shows public fields to every member and the rest only to the user.
+
+User
+
+Public: name, title, githubUrl, profilePicture. Private: email, phone, dateOfBirth.
+
+User has no password field: passwords live in the identity provider. email is a varchar and dateOfBirth is a date.
+
+failedLoginAttempts is an int, reset on a good login.

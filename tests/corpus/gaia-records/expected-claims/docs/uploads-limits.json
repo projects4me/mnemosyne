@@ -1,0 +1,35 @@
+[
+  {
+    "subject": "field:Upload.fileSize",
+    "predicate": "field_type",
+    "value": {
+      "field": "fileSize",
+      "type": "varchar"
+    },
+    "quote": "fileSize is a varchar (the client sends a string such as \"2.4 MB\"), so sorting by size needs a parse.",
+    "source": {
+      "type": "doc",
+      "id": "uploads-limits",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 105,
+      "offsetEnd": 206
+    }
+  },
+  {
+    "subject": "model:Upload",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "Upload has no deleted field: removing an attachment deletes the row and the file.",
+    "source": {
+      "type": "doc",
+      "id": "uploads-limits",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 207,
+      "offsetEnd": 288
+    }
+  }
+]

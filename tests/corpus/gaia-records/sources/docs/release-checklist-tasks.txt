@@ -1,0 +1,19 @@
+Docs release checklist
+
+Before the Docs release, check the content model with the backend.
+
+Doccontent
+
+
+
+
+
+Doccontent has plainText (Mnemosyne indexes it).
+
+
+
+byteSize is an int.
+
+
+
+Doccontent has wordCount for the status bar.

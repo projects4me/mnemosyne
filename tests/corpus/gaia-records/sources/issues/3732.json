@@ -1,0 +1,8 @@
+{
+  "id": "3732",
+  "project": "aprom",
+  "number": 3732,
+  "subject": "Add Project manager field in project model",
+  "description": "Project manager field will be required to add a membership against a user while creating the project.\n\nIf there is no membership against the project, then no one will be able to access the project. So it's necessary to add at least one membership after the creation of the project.",
+  "comments": []
+}

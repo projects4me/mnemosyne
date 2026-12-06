@@ -1,0 +1,11 @@
+{
+  "id": "3891",
+  "project": "agaia",
+  "number": 3891,
+  "subject": "Update index type of email field",
+  "description": "We can't rely on the email field of the user model as a unique index because when the user is deleted, the soft deletion of the user will be happened. So when the user is created with the same email address, we'll get a data integrity error at the database level.\n\nThat's why we're going to make the email a plain index.",
+  "comments": [
+    "PR Link: https://github.com/projects4me/gaia/pull/158",
+    "Unable to create a user using an email that was already used and then deleted."
+  ]
+}

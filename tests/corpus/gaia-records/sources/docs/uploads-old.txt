@@ -1,0 +1,7 @@
+Attachments (old design)
+
+Files attached to issues and comments are uploads.
+
+Upload
+
+fileSize is an int in bytes. fileThumbnail is a bool. Upload has filePath and fileMime.
