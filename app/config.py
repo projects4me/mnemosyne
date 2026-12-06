@@ -2,10 +2,10 @@
 
 from datetime import time
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import AliasChoices, Field, SecretStr
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import AliasChoices, Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 LogLevel = Literal["debug", "info", "warning", "error", "critical"]
 
@@ -81,3 +81,21 @@ class Settings(BaseSettings):
 
     # The most candidate rules one GET /facts answer lists, highest support first (D-014).
     max_candidate_rules: int = Field(default=20, gt=0)
+
+    # The browser origins the REST routes answer cross-origin (D-016): comma-separated, exact, no wildcards; empty
+    # turns CORS off.
+    cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _split_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [item.strip().rstrip("/") for item in value.split(",") if item.strip()]
+        return value
+
+    @field_validator("cors_origins")
+    @classmethod
+    def _no_wildcard_origins(cls, value: list[str]) -> list[str]:
+        if "*" in value:
+            raise ValueError("CORS origins are exact: a wildcard is not allowed")
+        return value

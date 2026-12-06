@@ -6,8 +6,18 @@ from app.domain.facts import Evidence, Fact, JsonValue, Kind
 QUOTE = "a claim"
 
 
-def claim(subject: str, predicate: ClaimPredicate, record: str = "doc-1", start: int = 0, **value: JsonValue) -> Claim:
-    source = SourceRef(SourceType.DOC, "plainText", start, start + len(QUOTE), gaia_id=record, project_id="agaia")
+def claim(
+    subject: str,
+    predicate: ClaimPredicate,
+    record: str = "doc-1",
+    start: int = 0,
+    *,
+    project_id: str = "agaia",
+    source_type: SourceType = SourceType.DOC,
+    source_field: str = "plainText",
+    **value: JsonValue,
+) -> Claim:
+    source = SourceRef(source_type, source_field, start, start + len(QUOTE), gaia_id=record, project_id=project_id)
     return Claim(subject, predicate, value, QUOTE, source)
 
 
