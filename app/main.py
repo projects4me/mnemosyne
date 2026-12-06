@@ -15,7 +15,7 @@ from app.factories.facts import build_facts_service
 from app.factories.gaia import build_gaia_client
 from app.factories.health import build_health_check
 from app.factories.identity import build_service_identity
-from app.factories.learn import build_learn_service
+from app.factories.learn import build_candidate_rules_service, build_learn_service
 from app.factories.schedule import build_scheduler
 from app.factories.validate import build_validate_service
 from app.routers import facts, health, learn, mcp, validate
@@ -60,6 +60,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.facts_service = build_facts_service(settings, engine)
     app.state.validate_service = build_validate_service(settings, engine)
     app.state.learn_service = build_learn_service(settings, engine)
+    app.state.candidate_rules_service = build_candidate_rules_service(settings, engine)
     app.state.mcp_server = mcp.build_mcp_server(app)
     install_error_handlers(app)
     app.include_router(health.router)

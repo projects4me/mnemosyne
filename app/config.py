@@ -72,3 +72,6 @@ class Settings(BaseSettings):
 
     # The longest `suggested` or `kept` text POST /learn accepts, in characters; a longer one is answered with 413.
     max_learn_chars: int = Field(default=20_000, gt=0)
+
+    # How many distinct suggestions of a project must make a substitution before it is a candidate rule (D-014).
+    learn_min_support: int = Field(default=3, gt=0)

@@ -1,6 +1,6 @@
 """POST /learn: take the outcome of a Clio suggestion (docs/contract.md)."""
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, BackgroundTasks, Request
 from pydantic import ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -8,6 +8,7 @@ from app.domain.feedback import Feedback, Mode, Outcome
 from app.routers.caller import CurrentCaller
 from app.routers.errors import ApiError
 from app.routers.models import CamelModel
+from app.services.candidate_rules_service import CandidateRulesService
 from app.services.learn_service import (
     IdempotencyConflict,
     InvalidOutcome,
@@ -40,7 +41,9 @@ class LearnResponse(CamelModel):
 
 
 @router.post("/learn", response_model=LearnResponse, response_model_by_alias=True, status_code=202)
-def post_learn(request: Request, caller: CurrentCaller, body: LearnRequest) -> LearnResponse:
+def post_learn(
+    request: Request, background: BackgroundTasks, caller: CurrentCaller, body: LearnRequest
+) -> LearnResponse:
     service: LearnService | None = request.app.state.learn_service
     if service is None:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.")
@@ -68,4 +71,8 @@ def post_learn(request: Request, caller: CurrentCaller, body: LearnRequest) -> L
         ) from None
     except SQLAlchemyError:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.") from None
+    rules: CandidateRulesService | None = request.app.state.candidate_rules_service
+    if rules is not None and not learned.duplicate:
+        # After the response: the rule update is asynchronous (202).
+        background.add_task(rules.refresh, item.project_id)
     return LearnResponse(suggestion_id=learned.suggestion_id, status="stored", duplicate=learned.duplicate)
