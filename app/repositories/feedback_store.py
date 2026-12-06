@@ -1,6 +1,8 @@
 """The feedback table (migration 0007): one row per suggestion id in a project, written once."""
 
-from sqlalchemy import Boolean, Column, Connection, DateTime, Engine, MetaData, Table, Text, func, select
+from typing import Any
+
+from sqlalchemy import Boolean, Column, Connection, DateTime, Engine, MetaData, Row, Table, Text, func, select
 from sqlalchemy.dialects.postgresql import insert
 
 from app.domain.feedback import Feedback, Mode, Outcome
@@ -53,16 +55,27 @@ class FeedbackStore:
                 feedback.c.project_id == item.project_id, feedback.c.suggestion_id == item.suggestion_id
             )
         ).one()
-        return Feedback(
-            row.suggestion_id,
-            row.project_id,
-            row.doc_id,
-            Mode(row.mode),
-            Outcome(row.outcome),
-            row.grounded,
-            row.suggested,
-            row.kept,
+        return _feedback(row)
+
+    def list_project(self, project_id: str) -> list[Feedback]:
+        """Every outcome stored for the project, by suggestion id."""
+        result = self._connection.execute(
+            select(feedback).where(feedback.c.project_id == project_id).order_by(feedback.c.suggestion_id)
         )
+        return [_feedback(row) for row in result]
+
+
+def _feedback(row: Row[Any]) -> Feedback:
+    return Feedback(
+        row.suggestion_id,
+        row.project_id,
+        row.doc_id,
+        Mode(row.mode),
+        Outcome(row.outcome),
+        row.grounded,
+        row.suggested,
+        row.kept,
+    )
 
 
 class SqlFeedbackWriter:
