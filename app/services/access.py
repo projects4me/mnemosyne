@@ -9,8 +9,8 @@
 import hashlib
 import logging
 import time
-from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from app.adapters.gaia_errors import GaiaError
@@ -28,6 +28,8 @@ class Caller:
     sub: str | None
     actor_type: str | None
     project_ids: frozenset[str]
+    # Gaia resource (as introspection names it, e.g. "Issue") -> the field names the caller may read (D-011).
+    readable: Mapping[str, frozenset[str]] = field(default_factory=dict)
 
 
 class InvalidToken(Exception):
@@ -76,7 +78,12 @@ class CallerResolver:
         if not introspection.active:
             self._cache.pop(key, None)
             raise InvalidToken("The token is not active")
-        caller = Caller(introspection.sub, introspection.actor_type, frozenset(introspection.project_ids))
+        caller = Caller(
+            introspection.sub,
+            introspection.actor_type,
+            frozenset(introspection.project_ids),
+            {resource: frozenset(names) for resource, names in introspection.readable.items()},
+        )
         self._forget_expired(now)
         if self._ttl > 0:
             self._cache[key] = _Cached(caller, now + self._ttl)
