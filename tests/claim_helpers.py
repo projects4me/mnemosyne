@@ -8,11 +8,13 @@ from pathlib import Path
 
 from sqlalchemy import Connection
 
+from app.config import Settings
 from app.domain.claims import Claim
 from app.domain.sources import SourceSyncReport
 from app.factories.claims import build_claim_builder
 from app.parsers.base import SourceFile
 from app.parsers.gaia_metadata import GaiaModelMetadataParser
+from app.repositories.chunk_store import ChunkStore
 from app.repositories.claim_store import ClaimStore
 from app.repositories.fact_store import FactStore
 from app.repositories.fact_store import SourceFile as IndexedFile
@@ -34,18 +36,26 @@ class ClaimBench:
 
     @classmethod
     def create(cls, connection: Connection, builder: GaiaClaimBuilder | None = None) -> "ClaimBench":
-        return cls(connection, FakeGaia(), builder or build_claim_builder())
+        return cls(connection, FakeGaia(), builder or build_claim_builder(Settings(_env_file=None)))
 
     @property
     def unit(self) -> ClaimBuildUnit:
         connection = self.connection
         return ClaimBuildUnit(
-            ClaimStore(connection), SourceStore(connection), FactStore(connection), connection.begin_nested
+            ClaimStore(connection),
+            SourceStore(connection),
+            FactStore(connection),
+            ChunkStore(connection),
+            connection.begin_nested,
         )
 
     @property
     def claims(self) -> ClaimStore:
         return ClaimStore(self.connection)
+
+    @property
+    def chunks(self) -> ChunkStore:
+        return ChunkStore(self.connection)
 
     @property
     def sources(self) -> SourceStore:

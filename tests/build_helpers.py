@@ -14,6 +14,7 @@ from app.domain.claims import Claim
 from app.domain.conventions import Convention
 from app.domain.journal import PollReport
 from app.factories.builder import build_builder
+from app.repositories.chunk_store import ChunkStore
 from app.repositories.claim_store import ClaimStore
 from app.repositories.fact_store import FactStore
 from app.repositories.fact_tables import facts, source_files
@@ -79,6 +80,7 @@ class BuildBench:
             FactStore(self.connection),
             JournalStore(self.connection),
             ClaimStore(self.connection),
+            ChunkStore(self.connection),
             self.connection.begin_nested,
         )
 

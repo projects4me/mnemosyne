@@ -70,6 +70,13 @@ class Settings(BaseSettings):
     # {"<repository id>": {"sql-ddl": ["db/**/*.sql"]}}. Parser names: gaia-model-metadata, sql-ddl, decision_records.
     parser_globs: dict[str, dict[str, list[str]]] = Field(default_factory=dict)
 
+    # Search chunks: the most characters one chunk holds, and the embedding model (fastembed; the vectors are 768
+    # dimensions, so a model of another size needs a migration). `embedder` off keeps keyword search only.
+    chunk_max_chars: int = Field(default=1200, gt=0)
+    embedder: Literal["fastembed", "off"] = "off"
+    embedding_model: str = "nomic-ai/nomic-embed-text-v1.5"
+    embedding_batch_size: int = Field(default=32, gt=0)
+
     # The longest draft POST /validate accepts, in characters; a longer one is answered with 413.
     max_draft_chars: int = Field(default=100_000, gt=0)
 

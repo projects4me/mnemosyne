@@ -1,5 +1,5 @@
-"""Use case: keep the claims of the Gaia sources in step with the source copy, in full or from the source journal
-(D-010, D-012).
+"""Use case: keep the claims and the search chunks of the Gaia sources in step with the source copy, in full or from
+the source journal (D-010, D-012).
 
 A full build drops every Gaia claim and extracts the claims of every live source in the copy. An incremental build
 reads the source journal entries no build consumed yet and, for each source they name, replaces its claims with the
@@ -7,6 +7,10 @@ ones extracted from its current row; a deleted source, or one of a purged projec
 are only dropped. Both mark the entries consumed and record the build in one savepoint, so the invariant of D-006
 extends to claims: after any sequence of source changes an incremental build gives exactly the claims of a full
 rebuild. A build that fails rolls back to the previous claims and is recorded as failed.
+
+The same pass cuts each source's text into chunks for search; the chunks follow the sources exactly as the claims do
+(a full build keeps the chunks of unchanged text, so their embeddings are not lost, and drops those of sources that
+are gone). Embedding them is a separate step (ChunkEmbedding) that cannot fail this build.
 
 Subjects resolve against the models of the repository facts current at build time (every repository's). Each build
 records that model set; when it has changed since the last successful build (a model was indexed or removed), an
@@ -19,8 +23,9 @@ from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from typing import Protocol
 
-from app.claims.extractor import ClaimExtractor, ExtractorFor
+from app.claims.extractor import ClaimExtractor, ClaimSource, ExtractorFor
 from app.claims.gaia_sources import claim_sources
+from app.domain.chunks import Chunk
 from app.domain.claims import Claim
 from app.domain.sources import RecordKey, SourceJournalEntry, SourceRecord
 from app.repositories.fact_store import BuildKind
@@ -41,6 +46,17 @@ class GaiaClaimWriter(Protocol):
     def finish_build(self, build_id: int, error: str | None = None) -> None: ...
 
     def last_built_models(self) -> frozenset[str] | None: ...
+
+
+class GaiaChunkWriter(Protocol):
+    """Where the chunks of the Gaia sources are kept; ChunkStore is the Postgres implementation."""
+
+    def replace_record_chunks(self, record: RecordKey, record_chunks: Sequence[Chunk]) -> None: ...
+
+    def gaia_record_keys(self) -> set[RecordKey]: ...
+
+
+Chunking = Callable[[ClaimSource], list[Chunk]]
 
 
 class SourceCopy(Protocol):
@@ -69,6 +85,7 @@ class ClaimBuildUnit:
     claims: GaiaClaimWriter
     sources: SourceCopy
     models: ModelIndex
+    chunks: GaiaChunkWriter
     savepoint: Callable[[], AbstractContextManager[object]]
 
 
@@ -85,8 +102,9 @@ class ClaimBuildOutcome:
 class GaiaClaimBuilder:
     """Runs full and incremental Gaia claim builds; the caller commits the transaction the unit's stores work in."""
 
-    def __init__(self, extractor_for: ExtractorFor) -> None:
+    def __init__(self, extractor_for: ExtractorFor, chunking: Chunking) -> None:
         self._extractor_for = extractor_for
+        self._chunking = chunking
 
     def full(self, unit: ClaimBuildUnit) -> ClaimBuildOutcome:
         """Rebuilds every Gaia claim from the live sources of the copy."""
@@ -117,7 +135,10 @@ class GaiaClaimBuilder:
                 else:
                     keys = sorted({RecordKey(entry.type, entry.gaia_id) for entry in pending})
                     read = [(key, unit.sources.live_record(key.type, key.gaia_id)) for key in keys]
-                diagnostics = sum(_replace(unit.claims, extractor, key, record) for key, record in read)
+                diagnostics = sum(self._replace(unit, extractor, key, record) for key, record in read)
+                if kind is BuildKind.FULL:  # chunks are kept, not dropped first, so unchanged text keeps its embedding
+                    for gone in sorted(unit.chunks.gaia_record_keys() - {key for key, _ in read}):
+                        unit.chunks.replace_record_chunks(gone, [])
                 unit.sources.mark_consumed([entry.id for entry in pending], build_id)
                 unit.claims.finish_build(build_id)
         except Exception as error:  # any failure, an extractor's bug included, rolls the build back
@@ -130,15 +151,19 @@ class GaiaClaimBuilder:
         )
         return ClaimBuildOutcome(BuildStatus.SUCCEEDED, kind, build_id, len(read), diagnostics)
 
-
-def _replace(claims: GaiaClaimWriter, extractor: ClaimExtractor, key: RecordKey, record: SourceRecord | None) -> int:
-    """Replaces the claims of one source row with those of its current text (none when it is gone); returns how
-    many diagnostics the extraction gave."""
-    found: list[Claim] = []
-    diagnostics = 0
-    for source in claim_sources(record) if record is not None else []:
-        extraction = extractor.extract(source)
-        found.extend(extraction.claims)
-        diagnostics += len(extraction.diagnostics)
-    claims.replace_record_claims(key, found)
-    return diagnostics
+    def _replace(
+        self, unit: ClaimBuildUnit, extractor: ClaimExtractor, key: RecordKey, record: SourceRecord | None
+    ) -> int:
+        """Replaces the claims and the chunks of one source row with those of its current text (none when it is
+        gone); returns how many diagnostics the extraction gave."""
+        found: list[Claim] = []
+        pieces: list[Chunk] = []
+        diagnostics = 0
+        for source in claim_sources(record) if record is not None else []:
+            extraction = extractor.extract(source)
+            found.extend(extraction.claims)
+            diagnostics += len(extraction.diagnostics)
+            pieces.extend(self._chunking(source))
+        unit.claims.replace_record_claims(key, found)
+        unit.chunks.replace_record_chunks(key, pieces)
+        return diagnostics

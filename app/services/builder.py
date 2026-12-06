@@ -8,9 +8,9 @@ savepoint, so the invariant holds: after any sequence of changes an incremental 
 full rebuild. A parser diagnostic is stored with the build, never fatal. A build that fails rolls back to the
 previous facts and is recorded as failed (`build_failed`, D-007).
 
-Every build, full or incremental, also re-reads the claims of every decision record file at the head (D-012), with
-subjects resolved against the repository's models after the build: decision files are few and small, and reading
-them all keeps their claims equal to a full rebuild's even when only a model file changed.
+Every build, full or incremental, also re-reads the claims and the search chunks of every decision record file at
+the head (D-012), with subjects resolved against the repository's models after the build: decision files are few and
+small, and reading them all keeps their claims equal to a full rebuild's even when only a model file changed.
 """
 
 import hashlib
@@ -22,8 +22,10 @@ from enum import StrEnum
 from typing import Protocol
 
 from app.adapters.git_gateway import GitGateway
+from app.chunks.chunker import Chunker
 from app.claims.extractor import ClaimExtractor, ClaimSource, ExtractorFor
 from app.conventions.mining import ConventionMining
+from app.domain.chunks import Chunk
 from app.domain.claims import Claim, SourceType
 from app.domain.conventions import Convention
 from app.domain.facts import Fact
@@ -70,6 +72,12 @@ class RepositoryClaimWriter(Protocol):
     def replace_repository_claims(self, repository_id: str, repository_claims: Sequence[Claim]) -> None: ...
 
 
+class RepositoryChunkWriter(Protocol):
+    """Where a repository's decision-record chunks are kept; ChunkStore is the Postgres implementation."""
+
+    def replace_repository_chunks(self, repository_id: str, repository_chunks: Sequence[Chunk]) -> None: ...
+
+
 class BuildJournal(Protocol):
     """The change journal the poller wrote; JournalStore is the Postgres implementation."""
 
@@ -90,6 +98,7 @@ class BuildUnit:
     facts: FactWriter
     journal: BuildJournal
     claims: RepositoryClaimWriter
+    chunks: RepositoryChunkWriter
     savepoint: Callable[[], AbstractContextManager[object]]
 
 
@@ -115,12 +124,18 @@ class Builder:
     """Runs full and incremental builds; the caller commits the transaction the unit's stores work in."""
 
     def __init__(
-        self, git: GitGateway, parsers: ParserRegistry, conventions: ConventionMining, extractor_for: ExtractorFor
+        self,
+        git: GitGateway,
+        parsers: ParserRegistry,
+        conventions: ConventionMining,
+        extractor_for: ExtractorFor,
+        chunker: Chunker,
     ) -> None:
         self._git = git
         self._parsers = parsers
         self._conventions = conventions
         self._extractor_for = extractor_for
+        self._chunker = chunker
 
     def full(self, repository_id: str, unit: BuildUnit) -> BuildOutcome:
         """Rebuilds the repository's facts and conventions from every file at the polled head."""
@@ -202,6 +217,16 @@ class Builder:
             claim for path in decision_paths for claim in _decision_claims(extractor, path, _text(contents[path]))
         ]
         unit.claims.replace_repository_claims(repository_id, decision_claims)
+        unit.chunks.replace_repository_chunks(
+            repository_id,
+            [
+                chunk
+                for path in decision_paths
+                for chunk in self._chunker.chunks(
+                    ClaimSource(SourceType.DECISION, "body", _text(contents[path]), path=path)
+                )
+            ],
+        )
         return diagnostics
 
 
