@@ -26,6 +26,16 @@ The first consumer is Clio, the doc agent in Ares.
 - Gaia records and events as a source of knowledge (only repositories are mined).
 - Deployment.
 
+## Next: v2 (decided, not built yet)
+Decisions D-010 to D-016 and the v2 sections of the contract cover what comes after v1:
+- Gaia issues, issue comments and docs of AI-enabled projects as sources, polled by `dateModified`.
+- Visibility of those records from Gaia's introspection (`projectIds` and readable resources and fields), applied
+  in SQL before anything is ranked or counted.
+- Claims read from those records with rules, and `GET /conflicts` (claim vs code fact, claim vs claim).
+- `POST /learn` for Clio's suggestion outcomes, and candidate rules in `facts` as hints only.
+- `GET /search`: Postgres full-text plus pgvector with a local fastembed model, keyword-only when it is missing.
+- CORS for Prometheus, origins from env.
+
 ## Development
 - Python 3.11, FastAPI. Install with `pip install -e ".[dev]"`; run with `python -m app`, or `uvicorn app.main:create_app --factory --reload` while developing.
 - Checks (as CI): `sh scripts/check.sh`, or in Docker:
