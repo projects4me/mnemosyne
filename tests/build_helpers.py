@@ -10,9 +10,11 @@ from sqlalchemy import Connection, select
 from app.adapters.gaia_gateway import GaiaRepository
 from app.adapters.git_subprocess import SubprocessGitGateway
 from app.config import Settings
+from app.domain.claims import Claim
 from app.domain.conventions import Convention
 from app.domain.journal import PollReport
 from app.factories.builder import build_builder
+from app.repositories.claim_store import ClaimStore
 from app.repositories.fact_store import FactStore
 from app.repositories.fact_tables import facts, source_files
 from app.repositories.journal_store import JournalStore
@@ -45,6 +47,7 @@ class Snapshot:
     files: list[FileRow]
     facts: list[FactRow]
     conventions: list[Convention]
+    claims: list[Claim]
 
 
 @dataclass
@@ -72,7 +75,12 @@ class BuildBench:
 
     @property
     def unit(self) -> BuildUnit:
-        return BuildUnit(FactStore(self.connection), JournalStore(self.connection), self.connection.begin_nested)
+        return BuildUnit(
+            FactStore(self.connection),
+            JournalStore(self.connection),
+            ClaimStore(self.connection),
+            self.connection.begin_nested,
+        )
 
     @property
     def journal(self) -> JournalStore:
@@ -144,4 +152,5 @@ def snapshot(connection: Connection, repository_id: str) -> Snapshot:
             for row in fact_rows
         ),
         conventions=FactStore(connection).conventions_of([repository_id]),
+        claims=ClaimStore(connection).repository_claims(repository_id),
     )

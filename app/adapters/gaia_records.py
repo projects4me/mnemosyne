@@ -14,7 +14,7 @@ _SHAPES: dict[str, tuple[str, tuple[str, ...], str | None, str | None]] = {
     # A comment has no projectId: its project is the one of the issue it relates to.
     "comment": ("Comment", ("comment",), None, "relatedId"),
     "doc": ("Doc", ("title",), "projectId", None),
-    "doccontent": ("Doccontent", ("plainText",), "projectId", "docId"),
+    "doccontent": ("Doccontent", ("plainText", "html"), "projectId", "docId"),
 }
 CHANGED_RESOURCES = tuple(_SHAPES)
 

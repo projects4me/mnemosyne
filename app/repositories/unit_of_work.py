@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from sqlalchemy import Connection, Engine, text
 
 from app.repositories.activity_store import ActivityStore
+from app.repositories.claim_store import ClaimStore
 from app.repositories.credential_store import CredentialStore
 from app.repositories.fact_store import FactStore
 from app.repositories.journal_store import JournalStore
@@ -30,6 +31,7 @@ class SqlWork:
     facts: FactStore
     activity_source: ActivityStore
     sources: SourceStore
+    claims: ClaimStore
 
     def savepoint(self) -> AbstractContextManager[object]:
         return self.connection.begin_nested()
@@ -62,4 +64,5 @@ class SqlUnitOfWork:
                 FactStore(connection),
                 ActivityStore(connection),
                 SourceStore(connection),
+                ClaimStore(connection),
             )
