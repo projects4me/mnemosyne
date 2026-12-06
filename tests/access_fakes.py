@@ -1,5 +1,7 @@
 """Fakes behind the Gaia gateway interface for the access and registry tests."""
 
+from collections.abc import Iterable
+
 from app.adapters.gaia_errors import GaiaError, GaiaUnavailable
 from app.adapters.gaia_gateway import GaiaProject, GaiaRepository, Introspection
 
@@ -42,8 +44,23 @@ class Clock:
         return self.now
 
 
-def member(*project_ids: str, actor_type: str = "user", sub: str = "u1") -> Introspection:
-    return Introspection(active=True, actor_type=actor_type, sub=sub, project_ids=project_ids)
+def member(
+    *project_ids: str,
+    actor_type: str = "user",
+    sub: str = "u1",
+    readable: dict[str, frozenset[str]] | None = None,
+) -> Introspection:
+    return Introspection(active=True, actor_type=actor_type, sub=sub, project_ids=project_ids, readable=readable or {})
+
+
+class FakeAiProjects:
+    """The Projectai switches: the projects listed in `enabled` have AI on, every other project has it off."""
+
+    def __init__(self, *enabled: str) -> None:
+        self.enabled = frozenset(enabled)
+
+    def ai_enabled_among(self, project_ids: Iterable[str]) -> frozenset[str]:
+        return self.enabled & frozenset(project_ids)
 
 
 # One workspace w1 with projects p1 and p2, another workspace w2 with p3.
