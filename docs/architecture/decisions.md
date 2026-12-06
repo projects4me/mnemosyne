@@ -6,7 +6,7 @@ Mnemosyne's behaviour is agreed or changed.
 | Field | Value |
 |-------|-------|
 | Status | Proposed |
-| Scope | Mnemosyne v1: the service, its database, who may read what, repository credentials, the fact model, the build and staleness, field-role conventions |
+| Scope | Mnemosyne v1: the service, its database, who may read what, repository credentials, the fact model, the build and staleness, field-role conventions. v2 (D-010 to D-016): Gaia records as sources, their visibility, claims, conflicts, learn and search |
 | Primary code | `app/` (scaffold: settings, `GET /health`, database adapter); the API is specified in `docs/contract.md` |
 
 ---
@@ -42,7 +42,7 @@ Mnemosyne's behaviour is agreed or changed.
 | Status | Proposed |
 | Decision | Mnemosyne stores its data (facts, evidence, conventions, the change journal, build state, credentials) in a Postgres database of its own, never in Gaia's. The image is Postgres with pgvector, and the baseline migration enables the `vector` extension. No table gets a vector column until semantic search is built. Schema changes are Alembic migrations only. |
 | Rationale | Mined knowledge is derived, rebuildable data with its own life cycle; keeping it out of Gaia keeps Gaia's schema and backups free of it, and lets Mnemosyne be dropped and rebuilt. Enabling the extension now means search does not need a new database image later, while leaving vector columns out keeps v1's schema free of a feature that is out of scope. |
-| Implications | Deployment needs a second database (out of scope for v1). A full rebuild (D-006) may truncate fact tables, never the credential store. |
+| Implications | Deployment needs a second database (out of scope for v1). A full rebuild (D-006) may truncate fact tables, never the credential store. Amended by D-015: search adds the first vector column (the search chunks' embeddings); no other table gets one. |
 
 ---
 
@@ -75,7 +75,7 @@ Mnemosyne's behaviour is agreed or changed.
 | Status | Proposed |
 | Decision | A **fact** is one statement about the workspace: `subject` (what it is about, e.g. `model:Contact`, `field:Contact.dateCreated`), `predicate` (e.g. `has_field`, `field_role`, `has_relation`), `value` (JSON), `kind` (`model`, `field`, `relation`, `decision`, `convention`) and its `evidence`: one or more `{repository, commit, path, lineStart, lineEnd}` pointing at the code that shows it. A **convention** is a fact of kind `convention` that holds across many subjects (e.g. "the soft-delete field is `deleted`"), with `support` (how many subjects follow it), `total` (how many subjects it applies to) and `exceptions` (each subject that does not follow it, with its own evidence). A fact without evidence is never stored. |
 | Rationale | Evidence is what lets an agent (and a person reviewing it) trust or check a fact, and what lets an incremental build know which facts a changed file touches (D-006). Support and total make a convention's strength visible instead of a yes/no, so Clio can tell "always" from "usually", and exceptions show where the workspace itself breaks the rule. |
-| Implications | Subjects and predicates are a closed vocabulary defined in code (`docs/contract.md` lists v1's); a new one is a contract change. Line ranges are 1-based and inclusive. A convention's `support`/`total` is computed by the build, never edited by hand; learned conventions (Clio D-006) are out of scope for v1. |
+| Implications | Subjects and predicates are a closed vocabulary defined in code (`docs/contract.md` lists v1's); a new one is a contract change. Line ranges are 1-based and inclusive. A convention's `support`/`total` is computed by the build, never edited by hand; learned conventions (Clio D-006) are out of scope for v1. What `learn` produces instead is a candidate rule, a hint that never becomes a fact or a convention (D-014). Claims read from Gaia records are not facts either: they have no code evidence and live apart (D-012). |
 
 ---
 
@@ -123,7 +123,85 @@ Mnemosyne's behaviour is agreed or changed.
 
 ---
 
+### D-010 — Gaia sources: issues, issue comments and docs of AI-enabled projects, polled by `dateModified`
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | Besides repositories, Mnemosyne indexes three kinds of Gaia records: **issues** (`Issue`: subject and description), **issue comments** (`Comment` with `relatedTo = issues`; comments on conversation rooms are not read) and **docs** (`Doc` for the title, `Doccontent.plainText` for the body). Only records of projects whose `Projectai.enabled` is true are read; a project without a `Projectai` row counts as disabled. Each kind is polled through Gaia's REST list endpoints, ordered by `dateModified` then `id`, from a per-kind cursor (the last `dateModified` and `id` stored), with a small overlap window from env (`MNEMOSYNE_GAIA_POLL_OVERLAP_SECONDS`) so rows saved in the same second are not missed; rows already seen at the same `dateModified` are skipped by id. Deleted rows are read too (`deleted = 1`): a deleted record leaves the index, with its claims, conflicts and the learn outcomes of a deleted doc. `Projectai` rows are polled the same way; a project that turns AI off has all its records removed from the index at the next poll, and one that turns it on is read from the start. The poll interval is env (`MNEMOSYNE_GAIA_POLL_SECONDS`). Gaia calls go through one gateway (`app/adapters/gaia_records.py`, interface `gaia_records_gateway.py`) with Mnemosyne's service token (D-009). |
+| Rationale | Issues, their comments and docs are where people write down what the code is supposed to be; they are what conflicts (D-013) and search (D-015) need. `Projectai.enabled` is the project's existing switch for AI features, so a project that has not opted in is never read by an AI-facing service. Polling by `dateModified` needs nothing new from Gaia (no events, no webhooks) and catches every change, including soft deletes, as long as deleted rows are part of the read. |
+| Implications | **Gaia request (agaia):** the `mnemosyne` service kind (Gaia D-079) needs `issue.get`, `comment.get`, `doc.get`, `doccontent.get` and `projectai.get`, reading every project's rows (`ignoreGroups`) including deleted ones, as it already does for projects. Until Gaia grants them, the Gaia sources stay empty and the endpoints that use them answer as with nothing indexed. A row Gaia hard-deletes is not seen by the poll; a periodic full re-read from env (`MNEMOSYNE_GAIA_FULL_READ_DAYS`) drops rows that are no longer listed. Poll failures keep the previous index, marked stale (`poll_failed`, `docs/contract.md`). Layering: the Gaia gateway (`app/adapters`) only reads pages; an ingest service (`app/services`) owns the cursors, `Projectai` switching and deletes; embedding (D-015) is a separate step behind an embedder interface, so each changes for one reason. |
+
+---
+
+### D-011 — Visibility of Gaia sources: introspection `projectIds` plus `readable`, applied in SQL before ranking or counting
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | A caller sees a Gaia-sourced record when its `projectId` is in the caller's introspected `projectIds` (D-003) **and** the caller may read the record's resource, and of that record only the fields the caller may read. Readability comes from introspection: **Gaia request (agaia):** `TokenIntrospection` (Gaia D-065) gains `readable`, a map of resource → readable field names (e.g. `{"Issue": ["subject", "description", …], "Comment": [...], "Doc": [...], "Doccontent": [...]}`) computed from the caller's ACL and token scopes; a resource the caller may not read is absent. Mnemosyne indexes each readable unit separately (one row per record and field, e.g. issue 5416's `subject`, its `description`), and every query (search, conflicts, candidate-rule examples) filters on `projectId IN (…)` and on `(resource, field) IN (…readable…)` in the SQL `WHERE` clause, before full-text or vector ranking, before `count`, before `LIMIT`. When the introspection answer has no `readable` key (a Gaia without the request), the caller sees no Gaia-sourced record at all; repository facts keep D-003's rule. The visibility TTL of D-003 applies to `readable` too. |
+| Rationale | Project membership alone is not Gaia's rule: roles and scopes can hide a resource or a field (an agent token scoped to issues must not read docs). Asking Gaia for the readable set keeps Gaia the one source of truth for who reads what, without Mnemosyne copying ACL logic. Filtering before ranking and counting is what keeps a hidden row from leaking through a score, a rank gap, a total or an empty page; filtering after would. Indexing per field is what lets a field-level rule be a `WHERE` clause. |
+| Implications | A hit, a conflict side or an example from a field the caller may not read is never returned and never counted; when the only match was in a hidden field there is no hit. Snippets and quotes come only from readable fields. Hidden is indistinguishable from absent: answers are 200 with fewer or no results, never 403. Writes (`learn`) are the exception and answer 403 when the caller names a project they are not in (D-014). |
+
+---
+
+### D-012 — Claims: what Gaia records say about the code, extracted with rules
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | A **claim** is one statement a Gaia record makes about a subject of the code: `subject` (the D-005 subject forms, `model:<Name>` or `field:<Model>.<field>`), `predicate` (`has_field`, `lacks_field`, `role_name`, `field_type`), `value` (JSON: `{field}`, `{field}`, `{role, field}`, `{field, type}`), and its `source`: `type` (`issue`, `comment`, `doc`), `id`, `projectId`, `field` (the record field it was read from) and `offsetStart`/`offsetEnd` (0-based, end exclusive, in Unicode code points of that field's plain text), plus `quote` (the text at those offsets, at most 300 characters). Claims are extracted by deterministic rules, not an LLM: field tables under a heading or caption naming a model (a `Field`/`Name` column, an optional `Type` column), code spans next to fixed phrases (`` `Contact` has `deleted` ``, "no `isDeleted` field", "`dateCreated` is a datetime"), and the field-role lexicon of D-008 for `role_name`. A sentence the rules do not recognise gives no claim. Claims live in their own table, keyed by source, and are re-extracted whenever their source row changes (D-010). |
+| Rationale | Rules are deterministic, so the same text always gives the same claims and the incremental-equals-full invariant (D-006) extends to Gaia sources; they cost nothing per record and need no provider or prompt. Precision matters more than recall: a false claim makes a false conflict, which people learn to ignore. The predicates are the ones the grounding experiment (aa-5259) showed drafts get wrong: missing or invented fields, role names, types. |
+| Implications | Claims are never facts (D-005) and never returned by `facts`; they feed conflicts (D-013). Their precision and recall are measured on a frozen corpus of real Gaia issues and docs with hand-checked claims (am-5422) before conflicts are served. A new predicate or rule is a contract change noted in the PR. Offsets refer to the plain text Mnemosyne indexed (`Doccontent.plainText`, issue and comment text with HTML stripped), not to HTML. |
+
+---
+
+### D-013 — Conflicts: claim vs code fact and claim vs claim, with the evidence of both sides
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | A **conflict** is a pair of statements about the same subject that cannot both be true. v2 has two kinds: `claim_vs_fact` (a claim contradicts a code fact of D-005: `has_field` where the indexed model has no such field, `lacks_field` where it has one, `field_type` with another type, `role_name` naming another field than the field the code gives that role) and `claim_vs_claim` (two claims from different sources on the same subject and predicate with incompatible values, e.g. `has_field deleted` and `lacks_field deleted`, or two types for one field). Each conflict carries both sides with their evidence: code evidence (D-005) for a fact, the claim's source, offsets and quote for a claim. Conflicts are computed when claims or facts change, stored, and served by `GET /conflicts`. Each carries `indexedAt` (when it was computed) and `possiblyStale`: true when a side's repository is stale (D-007) or the Gaia index is stale (last poll failed or older than the threshold), so a side may have changed since. A **claim vs convention** (a doc that names `isDeleted` where the convention is `deleted`) is not a conflict: `validate` already reports it. |
+| Rationale | Docs and issues drift from the code; showing where, with the exact quote and the exact code lines on both sides, is what lets a person decide which side is wrong. Code is not assumed right: a conflict shows both sides and never says which one wins. Keeping conventions in `validate` avoids reporting the same thing twice under two names. |
+| Implications | A conflict is returned only when the caller sees both sides: the repository of a fact (D-003) and the project and field of each claim (D-011); a conflict with a hidden side is neither returned nor counted, so it cannot reveal the hidden record. A model the code does not have yet (a doc describing a planned model) gives no `claim_vs_fact`. When a source is edited or deleted, its claims and their conflicts are recomputed at the next poll. |
+
+---
+
+### D-014 — Learn: outcomes in, diffs computed by Mnemosyne, candidate rules out as hints only
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | Clio sends each suggestion's outcome to `POST /learn` (Clio D-006): `suggestionId`, `projectId`, `docId`, `mode` (`ask` or `review`), `outcome` (`accepted`, `edited`, `rejected`), `grounded`, `suggested` (the text Clio offered) and `kept` (the text the person kept; empty for a rejection, equal to `suggested` for a plain accept). Mnemosyne computes the diff itself, token by token over identifiers, so every client gets the same diff. A **candidate rule** is a substitution `from → to` of an identifier (e.g. `isDeleted → deleted`) that appears in edited outcomes of at least `MNEMOSYNE_LEARN_MIN_SUPPORT` (default 3) distinct suggestions in a project; it carries `support` (suggestions with the substitution), `contradictions` (suggestions where `from` was kept unchanged or `to` was changed back to `from`) and up to 3 `examples` (suggestion id, doc id and the changed text around it). Candidate rules are per project and are returned by `facts` as `candidateRules`, marked `hint: true`, separate from `conventions`. They are **hints only**: `validate` never reports them as violations, and there is no promotion path: a candidate rule never becomes a convention or a fact; only code evidence makes a convention (D-005, D-008). `suggestionId` is the idempotency key: the same id with the same body is accepted again without counting twice; the same id with another body is `409 idempotency_conflict`. |
+| Rationale | Sending the two texts and diffing in Mnemosyne keeps Clio simple and the diff consistent when the rules change (outcomes can be re-diffed). People's repeated corrections are a real signal, but a few edits by a few people are not workspace truth: showing them as hints with their support and contradictions lets Clio use them without enforcing them, and keeping conventions code-only keeps `validate` explainable by code evidence. Clio D-006 leaves "when a learned convention becomes a fact" to Mnemosyne; the answer is never. |
+| Implications | `learn` answers `202` (stored; the rule update is asynchronous) and `403 forbidden` when `projectId` is not in the caller's `projectIds`, and only then: whether `docId` is indexed, or indexed in another project, never changes the answer, so a write cannot probe for docs and D-003/D-011 hold. The outcome is stored under the `projectId` sent; one whose doc is indexed in a different project never counts toward either project's candidate rules. `suggested` and `kept` are each at most `MNEMOSYNE_MAX_LEARN_CHARS` (default 20000) characters, larger is `413 payload_too_large`. Outcomes are kept for `MNEMOSYNE_LEARN_RETENTION_DAYS` (default 180) and removed with their doc (D-010); candidate rules are recomputed from what is kept. Examples are shown only to callers who see the project and may read `Doccontent.plainText` (D-011). Rejections and accepts count toward contradictions, never toward support. |
+
+---
+
+### D-015 — Search: Postgres full-text plus pgvector, fused by reciprocal rank, with a local embedding model
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | `GET /search` searches the Gaia sources (D-010) by keyword and by meaning and fuses the two lists with **reciprocal rank fusion** (score = Σ 1 / (60 + rank) over the lists a hit appears in). Keyword search is Postgres full-text (`tsvector` with the `simple` configuration so identifiers are not stemmed, ranked by `ts_rank_cd`); semantic search is pgvector cosine distance over an HNSW index. Each indexed unit (D-011: record × field, long text split into chunks of about 1000 characters on paragraph boundaries) has one row with its text, `tsvector` and a `vector(768)` embedding. Embeddings come from **fastembed** running `nomic-ai/nomic-embed-text-v1.5` in process (ONNX, CPU), as Ares does, with the model's `search_document:`/`search_query:` prefixes; the model id is env (`MNEMOSYNE_EMBEDDING_MODEL`) and must give 768 dimensions. When the model is unavailable (not downloaded, fails to load, embedding errors), search runs keyword-only and says so (`mode: "keyword"`); rows not embedded yet are still found by keyword and are embedded by the embedding step (D-010). Visibility is applied in both lists' SQL before ranking (D-011). |
+| Rationale | Keyword search finds exact identifiers (`dateCreated`, `am-5416`) that embeddings blur; embeddings find the issue that says the same thing in other words. RRF fuses ranks without calibrating two unrelated score scales. Using Ares's model and library keeps one embedding stack in the workspace, needs no provider or network per query, and its 768 dimensions fit pgvector's HNSW limits. Degrading to keyword-only keeps search useful when the model is missing, as Clio's ungrounded label does. |
+| Implications | New runtime dependency **fastembed**: this record proposes it, it is not approved here; the issue that adds it asks the reviewer for explicit approval and pins it; the model files are downloaded at image build or first start, never in tests (a fake embedder). Amends D-002: the search chunks are the only vector column. Changing the model or its dimension re-embeds every row (a migration plus a background re-embed). Code facts are not searched in v2; `facts` serves them. |
+
+---
+
+### D-016 — CORS for Prometheus, origins from env
+
+| | |
+|---|---|
+| Status | Proposed |
+| Decision | The REST routes answer cross-origin requests only from the origins listed in `MNEMOSYNE_CORS_ORIGINS` (comma-separated, exact matches, no wildcards; empty by default, which turns CORS off). Allowed methods are `GET`, `POST` and `OPTIONS`, allowed request headers `Authorization` and `Content-Type`; credentials (cookies) are not allowed, since callers send bearer tokens. `/mcp` and `/health` get no CORS headers. |
+| Rationale | Prometheus calls `search` and `conflicts` from the browser with the user's token, so its origin must be allowed; listing origins in env keeps local, test and production apart without code changes, and an empty default keeps a fresh deployment closed. |
+| Implications | Access is still decided by the bearer token (D-003, D-011); CORS only lets the browser make the call. |
+
+---
+
 ## Open questions
 
 - How repository credentials are entered and by whom (D-004): admin API, CLI, or a Gaia-side flow that never stores them.
 - Whether `validate` should also check relations and field types in v1, or only field roles.
+- The exact shape of `readable` in Gaia's introspection (D-011) is Gaia's to settle in the agaia request; Mnemosyne needs resource → readable field names, and treats a missing key as "nothing readable".
