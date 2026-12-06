@@ -11,6 +11,7 @@ from app.repositories.credential_store import CredentialStore
 from app.repositories.fact_store import FactStore
 from app.repositories.journal_store import JournalStore
 from app.repositories.registry_store import RegistryStore
+from app.repositories.source_store import SourceStore
 from app.security.redaction import SecretRedactor
 from app.security.secret_box import SecretBox
 
@@ -28,6 +29,7 @@ class SqlWork:
     journal: JournalStore
     facts: FactStore
     activity_source: ActivityStore
+    sources: SourceStore
 
     def savepoint(self) -> AbstractContextManager[object]:
         return self.connection.begin_nested()
@@ -59,4 +61,5 @@ class SqlUnitOfWork:
                 JournalStore(connection),
                 FactStore(connection),
                 ActivityStore(connection),
+                SourceStore(connection),
             )

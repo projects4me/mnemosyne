@@ -13,6 +13,7 @@ from app.services.maintenance import Maintenance
 from app.services.poller import RepositoryPoller
 from app.services.registry_sync import RegistrySync
 from app.services.schedule import Scheduler
+from app.services.source_sync import SourceSync
 
 
 def scheduler_configured(settings: Settings) -> bool:
@@ -31,5 +32,6 @@ def build_scheduler(settings: Settings, gaia: GaiaGateway) -> Scheduler | None:
         return None
     git = build_git_gateway(settings)
     uow = SqlUnitOfWork(create_db_engine(settings.database_url), build_secret_box(settings), SecretRedactor())
-    maintenance = Maintenance(uow, RegistrySync(gaia), RepositoryPoller(git), build_builder(settings, git))
+    sources = SourceSync(gaia, settings.gaia_poll_overlap_seconds)
+    maintenance = Maintenance(uow, RegistrySync(gaia), RepositoryPoller(git), build_builder(settings, git), sources)
     return Scheduler(maintenance, settings.poll_seconds, settings.build_at)
