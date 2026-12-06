@@ -5,8 +5,9 @@ changes (`source_journal`).
 Like the other stores, it works on a connection the caller opened and owns the transaction of (unit of work).
 """
 
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Mapping, Sequence
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     BigInteger,
@@ -16,8 +17,10 @@ from sqlalchemy import (
     DateTime,
     Identity,
     MetaData,
+    Row,
     Table,
     Text,
+    bindparam,
     delete,
     select,
     update,
@@ -25,7 +28,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, insert
 
 from app.adapters.gaia_gateway import ChangeCursor
-from app.domain.sources import SourceChange, StoredSource
+from app.domain.sources import SourceChange, SourceJournalEntry, SourceRecord, StoredSource
 
 metadata = MetaData()
 
@@ -175,9 +178,55 @@ class SourceStore:
         self._connection.execute(delete(gaia_sources).where(gaia_sources.c.project_id.in_(ids)))
         self._connection.execute(delete(gaia_source_projects).where(gaia_source_projects.c.project_id.in_(ids)))
 
+    def live_record(self, source_type: str, gaia_id: str) -> SourceRecord | None:
+        """The source as a claim build reads it; None when it is unknown, deleted or purged."""
+        row = self._connection.execute(
+            select(gaia_sources).where(
+                gaia_sources.c.type == source_type,
+                gaia_sources.c.gaia_id == gaia_id,
+                gaia_sources.c.deleted.is_(False),
+            )
+        ).one_or_none()
+        return None if row is None else _record(row)
+
+    def live_records(self) -> list[SourceRecord]:
+        """Every source that is not deleted, in (type, id) order."""
+        rows = self._connection.execute(
+            select(gaia_sources)
+            .where(gaia_sources.c.deleted.is_(False))
+            .order_by(gaia_sources.c.type, gaia_sources.c.gaia_id)
+        )
+        return [_record(row) for row in rows]
+
+    def pending_changes(self) -> list[SourceJournalEntry]:
+        """The journal entries no claim build consumed yet, oldest first."""
+        rows = self._connection.execute(
+            select(source_journal.c.id, source_journal.c.type, source_journal.c.gaia_id)
+            .where(source_journal.c.consumed_by_build.is_(None))
+            .order_by(source_journal.c.id)
+        )
+        return [SourceJournalEntry(row.id, row.type, row.gaia_id) for row in rows]
+
+    def mark_consumed(self, entry_ids: Sequence[int], build_id: int) -> None:
+        if entry_ids:
+            self._connection.execute(
+                update(source_journal)
+                .where(
+                    source_journal.c.id.in_(bindparam("entry_ids", expanding=True)),
+                    source_journal.c.consumed_by_build.is_(None),
+                )
+                .values(consumed_by_build=build_id),
+                {"entry_ids": list(entry_ids)},
+            )
+
     def journal(self, source_type: str, gaia_id: str, change: SourceChange, detected_at: datetime) -> None:
         self._connection.execute(
             source_journal.insert().values(
                 type=source_type, gaia_id=gaia_id, change=change.value, detected_at=detected_at
             )
         )
+
+
+def _record(row: Row[Any]) -> SourceRecord:
+    fields = {str(name): value if isinstance(value, str) else None for name, value in dict(row.fields).items()}
+    return SourceRecord(row.type, row.gaia_id, row.project_id, row.parent_id, fields)

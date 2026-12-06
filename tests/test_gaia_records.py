@@ -111,12 +111,16 @@ async def test_comments_are_limited_to_issues_and_carry_their_issue(gaia: FakeGa
 
 async def test_doc_and_doccontent_rows(gaia: FakeGaia) -> None:
     gaia.handlers["/api/v1/doc"] = lambda r: reply([row("d1", title="T")])
-    gaia.handlers["/api/v1/doccontent"] = lambda r: reply([row("x1", docId="d1", plainText="body")])
+    gaia.handlers["/api/v1/doccontent"] = lambda r: reply([row("x1", docId="d1", plainText="body", html="<p>body</p>")])
     client, _ = make(gaia)
     (doc,) = await client.list_changed("doc")
     (content,) = await client.list_changed("doccontent")
     assert doc.fields == {"title": "T"}
-    assert (content.parent_id, content.project_id, content.fields) == ("d1", "p1", {"plainText": "body"})
+    assert (content.parent_id, content.project_id, content.fields) == (
+        "d1",
+        "p1",
+        {"plainText": "body", "html": "<p>body</p>"},
+    )
 
 
 async def test_unknown_resource_is_refused(gaia: FakeGaia) -> None:

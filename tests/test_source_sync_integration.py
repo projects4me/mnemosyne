@@ -9,7 +9,7 @@ from alembic import command
 from sqlalchemy import Engine, select
 
 from app.adapters.database import create_db_engine
-from app.adapters.gaia_gateway import ChangeCursor, ChangedRecord, GaiaAiProject
+from app.adapters.gaia_gateway import ChangeCursor
 from app.domain.sources import SourceChange
 from app.repositories.source_store import SourceStore, gaia_cursors, gaia_sources, source_journal
 from app.repositories.unit_of_work import SqlUnitOfWork
@@ -18,46 +18,7 @@ from app.services.maintenance import Maintenance
 from app.services.source_sync import SourceSync, SourceWriter
 from tests.conftest import alembic_config
 from tests.credential_helpers import box_with, new_key
-
-
-class FakeGaia:
-    """Lists the records at or after the cursor's dateModified in (dateModified, id) order, as the gateway does."""
-
-    def __init__(self) -> None:
-        self.records: dict[tuple[str, str], ChangedRecord] = {}
-        self.ai: list[GaiaAiProject] = []
-        self.reads: list[tuple[str, ChangeCursor | None]] = []
-
-    def enable(self, project_id: str, enabled: bool = True) -> None:
-        self.ai = [row for row in self.ai if row.project_id != project_id]
-        self.ai.append(GaiaAiProject(f"ai-{project_id}", project_id, enabled, False, "2026-12-01 00:00:00"))
-
-    def put(
-        self,
-        resource: str,
-        record_id: str,
-        modified: str,
-        *,
-        project: str | None = "p1",
-        parent: str | None = None,
-        deleted: bool = False,
-        **fields: str,
-    ) -> None:
-        self.records[(resource, record_id)] = ChangedRecord(
-            resource, record_id, project, parent, modified, deleted, dict(fields)
-        )
-
-    async def list_changed(
-        self, resource: str, since: ChangeCursor | None = None, overlap_seconds: int = 0
-    ) -> list[ChangedRecord]:
-        self.reads.append((resource, since))
-        rows = [r for (kind, _), r in self.records.items() if kind == resource]
-        if since is not None:
-            rows = [r for r in rows if r.date_modified >= since.date_modified]
-        return sorted(rows, key=lambda r: (r.date_modified, r.id))
-
-    async def list_ai_projects(self) -> list[GaiaAiProject]:
-        return list(self.ai)
+from tests.gaia_source_fakes import FakeGaia
 
 
 class Boom(Exception):

@@ -1,5 +1,6 @@
 """The fact builder against real temporary git repositories and the stores in Postgres."""
 
+import json
 import shutil
 from dataclasses import replace
 from pathlib import Path
@@ -13,10 +14,12 @@ from app.conventions.casing import FieldCasingMiner
 from app.conventions.miner import RoleConventionMiner
 from app.conventions.mining import ConventionMining
 from app.conventions.roles import load_lexicon
+from app.domain.claims import SourceType
 from app.domain.conventions import Convention, ConventionException
 from app.domain.facts import Evidence
 from app.domain.journal import PollStatus
 from app.factories.builder import build_builder
+from app.factories.claims import build_extractor_for
 from app.parsers.base import Diagnostic, Parser, ParseResult, SourceFile
 from app.parsers.gaia_metadata import GaiaModelMetadataParser
 from app.parsers.registry import ParserRegistry
@@ -104,6 +107,7 @@ def test_a_build_of_the_corpus_gives_the_hand_checked_facts_and_conventions(
     by_subject = {item.subject: recommit(item, head) for item in expected_conventions}
     assert by_subject == {item.subject: item for item in field_roles}
     assert any(item.subject == "convention:field_casing" for item in stored.conventions)
+    assert stored.claims == []  # the corpus decision records state no claim (tests/corpus/gaia-records/README.md)
     recorded = bench.journal.head_of("gaia")
     assert recorded is not None and not recorded.full_build_requested
 
@@ -225,7 +229,7 @@ def test_a_parser_exception_mid_build_rolls_back_and_records_the_failed_build(
     mining = ConventionMining(RoleConventionMiner(load_lexicon(), 0.5), FieldCasingMiner(0.5))
 
     def builder(git: SubprocessGitGateway) -> Builder:
-        return Builder(git, ParserRegistry((metadata, exploding), metadata.name), mining)
+        return Builder(git, ParserRegistry((metadata, exploding), metadata.name), mining, build_extractor_for())
 
     bench = BuildBench.create(db_connection, origin, tmp_path / "data", "repo-1", builder)
     bench.poll()
@@ -270,3 +274,42 @@ def test_the_parser_globs_of_the_settings_replace_the_defaults_for_that_reposito
     paths = {path for path, *_ in bench.snapshot().files}
     assert "sql/extra.sql" in paths
     assert "db/manual/workspaces_default.sql" not in paths
+
+
+def claim_rows(bench: BuildBench) -> set[tuple[str, str, str]]:
+    return {
+        (claim.subject, claim.predicate.value, json.dumps(claim.value, sort_keys=True))
+        for claim in bench.snapshot().claims
+    }
+
+
+def test_decision_record_claims_are_read_at_every_build_against_the_models_of_the_head(bench: BuildBench) -> None:
+    put(bench.origin, "docs/architecture/decisions.md", (FIXTURES / "adr/claims.md").read_bytes())
+    bench.origin.commit("claims")
+    bench.poll()
+    bench.incremental()
+
+    claims = bench.snapshot().claims
+    assert {(claim.source.type, claim.source.path, claim.source.field) for claim in claims} == {
+        (SourceType.DECISION, "docs/architecture/decisions.md", "body")
+    }
+    vote = ("model:Vote", "has_field", json.dumps({"field": "deleted"}))
+    assert vote in claim_rows(bench)
+    assert ("model:Membership", "has_field", json.dumps({"field": "deleted"})) in claim_rows(bench)
+
+    # Only a model file changes: the decision file is re-read, and its "Votes" table no longer names a model.
+    bench.origin.remove(f"{MODEL_DIR}/Vote.php")
+    bench.origin.commit("no votes")
+    bench.poll()
+    assert bench.incremental().status is BuildStatus.SUCCEEDED
+
+    assert vote not in claim_rows(bench)
+    assert ("model:Membership", "has_field", json.dumps({"field": "deleted"})) in claim_rows(bench)
+    assert bench.snapshot() == bench.full_rebuild_snapshot()
+
+    bench.origin.remove("docs/architecture/decisions.md")
+    bench.origin.commit("no decisions")
+    bench.poll()
+    bench.incremental()
+
+    assert bench.snapshot().claims == []

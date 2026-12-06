@@ -2,7 +2,7 @@
 
 Every repository gets the Gaia defaults (each parser's own `path_globs`); the settings may replace a parser's globs
 for one repository (`MNEMOSYNE_PARSER_GLOBS`). The model metadata parser's files are also what the convention
-miners count.
+miners count, and the decision record parser's files are what decision-record claims are read from.
 """
 
 import re
@@ -52,6 +52,7 @@ class RepositoryParsers:
 
     bindings: tuple[ParserBinding, ...]
     model_parser: str
+    decision_parser: str | None = None
 
     def parser_for(self, path: str) -> Parser | None:
         for binding in self.bindings:
@@ -64,16 +65,29 @@ class RepositoryParsers:
         parser = self.parser_for(path)
         return parser is not None and parser.name == self.model_parser
 
+    def is_decision_file(self, path: str) -> bool:
+        """True when the decision record parser reads `path` (the files decision-record claims are read from)."""
+        parser = self.parser_for(path)
+        return parser is not None and parser.name == self.decision_parser
+
 
 class ParserRegistry:
     """The parsers every repository is read with, and the per-repository glob overrides."""
 
-    def __init__(self, parsers: Sequence[Parser], model_parser: str, overrides: GlobOverrides | None = None) -> None:
+    def __init__(
+        self,
+        parsers: Sequence[Parser],
+        model_parser: str,
+        overrides: GlobOverrides | None = None,
+        decision_parser: str | None = None,
+    ) -> None:
         names = [parser.name for parser in parsers]
         if len(set(names)) != len(names):
             raise ValueError("parser names must be unique")
         if model_parser not in names:
             raise ValueError(f"the model parser {model_parser!r} is not one of the parsers")
+        if decision_parser is not None and decision_parser not in names:
+            raise ValueError(f"the decision parser {decision_parser!r} is not one of the parsers")
         overrides = overrides or {}
         for repository_id, by_parser in overrides.items():
             unknown = sorted(set(by_parser) - set(names))
@@ -81,6 +95,7 @@ class ParserRegistry:
                 raise ValueError(f"the glob overrides of repository {repository_id!r} name unknown parsers {unknown}")
         self._parsers = tuple(parsers)
         self._model_parser = model_parser
+        self._decision_parser = decision_parser
         self._overrides = {repository: dict(by_parser) for repository, by_parser in overrides.items()}
 
     def for_repository(self, repository_id: str) -> RepositoryParsers:
@@ -88,10 +103,10 @@ class ParserRegistry:
         bindings = tuple(
             ParserBinding(parser, tuple(overrides.get(parser.name, parser.path_globs))) for parser in self._parsers
         )
-        return RepositoryParsers(bindings, self._model_parser)
+        return RepositoryParsers(bindings, self._model_parser, self._decision_parser)
 
 
 def default_registry(overrides: GlobOverrides | None = None) -> ParserRegistry:
     """The v1 parsers: Gaia model metadata, SQL DDL and decision records."""
-    metadata = GaiaModelMetadataParser()
-    return ParserRegistry((metadata, SqlDdlParser(), DecisionRecordParser()), metadata.name, overrides)
+    metadata, decisions = GaiaModelMetadataParser(), DecisionRecordParser()
+    return ParserRegistry((metadata, SqlDdlParser(), decisions), metadata.name, overrides, decisions.name)

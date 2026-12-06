@@ -30,3 +30,32 @@ class SourceSyncReport:
     updated: int = 0
     deleted: int = 0
     purged_projects: int = 0
+
+
+@dataclass(frozen=True)
+class SourceRecord:
+    """One live source of the copy as a claim build reads it: its key, project, parent and text per field."""
+
+    type: str
+    gaia_id: str
+    project_id: str
+    parent_id: str | None
+    fields: dict[str, str | None]
+
+
+@dataclass(frozen=True)
+class SourceJournalEntry:
+    """One journaled change of a source no claim build consumed yet."""
+
+    id: int
+    type: str
+    gaia_id: str
+
+
+@dataclass(frozen=True, order=True)
+class RecordKey:
+    """A source row of the copy: its type (issue, comment, doc, doccontent) and Gaia id; Gaia claims are kept
+    under the row they were read from."""
+
+    type: str
+    gaia_id: str

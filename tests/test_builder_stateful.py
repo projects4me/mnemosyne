@@ -1,5 +1,6 @@
 """D-006's invariant, property-tested: after any sequence of changes, polls and builds, the incremental store equals a
-full rebuild at the same commit (files, facts by identity with their evidence, and conventions).
+full rebuild at the same commit (files, facts by identity with their evidence, conventions, and the claims of the
+decision records, whose subjects depend on the models the repository has).
 
 A temporary git repository is seeded from the corpus; hypothesis adds, modifies, deletes and renames model metadata,
 SQL and decision files (and files no parser reads), commits, polls and builds in between. After each incremental
@@ -33,6 +34,7 @@ CONTENTS: tuple[bytes, ...] = (
     (FIXTURES / "metadata/two_models.php").read_bytes(),
     (FIXTURES / "sql/mixed_ddl_dml.sql").read_bytes(),
     (FIXTURES / "adr/broken_row.md").read_bytes(),
+    (FIXTURES / "adr/claims.md").read_bytes(),
 )
 PATHS = (
     "app/metadata/model/Alpha.php",
@@ -46,7 +48,7 @@ PATHS = (
     "notes/model.php",
     "attic/decisions.md",
 )
-SEED = {PATHS[0]: 0, PATHS[1]: 1, PATHS[2]: 2, PATHS[4]: 3, PATHS[7]: 4}
+SEED = {PATHS[0]: 0, PATHS[1]: 1, PATHS[2]: 2, PATHS[4]: 3, PATHS[6]: 10, PATHS[7]: 4}
 
 contents = st.integers(min_value=0, max_value=len(CONTENTS) - 1)
 paths = st.sampled_from(PATHS)

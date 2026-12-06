@@ -7,6 +7,10 @@ re-mine the conventions from the model files at the head, mark the entries consu
 savepoint, so the invariant holds: after any sequence of changes an incremental build gives exactly the facts of a
 full rebuild. A parser diagnostic is stored with the build, never fatal. A build that fails rolls back to the
 previous facts and is recorded as failed (`build_failed`, D-007).
+
+Every build, full or incremental, also re-reads the claims of every decision record file at the head (D-012), with
+subjects resolved against the repository's models after the build: decision files are few and small, and reading
+them all keeps their claims equal to a full rebuild's even when only a model file changed.
 """
 
 import hashlib
@@ -18,7 +22,9 @@ from enum import StrEnum
 from typing import Protocol
 
 from app.adapters.git_gateway import GitGateway
+from app.claims.extractor import ClaimExtractor, ClaimSource, ExtractorFor
 from app.conventions.mining import ConventionMining
+from app.domain.claims import Claim, SourceType
 from app.domain.conventions import Convention
 from app.domain.facts import Fact
 from app.domain.journal import RecordedHead
@@ -55,6 +61,14 @@ class FactWriter(Protocol):
 
     def latest_successful_builds(self, repository_ids: Collection[str]) -> dict[str, Build]: ...
 
+    def model_names(self, repository_ids: Collection[str] | None = None) -> frozenset[str]: ...
+
+
+class RepositoryClaimWriter(Protocol):
+    """Where a repository's decision-record claims are kept; ClaimStore is the Postgres implementation."""
+
+    def replace_repository_claims(self, repository_id: str, repository_claims: Sequence[Claim]) -> None: ...
+
 
 class BuildJournal(Protocol):
     """The change journal the poller wrote; JournalStore is the Postgres implementation."""
@@ -75,6 +89,7 @@ class BuildUnit:
 
     facts: FactWriter
     journal: BuildJournal
+    claims: RepositoryClaimWriter
     savepoint: Callable[[], AbstractContextManager[object]]
 
 
@@ -99,10 +114,13 @@ class BuildOutcome:
 class Builder:
     """Runs full and incremental builds; the caller commits the transaction the unit's stores work in."""
 
-    def __init__(self, git: GitGateway, parsers: ParserRegistry, conventions: ConventionMining) -> None:
+    def __init__(
+        self, git: GitGateway, parsers: ParserRegistry, conventions: ConventionMining, extractor_for: ExtractorFor
+    ) -> None:
         self._git = git
         self._parsers = parsers
         self._conventions = conventions
+        self._extractor_for = extractor_for
 
     def full(self, repository_id: str, unit: BuildUnit) -> BuildOutcome:
         """Rebuilds the repository's facts and conventions from every file at the polled head."""
@@ -156,8 +174,8 @@ class Builder:
         )
 
     def _index(self, build: "_Build", pending: Sequence[JournalEntry], unit: BuildUnit) -> list[Diagnostic]:
-        """Re-parses the planned files, drops the facts of the files no parser reads any more and re-mines the
-        conventions; returns the parsers' diagnostics."""
+        """Re-parses the planned files, drops the facts of the files no parser reads any more, re-mines the
+        conventions and re-reads the decision-record claims; returns the parsers' diagnostics."""
         repository_id, head = build.repository_id, build.head
         parsers = self._parsers.for_repository(repository_id)
         present = self._git.list_files(repository_id, head)
@@ -168,7 +186,10 @@ class Builder:
             unit.facts.delete_file(repository_id, path)
         if build.kind is BuildKind.INCREMENTAL:
             unit.facts.advance_commit(repository_id, head)
-        contents = self._git.read_files(repository_id, head, sorted({*plan.to_parse, *plan.model_paths}))
+        decision_paths = sorted(path for path in present if parsers.is_decision_file(path))
+        contents = self._git.read_files(
+            repository_id, head, sorted({*plan.to_parse, *plan.model_paths, *decision_paths})
+        )
         diagnostics = [
             item
             for path, parser in plan.to_parse.items()
@@ -176,6 +197,11 @@ class Builder:
         ]
         model_texts = {path: _text(contents[path]) for path in plan.model_paths}
         unit.facts.replace_conventions(repository_id, self._conventions.mine(repository_id, head, model_texts))
+        extractor = self._extractor_for(unit.facts.model_names([repository_id]))
+        decision_claims = [
+            claim for path in decision_paths for claim in _decision_claims(extractor, path, _text(contents[path]))
+        ]
+        unit.claims.replace_repository_claims(repository_id, decision_claims)
         return diagnostics
 
 
@@ -207,6 +233,12 @@ def _parse(facts: FactWriter, parser: Parser, file: "_File", content: bytes) -> 
     indexed = IndexedFile(file.repository_id, file.path, file.commit, hashlib.sha256(content).hexdigest(), parser.name)
     facts.replace_file_facts(indexed, result.facts)
     return result.diagnostics
+
+
+def _decision_claims(extractor: ClaimExtractor, path: str, text: str) -> tuple[Claim, ...]:
+    """The claims of one decision record file, read as one text (field `body`). The extractor's diagnostics are not
+    kept: every record's Status/Decision table under a heading naming a model has no Field column, by design."""
+    return extractor.extract(ClaimSource(SourceType.DECISION, "body", text, path=path)).claims
 
 
 @dataclass(frozen=True)

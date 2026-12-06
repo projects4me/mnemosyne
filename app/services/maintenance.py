@@ -1,7 +1,9 @@
 """The scheduled jobs: sync the registry, poll, and build, each in its own transaction.
 
 A build takes the repository's advisory lock first and skips the repository when another instance holds it, then
-re-checks that the build is still needed, so two instances never build one repository twice.
+re-checks that the build is still needed, so two instances never build one repository twice. The Gaia claims are
+built incrementally after each successful Gaia source sync and in full after the nightly fact builds (so claims
+re-resolve against models indexed since they were read), under their own advisory lock.
 """
 
 import asyncio
@@ -12,12 +14,16 @@ from datetime import datetime
 from typing import Protocol
 
 from app.domain.activity import RepositoryActivity
-from app.services.builder import Builder, BuildJournal, BuildStatus, BuildUnit, FactWriter
+from app.services.builder import Builder, BuildJournal, BuildStatus, BuildUnit, FactWriter, RepositoryClaimWriter
+from app.services.claim_build import ClaimBuildUnit, GaiaClaimBuilder, GaiaClaimWriter, SourceCopy
 from app.services.poller import CredentialSource, Journal, RepositoryPoller, RepositorySource
 from app.services.registry_sync import RegistrySync, RegistryWriter
 from app.services.source_sync import SourceSync, SourceWriter
 
 logger = logging.getLogger(__name__)
+
+# The advisory lock key of the Gaia claim build, beside the repository ids.
+CLAIMS_LOCK = "gaia-claims"
 
 
 class RegistryMirror(RegistryWriter, RepositorySource, Protocol):
@@ -26,6 +32,14 @@ class RegistryMirror(RegistryWriter, RepositorySource, Protocol):
 
 class WorkJournal(Journal, BuildJournal, Protocol):
     """The journal store: written by the poller, read and marked by the builder."""
+
+
+class SourceMirror(SourceWriter, SourceCopy, Protocol):
+    """The source store: written by the source sync, read and marked by the claim build."""
+
+
+class ClaimKeeper(RepositoryClaimWriter, GaiaClaimWriter, Protocol):
+    """The claim store: decision-record claims written by the fact build, Gaia claims by the claim build."""
 
 
 class ActivitySource(Protocol):
@@ -51,7 +65,10 @@ class Work(Protocol):
     def activity_source(self) -> ActivitySource: ...
 
     @property
-    def sources(self) -> SourceWriter: ...
+    def sources(self) -> SourceMirror: ...
+
+    @property
+    def claims(self) -> ClaimKeeper: ...
 
     def savepoint(self) -> AbstractContextManager[object]: ...
 
@@ -75,19 +92,22 @@ class Maintenance:
         poller: RepositoryPoller,
         builder: Builder,
         sources: SourceSync | None = None,
+        claims: GaiaClaimBuilder | None = None,
     ) -> None:
         self._uow = uow
         self._sync = sync
         self._poller = poller
         self._builder = builder
         self._sources = sources
+        self._claims = claims
 
     async def sync_registry(self) -> None:
         with self._uow.begin() as work:
             await self._sync.run(work.registry)
 
     async def poll(self) -> None:
-        """Polls the repositories, then the Gaia sources; a failure of the first does not skip the second."""
+        """Polls the repositories, then the Gaia sources, then builds the claims of the sources that changed; a
+        failure of the repository poll does not skip the others."""
         poll_error: Exception | None = None
         try:
             await asyncio.to_thread(self._poll)
@@ -100,6 +120,8 @@ class Maintenance:
                 if poll_error is None:
                     raise
                 logger.exception("The Gaia source sync failed after the repository poll failed")
+            else:
+                await asyncio.to_thread(self._build_claims, full=False)
         if poll_error is not None:
             raise poll_error
 
@@ -112,6 +134,7 @@ class Maintenance:
             or activity.last_build_at < slot
             or activity.last_build_status == "failed"
         )
+        await asyncio.to_thread(self._build_claims, full=True)
 
     async def _build_all(self, needed: Needed) -> None:
         for repository_id in await asyncio.to_thread(self._ids, needed):
@@ -140,9 +163,25 @@ class Maintenance:
                 current = [a for a in work.activity_source.activity() if a.repository_id == repository_id]
                 if not current or not needed(current[0]):
                     return
-                unit = BuildUnit(work.facts, work.journal, work.savepoint)
+                unit = BuildUnit(work.facts, work.journal, work.claims, work.savepoint)
                 outcome = self._builder.incremental(repository_id, unit)
                 if outcome.status is BuildStatus.FAILED:
                     logger.warning("Scheduled build of repository %s failed: %s", repository_id, outcome.error)
         except Exception:
             logger.exception("Scheduled build of repository %s failed", repository_id)
+
+    def _build_claims(self, full: bool) -> None:
+        """Builds the Gaia claims if nobody else is; a failure is logged, the previous claims stay."""
+        if self._claims is None:
+            return
+        try:
+            with self._uow.begin() as work:
+                if not work.try_lock(CLAIMS_LOCK):
+                    logger.info("The Gaia claims are being built elsewhere; skipped")
+                    return
+                unit = ClaimBuildUnit(work.claims, work.sources, work.facts, work.savepoint)
+                outcome = self._claims.full(unit) if full else self._claims.incremental(unit)
+                if outcome.status is BuildStatus.FAILED:
+                    logger.warning("Scheduled claim build failed: %s", outcome.error)
+        except Exception:
+            logger.exception("Scheduled claim build failed")

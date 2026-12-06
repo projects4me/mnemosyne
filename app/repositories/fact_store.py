@@ -30,6 +30,7 @@ from app.serialisation.contract_json import (
 logger = logging.getLogger(__name__)
 
 CONVENTION_PREFIX = f"{Kind.CONVENTION.value}:"
+MODEL_PREFIX = f"{Kind.MODEL.value}:"
 
 
 class BuildKind(StrEnum):
@@ -139,6 +140,20 @@ class FactStore:
             )
         )
         return {row.path: row.content_hash for row in rows}
+
+    def model_names(self, repository_ids: Collection[str] | None = None) -> frozenset[str]:
+        """The names of the models (`model:<Name>` subjects) the facts of the given repositories, or of every
+        repository when None, are about: what claim subjects resolve against."""
+        statement = select(func.substr(facts.c.subject, len(MODEL_PREFIX) + 1)).distinct()
+        statement = statement.where(facts.c.subject.startswith(MODEL_PREFIX, autoescape=True))
+        if repository_ids is not None:
+            if not repository_ids:
+                return frozenset()
+            statement = statement.join(source_files, source_files.c.id == facts.c.source_file_id).where(
+                source_files.c.repository_id.in_(bindparam("repository_ids", expanding=True))
+            )
+            return frozenset(self._connection.execute(statement, {"repository_ids": list(repository_ids)}).scalars())
+        return frozenset(self._connection.execute(statement).scalars())
 
     def facts_about(self, subject: str, repository_ids: Collection[str]) -> list[Fact]:
         """The facts whose subject equals `subject` ignoring case, from the given repositories only."""

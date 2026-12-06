@@ -6,7 +6,7 @@ claims that could still be read; it never raises. The same text always gives the
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 
 from app.claims.document import BlockKind, ClaimDiagnostic, Document, Span, TableBlock, TextBlock
@@ -136,3 +136,7 @@ class _Walk:
         quote = self._document.text[span.start : span.end]
         claim = Claim(subject, statement.predicate, dict(statement.value), quote, self._source.ref(span))
         self._claims.setdefault(claim.identity, claim)
+
+
+# An extractor for the models current at build time: what a build resolves claim subjects against.
+ExtractorFor = Callable[[Iterable[str]], ClaimExtractor]
