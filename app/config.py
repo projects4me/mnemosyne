@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     # seconds between registry syncs and polls, and the UTC time of day of the nightly incremental build.
     poll_seconds: float = Field(default=300.0, gt=0)
     build_at: time = time(2, 0)
+    # How far back, in seconds, each read of Gaia's changed records starts before its cursor, so rows saved in the
+    # same second as the cursor are not missed (decision D-010); rows read twice are told apart by content hash.
+    gaia_poll_overlap_seconds: int = Field(default=2, ge=0)
 
     # The share of a repository's subjects that must follow a convention before it is emitted (decision D-008).
     convention_min_support: float = Field(default=0.5, gt=0, le=1)

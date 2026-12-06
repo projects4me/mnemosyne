@@ -6,8 +6,8 @@ re-checks that the build is still needed, so two instances never build one repos
 
 import asyncio
 import logging
-from collections.abc import Callable
-from contextlib import AbstractContextManager
+from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, contextmanager
 from datetime import datetime
 from typing import Protocol
 
@@ -15,6 +15,7 @@ from app.domain.activity import RepositoryActivity
 from app.services.builder import Builder, BuildJournal, BuildStatus, BuildUnit, FactWriter
 from app.services.poller import CredentialSource, Journal, RepositoryPoller, RepositorySource
 from app.services.registry_sync import RegistrySync, RegistryWriter
+from app.services.source_sync import SourceSync, SourceWriter
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,9 @@ class Work(Protocol):
     @property
     def activity_source(self) -> ActivitySource: ...
 
+    @property
+    def sources(self) -> SourceWriter: ...
+
     def savepoint(self) -> AbstractContextManager[object]: ...
 
     def try_lock(self, repository_id: str) -> bool: ...
@@ -64,18 +68,40 @@ Needed = Callable[[RepositoryActivity], bool]
 class Maintenance:
     """Implements the scheduler's jobs on a unit of work."""
 
-    def __init__(self, uow: UnitOfWork, sync: RegistrySync, poller: RepositoryPoller, builder: Builder) -> None:
+    def __init__(
+        self,
+        uow: UnitOfWork,
+        sync: RegistrySync,
+        poller: RepositoryPoller,
+        builder: Builder,
+        sources: SourceSync | None = None,
+    ) -> None:
         self._uow = uow
         self._sync = sync
         self._poller = poller
         self._builder = builder
+        self._sources = sources
 
     async def sync_registry(self) -> None:
         with self._uow.begin() as work:
             await self._sync.run(work.registry)
 
     async def poll(self) -> None:
-        await asyncio.to_thread(self._poll)
+        """Polls the repositories, then the Gaia sources; a failure of the first does not skip the second."""
+        poll_error: Exception | None = None
+        try:
+            await asyncio.to_thread(self._poll)
+        except Exception as error:
+            poll_error = error
+        if self._sources is not None:
+            try:
+                await self._sources.run(self._begin_sources)
+            except Exception:
+                if poll_error is None:
+                    raise
+                logger.exception("The Gaia source sync failed after the repository poll failed")
+        if poll_error is not None:
+            raise poll_error
 
     async def build_requested(self) -> None:
         await self._build_all(lambda activity: activity.full_build_requested)
@@ -90,6 +116,11 @@ class Maintenance:
     async def _build_all(self, needed: Needed) -> None:
         for repository_id in await asyncio.to_thread(self._ids, needed):
             await asyncio.to_thread(self._build, repository_id, needed)
+
+    @contextmanager
+    def _begin_sources(self) -> Iterator[SourceWriter]:
+        with self._uow.begin() as work:
+            yield work.sources
 
     def _poll(self) -> None:
         with self._uow.begin() as work:
