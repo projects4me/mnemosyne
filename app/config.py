@@ -69,3 +69,6 @@ class Settings(BaseSettings):
 
     # The longest draft POST /validate accepts, in characters; a longer one is answered with 413.
     max_draft_chars: int = Field(default=100_000, gt=0)
+
+    # The longest `suggested` or `kept` text POST /learn accepts, in characters; a longer one is answered with 413.
+    max_learn_chars: int = Field(default=20_000, gt=0)
