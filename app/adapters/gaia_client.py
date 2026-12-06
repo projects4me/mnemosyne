@@ -1,6 +1,9 @@
 """Gaia gateway for Mnemosyne: the one class that talks to Gaia, as the `mnemosyne` service client.
 
 - introspect(token): POST /api/v1/introspect (Gaia RBAC D-065), needs the token.introspect scope.
+- list_changed(resource, since, overlap_seconds): every issue, comment, doc or doc content row modified since the
+  cursor (minus the overlap), deleted rows included, in (dateModified, id) order; list_ai_projects(): the
+  Projectai rows (D-010). Introspection also parses `readable` (D-011); a missing or malformed one is nothing readable.
 - list_repositories(), list_projects(): every page of GET /api/v1/repository and /api/v1/project
   (repository.get, project.get scopes), reduced to the fields Mnemosyne uses.
 
@@ -12,10 +15,18 @@ from typing import Any
 
 import httpx
 
+from app.adapters import gaia_records
 from app.adapters import gaia_transport as transport
 from app.adapters.gaia_auth import GaiaAuth
-from app.adapters.gaia_errors import GaiaUnavailable
-from app.adapters.gaia_gateway import GaiaProject, GaiaRepository, Introspection
+from app.adapters.gaia_errors import GaiaMalformedReply, GaiaUnavailable
+from app.adapters.gaia_gateway import (
+    ChangeCursor,
+    ChangedRecord,
+    GaiaAiProject,
+    GaiaProject,
+    GaiaRepository,
+    Introspection,
+)
 from app.domain.service_credential import ServiceCredential
 
 PAGE_SIZE = 100
@@ -49,7 +60,17 @@ class GaiaClient:
             actor_type=_text(body.get("actorType")),
             sub=_text(body.get("sub")),
             project_ids=_string_ids(project_ids),
+            readable=_readable(body.get("readable")),
         )
+
+    async def list_changed(
+        self, resource: str, since: ChangeCursor | None = None, overlap_seconds: int = 0
+    ) -> list[ChangedRecord]:
+        params = gaia_records.changed_params(resource, since, overlap_seconds)
+        return [gaia_records.parse_changed(resource, i, a) for i, a in await self._list(resource, params)]
+
+    async def list_ai_projects(self) -> list[GaiaAiProject]:
+        return [gaia_records.parse_ai_project(i, a) for i, a in await self._list("projectai")]
 
     async def list_repositories(self) -> list[GaiaRepository]:
         return [
@@ -69,22 +90,24 @@ class GaiaClient:
             for record_id, attrs in await self._list("project")
         ]
 
-    async def _list(self, resource: str) -> list[tuple[str, dict[str, Any]]]:
+    async def _list(self, resource: str, extra: dict[str, str] | None = None) -> list[tuple[str, dict[str, Any]]]:
         """Every record of the resource as (id, attributes), following Gaia's meta.links.next."""
         found: list[tuple[str, dict[str, Any]]] = []
         for page in range(1, MAX_PAGES + 1):
             response = await transport.send(
-                self._http, self._auth, "GET", resource, params={"limit": PAGE_SIZE, "page": page}
+                self._http, self._auth, "GET", resource, params={**(extra or {}), "limit": PAGE_SIZE, "page": page}
             )
             transport.raise_for_status(response, "GET", resource)
             body = transport.json_body(response)
             data = body.get("data")
             if not isinstance(data, list):
-                raise GaiaUnavailable(f"Gaia answered GET {resource} without a data list", response.status_code)
+                raise GaiaMalformedReply(f"Gaia answered GET {resource} without a data list", response.status_code)
             for item in data:
                 record_id = item.get("id") if isinstance(item, dict) else None
                 if not isinstance(record_id, str) or not record_id:
-                    raise GaiaUnavailable(f"Gaia's {resource} list holds a record without an id", response.status_code)
+                    raise GaiaMalformedReply(
+                        f"Gaia's {resource} list holds a record without an id", response.status_code
+                    )
                 attrs = item.get("attributes")
                 found.append((record_id, attrs if isinstance(attrs, dict) else {}))
             if not _has_next(body):
@@ -107,3 +130,14 @@ def _text(value: Any) -> str | None:
 
 def _string_ids(value: Any) -> tuple[str, ...]:
     return tuple(v for v in value if isinstance(v, str) and v) if isinstance(value, list) else ()
+
+
+def _readable(value: Any) -> dict[str, frozenset[str]]:
+    """resource -> readable field names; anything but an object of string lists is skipped (fails closed)."""
+    if not isinstance(value, dict):
+        return {}
+    return {
+        name: frozenset(f for f in fields if isinstance(f, str) and f)
+        for name, fields in value.items()
+        if isinstance(name, str) and isinstance(fields, list)
+    }
