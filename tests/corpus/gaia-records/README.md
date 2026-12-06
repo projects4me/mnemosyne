@@ -18,6 +18,16 @@ with the claims a person decided each one states. Nothing here is produced by th
     `docs/architecture/decisions.md` at Mnemosyne commit `a660c3a`.
 - `expected-claims/<kind>/<name>.json`: the hand-checked claims of each source, one file per source (`[]` when it
   states none), in the claim JSON of `claim_to_json`.
+- `expected-conflicts.json`: the conflicts (D-013, am-5424) among all the hand-checked claims and the hand-checked
+  facts of `../expected/models/`. Each side is `{"role": "claim" | "fact", …}` with the claim JSON or the fact JSON;
+  a `has_field` fact side for a field the model lacks is `{"field": …, "present": false}` with the model's evidence.
+  Each one was checked against the doc text and the model file: `Upload.fileSize` is a `varchar` in `uploads-limits` and
+  an `int` in `uploads-old`; `wiki-locking` says `Wiki` has `locked`, `wiki-cleanup-plan` that it has not; the
+  `Membership` creation time is `dateCreated` in the code and `createdAt` in `roles-and-permissions`. The six
+  `workspace-counters` fields are true to the facts but not to the code: `Workspace.php` declares them under
+  `computed`, which the v1 model parser does not read, so they have no `has_field` fact. `boolean` for `bool` in the
+  same doc is a synonym, not a conflict, and the docs about models the corpus facts lack (`Milestone`, `Savedsearch`,
+  `Notificationrule`, …) give no `claim_vs_fact`.
 - `MANIFEST.json`: the sha256 of every file under `sources/`.
 
 ## How the sources were selected

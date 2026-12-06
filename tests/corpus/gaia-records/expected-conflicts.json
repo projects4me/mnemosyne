@@ -1,0 +1,387 @@
+[
+  {
+    "kind": "claim_vs_claim",
+    "subject": "field:Upload.fileSize",
+    "predicate": "field_type",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "field:Upload.fileSize",
+        "predicate": "field_type",
+        "value": {
+          "field": "fileSize",
+          "type": "varchar"
+        },
+        "quote": "fileSize is a varchar (the client sends a string such as \"2.4 MB\"), so sorting by size needs a parse.",
+        "source": {
+          "type": "doc",
+          "id": "uploads-limits",
+          "projectId": "agaia",
+          "field": "plainText",
+          "offsetStart": 105,
+          "offsetEnd": 206
+        }
+      },
+      {
+        "role": "claim",
+        "subject": "field:Upload.fileSize",
+        "predicate": "field_type",
+        "value": {
+          "field": "fileSize",
+          "type": "int"
+        },
+        "quote": "fileSize is an int in bytes.",
+        "source": {
+          "type": "doc",
+          "id": "uploads-old",
+          "projectId": "agaia",
+          "field": "plainText",
+          "offsetStart": 86,
+          "offsetEnd": 114
+        }
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Membership",
+    "predicate": "role_name",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Membership",
+        "predicate": "role_name",
+        "value": {
+          "role": "creation_time",
+          "field": "createdAt"
+        },
+        "quote": "The creation time of a membership is createdAt.",
+        "source": {
+          "type": "doc",
+          "id": "roles-and-permissions",
+          "projectId": "agaia",
+          "field": "plainText",
+          "offsetStart": 383,
+          "offsetEnd": 430
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "field:Membership.dateCreated",
+        "predicate": "field_role",
+        "value": {
+          "role": "creation_time"
+        },
+        "kind": "field",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Membership.php",
+            "lineStart": 18,
+            "lineEnd": 23
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_claim",
+    "subject": "model:Wiki",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Wiki",
+        "predicate": "lacks_field",
+        "value": {
+          "field": "locked"
+        },
+        "quote": "Locking moved to Docs, so Wiki has no locked field any more.",
+        "source": {
+          "type": "doc",
+          "id": "wiki-cleanup-plan",
+          "projectId": "agaia",
+          "field": "plainText",
+          "offsetStart": 117,
+          "offsetEnd": 177
+        }
+      },
+      {
+        "role": "claim",
+        "subject": "model:Wiki",
+        "predicate": "has_field",
+        "value": {
+          "field": "locked"
+        },
+        "quote": "Wiki has locked, and the editor hides the toolbar when it is set.",
+        "source": {
+          "type": "doc",
+          "id": "wiki-locking",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 97,
+          "offsetEnd": 162
+        }
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "projectCount"
+        },
+        "quote": "projectCount",
+        "source": {
+          "type": "doc",
+          "id": "workspace-counters",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 154,
+          "offsetEnd": 166
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "projectCount",
+          "present": false
+        },
+        "kind": "model",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspace.php",
+            "lineStart": 17,
+            "lineEnd": 262
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "agentCount"
+        },
+        "quote": "agentCount",
+        "source": {
+          "type": "doc",
+          "id": "workspace-counters",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 231,
+          "offsetEnd": 241
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "agentCount",
+          "present": false
+        },
+        "kind": "model",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspace.php",
+            "lineStart": 17,
+            "lineEnd": 262
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "runtimeOnline"
+        },
+        "quote": "runtimeOnline",
+        "source": {
+          "type": "doc",
+          "id": "workspace-counters",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 281,
+          "offsetEnd": 294
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "runtimeOnline",
+          "present": false
+        },
+        "kind": "model",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspace.php",
+            "lineStart": 17,
+            "lineEnd": 262
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "repositoryCount"
+        },
+        "quote": "repositoryCount",
+        "source": {
+          "type": "doc",
+          "id": "workspace-counters",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 203,
+          "offsetEnd": 218
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "repositoryCount",
+          "present": false
+        },
+        "kind": "model",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspace.php",
+            "lineStart": 17,
+            "lineEnd": 262
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "memberCount"
+        },
+        "quote": "memberCount",
+        "source": {
+          "type": "doc",
+          "id": "workspace-counters",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 179,
+          "offsetEnd": 190
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "memberCount",
+          "present": false
+        },
+        "kind": "model",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspace.php",
+            "lineStart": 17,
+            "lineEnd": 262
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "claim_vs_fact",
+    "subject": "model:Workspace",
+    "predicate": "has_field",
+    "sides": [
+      {
+        "role": "claim",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "runsInProgress"
+        },
+        "quote": "runsInProgress",
+        "source": {
+          "type": "doc",
+          "id": "workspace-counters",
+          "projectId": "aprom",
+          "field": "plainText",
+          "offsetStart": 254,
+          "offsetEnd": 268
+        }
+      },
+      {
+        "role": "fact",
+        "subject": "model:Workspace",
+        "predicate": "has_field",
+        "value": {
+          "field": "runsInProgress",
+          "present": false
+        },
+        "kind": "model",
+        "evidence": [
+          {
+            "repository": "gaia",
+            "commit": "e9288af005664c0a79dc68270d298031db164af5",
+            "path": "app/metadata/model/Workspace.php",
+            "lineStart": 17,
+            "lineEnd": 262
+          }
+        ]
+      }
+    ]
+  }
+]
