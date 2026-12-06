@@ -13,9 +13,10 @@ from sqlalchemy import Connection, Engine, select
 
 from app.adapters.database import create_db_engine
 from app.claims.extractor import ClaimExtractor
+from app.config import Settings
 from app.domain.claims import Claim, ClaimPredicate, SourceRef, SourceType
 from app.domain.sources import RecordKey
-from app.factories.claims import build_claim_builder, build_extractor_for
+from app.factories.claims import build_chunker, build_claim_builder, build_extractor_for
 from app.repositories.claim_store import claim_builds
 from app.repositories.fact_store import BuildKind
 from app.repositories.source_store import source_journal
@@ -209,7 +210,9 @@ async def test_a_failed_build_rolls_back_and_is_recorded_and_the_next_one_catche
     db_connection: Connection,
 ) -> None:
     extractors = ExplodingExtractors()
-    bench = ClaimBench.create(db_connection, GaiaClaimBuilder(extractors))
+    bench = ClaimBench.create(
+        db_connection, GaiaClaimBuilder(extractors, build_chunker(Settings(_env_file=None)).chunks)
+    )
     bench.gaia.enable("p1")
     bench.gaia.put("issue", "i1", T0, subject="S", description="`Vote` has `deleted`.")
     await bench.sync()
@@ -272,7 +275,12 @@ async def test_the_poll_builds_the_claims_of_what_it_synced_and_the_nightly_buil
     poller = cast(Any, type("P", (), {"run": lambda self, *a: None})())
     activity = cast(Any, type("B", (), {})())
     maintenance = Maintenance(
-        uow, cast(Any, None), poller, activity, SourceSync(cast(Any, gaia), 0), build_claim_builder()
+        uow,
+        cast(Any, None),
+        poller,
+        activity,
+        SourceSync(cast(Any, gaia), 0),
+        build_claim_builder(Settings(_env_file=None)),
     )
 
     await maintenance.poll()
@@ -297,7 +305,12 @@ async def test_a_claim_build_another_instance_is_running_is_skipped(engine: Engi
     uow = SqlUnitOfWork(engine, box_with("k1", k1=new_key()), SecretRedactor())
     poller = cast(Any, type("P", (), {"run": lambda self, *a: None})())
     maintenance = Maintenance(
-        uow, cast(Any, None), poller, cast(Any, None), SourceSync(cast(Any, gaia), 0), build_claim_builder()
+        uow,
+        cast(Any, None),
+        poller,
+        cast(Any, None),
+        SourceSync(cast(Any, gaia), 0),
+        build_claim_builder(Settings(_env_file=None)),
     )
 
     with uow.begin() as other:

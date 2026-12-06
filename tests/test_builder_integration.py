@@ -19,7 +19,7 @@ from app.domain.conventions import Convention, ConventionException
 from app.domain.facts import Evidence
 from app.domain.journal import PollStatus
 from app.factories.builder import build_builder
-from app.factories.claims import build_extractor_for
+from app.factories.claims import build_chunker, build_extractor_for
 from app.parsers.base import Diagnostic, Parser, ParseResult, SourceFile
 from app.parsers.gaia_metadata import GaiaModelMetadataParser
 from app.parsers.registry import ParserRegistry
@@ -229,7 +229,13 @@ def test_a_parser_exception_mid_build_rolls_back_and_records_the_failed_build(
     mining = ConventionMining(RoleConventionMiner(load_lexicon(), 0.5), FieldCasingMiner(0.5))
 
     def builder(git: SubprocessGitGateway) -> Builder:
-        return Builder(git, ParserRegistry((metadata, exploding), metadata.name), mining, build_extractor_for())
+        return Builder(
+            git,
+            ParserRegistry((metadata, exploding), metadata.name),
+            mining,
+            build_extractor_for(),
+            build_chunker(Settings(_env_file=None)),
+        )
 
     bench = BuildBench.create(db_connection, origin, tmp_path / "data", "repo-1", builder)
     bench.poll()

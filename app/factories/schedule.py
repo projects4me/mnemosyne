@@ -4,7 +4,7 @@ from app.adapters.database import create_db_engine
 from app.adapters.gaia_gateway import GaiaGateway
 from app.config import Settings
 from app.factories.builder import build_builder
-from app.factories.claims import build_claim_builder
+from app.factories.claims import build_chunk_embedding, build_claim_builder
 from app.factories.credentials import build_secret_box
 from app.factories.git import build_git_gateway
 from app.factories.identity import credential_keys_set, enrollment_enabled, fixed_credential_set
@@ -35,6 +35,12 @@ def build_scheduler(settings: Settings, gaia: GaiaGateway) -> Scheduler | None:
     uow = SqlUnitOfWork(create_db_engine(settings.database_url), build_secret_box(settings), SecretRedactor())
     sources = SourceSync(gaia, settings.gaia_poll_overlap_seconds)
     maintenance = Maintenance(
-        uow, RegistrySync(gaia), RepositoryPoller(git), build_builder(settings, git), sources, build_claim_builder()
+        uow,
+        RegistrySync(gaia),
+        RepositoryPoller(git),
+        build_builder(settings, git),
+        sources,
+        build_claim_builder(settings),
+        build_chunk_embedding(settings),
     )
     return Scheduler(maintenance, settings.poll_seconds, settings.build_at)
