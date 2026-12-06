@@ -1,0 +1,313 @@
+[
+  {
+    "subject": "model:Doc",
+    "predicate": "has_field",
+    "value": {
+      "field": "title"
+    },
+    "quote": "Doc has title, ownerId and locked.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 183,
+      "offsetEnd": 217
+    }
+  },
+  {
+    "subject": "model:Doc",
+    "predicate": "has_field",
+    "value": {
+      "field": "ownerId"
+    },
+    "quote": "Doc has title, ownerId and locked.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 183,
+      "offsetEnd": 217
+    }
+  },
+  {
+    "subject": "model:Doc",
+    "predicate": "has_field",
+    "value": {
+      "field": "locked"
+    },
+    "quote": "Doc has title, ownerId and locked.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 183,
+      "offsetEnd": 217
+    }
+  },
+  {
+    "subject": "field:Doc.locked",
+    "predicate": "field_type",
+    "value": {
+      "field": "locked",
+      "type": "bool"
+    },
+    "quote": "locked is a bool.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 218,
+      "offsetEnd": 235
+    }
+  },
+  {
+    "subject": "field:Doccontent.docId",
+    "predicate": "field_type",
+    "value": {
+      "field": "docId",
+      "type": "varchar"
+    },
+    "quote": "docId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 274,
+      "offsetEnd": 290
+    }
+  },
+  {
+    "subject": "field:Doccontent.state",
+    "predicate": "field_type",
+    "value": {
+      "field": "state",
+      "type": "text"
+    },
+    "quote": "state\n\n\n\ntext",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 296,
+      "offsetEnd": 309
+    }
+  },
+  {
+    "subject": "field:Doccontent.html",
+    "predicate": "field_type",
+    "value": {
+      "field": "html",
+      "type": "text"
+    },
+    "quote": "html\n\n\n\ntext",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 315,
+      "offsetEnd": 327
+    }
+  },
+  {
+    "subject": "field:Doccontent.plainText",
+    "predicate": "field_type",
+    "value": {
+      "field": "plainText",
+      "type": "text"
+    },
+    "quote": "plainText\n\n\n\ntext",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 333,
+      "offsetEnd": 350
+    }
+  },
+  {
+    "subject": "field:Doccontent.byteSize",
+    "predicate": "field_type",
+    "value": {
+      "field": "byteSize",
+      "type": "int"
+    },
+    "quote": "byteSize\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 356,
+      "offsetEnd": 371
+    }
+  },
+  {
+    "subject": "model:Docversion",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "dateModified"
+    },
+    "quote": "Docversion has no dateModified field and no modifiedUser field.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 409,
+      "offsetEnd": 472
+    }
+  },
+  {
+    "subject": "model:Docversion",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "modifiedUser"
+    },
+    "quote": "Docversion has no dateModified field and no modifiedUser field.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 409,
+      "offsetEnd": 472
+    }
+  },
+  {
+    "subject": "model:Docversion",
+    "predicate": "has_field",
+    "value": {
+      "field": "kind"
+    },
+    "quote": "Docversion has kind (auto or named) and restoredFromId.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 473,
+      "offsetEnd": 528
+    }
+  },
+  {
+    "subject": "model:Docversion",
+    "predicate": "has_field",
+    "value": {
+      "field": "restoredFromId"
+    },
+    "quote": "Docversion has kind (auto or named) and restoredFromId.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 473,
+      "offsetEnd": 528
+    }
+  },
+  {
+    "subject": "field:Docversion.schemaVersion",
+    "predicate": "field_type",
+    "value": {
+      "field": "schemaVersion",
+      "type": "int"
+    },
+    "quote": "schemaVersion is an int.",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 529,
+      "offsetEnd": 553
+    }
+  },
+  {
+    "subject": "model:Doccontent",
+    "predicate": "has_field",
+    "value": {
+      "field": "docId"
+    },
+    "quote": "docId",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 274,
+      "offsetEnd": 279
+    }
+  },
+  {
+    "subject": "model:Doccontent",
+    "predicate": "has_field",
+    "value": {
+      "field": "state"
+    },
+    "quote": "state",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 296,
+      "offsetEnd": 301
+    }
+  },
+  {
+    "subject": "model:Doccontent",
+    "predicate": "has_field",
+    "value": {
+      "field": "html"
+    },
+    "quote": "html",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 315,
+      "offsetEnd": 319
+    }
+  },
+  {
+    "subject": "model:Doccontent",
+    "predicate": "has_field",
+    "value": {
+      "field": "plainText"
+    },
+    "quote": "plainText",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 333,
+      "offsetEnd": 342
+    }
+  },
+  {
+    "subject": "model:Doccontent",
+    "predicate": "has_field",
+    "value": {
+      "field": "byteSize"
+    },
+    "quote": "byteSize",
+    "source": {
+      "type": "doc",
+      "id": "doc-storage-design",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 356,
+      "offsetEnd": 364
+    }
+  }
+]

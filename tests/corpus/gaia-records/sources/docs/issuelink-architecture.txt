@@ -1,0 +1,101 @@
+Issue links: architecture notes
+
+Issue links replaced the old "Depends on:" lines in descriptions. A link is directed: the source issue blocks, relates to, or was split into the target. Links can cross projects inside one workspace, which is why a link keeps both project ids.
+
+Reading a link needs read access to both issues. A link whose target the caller cannot see is left out of the issue's links, not shown as hidden; this keeps the count from revealing anything.
+
+The planner (Agamemnon) only follows blocks links when it decides what is ready. relates is for people.
+
+Issuelink fields
+
+
+
+
+
+
+
+Field
+
+
+
+Type
+
+
+
+Description
+
+
+
+
+
+sourceIssueId
+
+
+
+varchar
+
+
+
+The issue the link starts from
+
+
+
+
+
+targetIssueId
+
+
+
+varchar
+
+
+
+The issue it points at
+
+
+
+
+
+type
+
+
+
+varchar
+
+
+
+blocks, relates or split
+
+
+
+
+
+projectId
+
+
+
+varchar
+
+
+
+The source issue's project
+
+
+
+
+
+targetProjectId
+
+
+
+varchar
+
+
+
+The target issue's project
+
+A link is soft deleted like everything else, so undoing an unlink restores the row.
+
+Why not a column on Issue
+
+A single blockedBy column on the issue would allow only one blocker and could not cross projects. The old description lines were parsed by a regex that broke whenever someone added punctuation.

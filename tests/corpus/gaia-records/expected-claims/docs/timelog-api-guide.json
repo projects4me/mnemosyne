@@ -1,0 +1,200 @@
+[
+  {
+    "subject": "field:Timelog.issueId",
+    "predicate": "field_type",
+    "value": {
+      "field": "issueId",
+      "type": "varchar"
+    },
+    "quote": "issueId\n\n\n\nvarchar",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 189,
+      "offsetEnd": 207
+    }
+  },
+  {
+    "subject": "field:Timelog.minutes",
+    "predicate": "field_type",
+    "value": {
+      "field": "minutes",
+      "type": "int"
+    },
+    "quote": "minutes\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 220,
+      "offsetEnd": 234
+    }
+  },
+  {
+    "subject": "field:Timelog.hours",
+    "predicate": "field_type",
+    "value": {
+      "field": "hours",
+      "type": "int"
+    },
+    "quote": "hours\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 271,
+      "offsetEnd": 283
+    }
+  },
+  {
+    "subject": "field:Timelog.days",
+    "predicate": "field_type",
+    "value": {
+      "field": "days",
+      "type": "int"
+    },
+    "quote": "days\n\n\n\nint",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 294,
+      "offsetEnd": 305
+    }
+  },
+  {
+    "subject": "field:Timelog.spentOn",
+    "predicate": "field_type",
+    "value": {
+      "field": "spentOn",
+      "type": "date"
+    },
+    "quote": "spentOn\n\n\n\ndate",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 316,
+      "offsetEnd": 331
+    }
+  },
+  {
+    "subject": "field:Timelog.description",
+    "predicate": "field_type",
+    "value": {
+      "field": "description",
+      "type": "text"
+    },
+    "quote": "description\n\n\n\ntext",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 344,
+      "offsetEnd": 363
+    }
+  },
+  {
+    "subject": "model:Timelog",
+    "predicate": "has_field",
+    "value": {
+      "field": "issueId"
+    },
+    "quote": "issueId",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 189,
+      "offsetEnd": 196
+    }
+  },
+  {
+    "subject": "model:Timelog",
+    "predicate": "has_field",
+    "value": {
+      "field": "minutes"
+    },
+    "quote": "minutes",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 220,
+      "offsetEnd": 227
+    }
+  },
+  {
+    "subject": "model:Timelog",
+    "predicate": "has_field",
+    "value": {
+      "field": "hours"
+    },
+    "quote": "hours",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 271,
+      "offsetEnd": 276
+    }
+  },
+  {
+    "subject": "model:Timelog",
+    "predicate": "has_field",
+    "value": {
+      "field": "days"
+    },
+    "quote": "days",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 294,
+      "offsetEnd": 298
+    }
+  },
+  {
+    "subject": "model:Timelog",
+    "predicate": "has_field",
+    "value": {
+      "field": "spentOn"
+    },
+    "quote": "spentOn",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 316,
+      "offsetEnd": 323
+    }
+  },
+  {
+    "subject": "model:Timelog",
+    "predicate": "has_field",
+    "value": {
+      "field": "description"
+    },
+    "quote": "description",
+    "source": {
+      "type": "doc",
+      "id": "timelog-api-guide",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 344,
+      "offsetEnd": 355
+    }
+  }
+]

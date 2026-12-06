@@ -1,0 +1,67 @@
+[
+  {
+    "subject": "model:Repository",
+    "predicate": "has_field",
+    "value": {
+      "field": "url"
+    },
+    "quote": "Repository has url, baseBranch and workspaceId.",
+    "source": {
+      "type": "doc",
+      "id": "repository-registry",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 162,
+      "offsetEnd": 209
+    }
+  },
+  {
+    "subject": "model:Repository",
+    "predicate": "has_field",
+    "value": {
+      "field": "baseBranch"
+    },
+    "quote": "Repository has url, baseBranch and workspaceId.",
+    "source": {
+      "type": "doc",
+      "id": "repository-registry",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 162,
+      "offsetEnd": 209
+    }
+  },
+  {
+    "subject": "model:Repository",
+    "predicate": "has_field",
+    "value": {
+      "field": "workspaceId"
+    },
+    "quote": "Repository has url, baseBranch and workspaceId.",
+    "source": {
+      "type": "doc",
+      "id": "repository-registry",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 162,
+      "offsetEnd": 209
+    }
+  },
+  {
+    "subject": "field:Repository.baseBranch",
+    "predicate": "field_type",
+    "value": {
+      "field": "baseBranch",
+      "type": "varchar"
+    },
+    "quote": "baseBranch is a varchar and defaults to dev in the form.",
+    "source": {
+      "type": "doc",
+      "id": "repository-registry",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 288,
+      "offsetEnd": 344
+    }
+  }
+]

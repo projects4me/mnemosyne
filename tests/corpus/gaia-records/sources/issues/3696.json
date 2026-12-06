@@ -1,0 +1,10 @@
+{
+  "id": "3696",
+  "project": "agaia",
+  "number": 3696,
+  "subject": "Add isReopened field in issue model",
+  "description": "This field will help us to understand whether the issue was reopened after settling down into the done state.",
+  "comments": [
+    "PR Link:  https://github.com/projects4me/gaia/pull/143"
+  ]
+}

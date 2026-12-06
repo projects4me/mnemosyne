@@ -1,0 +1,100 @@
+[
+  {
+    "subject": "model:Dashboard",
+    "predicate": "has_field",
+    "value": {
+      "field": "userId"
+    },
+    "quote": "Dashboard has userId, name and widgets; widgets is a json.",
+    "source": {
+      "type": "doc",
+      "id": "dashboard-widgets",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 106,
+      "offsetEnd": 164
+    }
+  },
+  {
+    "subject": "model:Dashboard",
+    "predicate": "has_field",
+    "value": {
+      "field": "name"
+    },
+    "quote": "Dashboard has userId, name and widgets; widgets is a json.",
+    "source": {
+      "type": "doc",
+      "id": "dashboard-widgets",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 106,
+      "offsetEnd": 164
+    }
+  },
+  {
+    "subject": "model:Dashboard",
+    "predicate": "has_field",
+    "value": {
+      "field": "widgets"
+    },
+    "quote": "Dashboard has userId, name and widgets; widgets is a json.",
+    "source": {
+      "type": "doc",
+      "id": "dashboard-widgets",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 106,
+      "offsetEnd": 164
+    }
+  },
+  {
+    "subject": "field:Dashboard.widgets",
+    "predicate": "field_type",
+    "value": {
+      "field": "widgets",
+      "type": "json"
+    },
+    "quote": "Dashboard has userId, name and widgets; widgets is a json.",
+    "source": {
+      "type": "doc",
+      "id": "dashboard-widgets",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 106,
+      "offsetEnd": 164
+    }
+  },
+  {
+    "subject": "model:Dashboard",
+    "predicate": "role_name",
+    "value": {
+      "role": "modification_time",
+      "field": "dateModified"
+    },
+    "quote": "The modification time is dateModified, and Dashboard has no createdUser field because only its owner edits it.",
+    "source": {
+      "type": "doc",
+      "id": "dashboard-widgets",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 165,
+      "offsetEnd": 275
+    }
+  },
+  {
+    "subject": "model:Dashboard",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "createdUser"
+    },
+    "quote": "The modification time is dateModified, and Dashboard has no createdUser field because only its owner edits it.",
+    "source": {
+      "type": "doc",
+      "id": "dashboard-widgets",
+      "projectId": "aprom",
+      "field": "plainText",
+      "offsetStart": 165,
+      "offsetEnd": 275
+    }
+  }
+]

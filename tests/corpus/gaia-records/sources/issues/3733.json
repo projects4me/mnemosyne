@@ -1,0 +1,8 @@
+{
+  "id": "3733",
+  "project": "agaia",
+  "number": 3733,
+  "subject": "Add Project manager field & add membership",
+  "description": "The projectManager field would contain the user id, which is necassary while creating the project. Upon creation, add membership of that specific user (project manager) to the project so that the user who's going to create the project has access to it and can add more members.",
+  "comments": []
+}

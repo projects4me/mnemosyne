@@ -1,0 +1,7 @@
+Dashboards
+
+Each user has dashboards made of widgets. The widget layout is one JSON document.
+
+Dashboard
+
+Dashboard has userId, name and widgets; widgets is a json. The modification time is dateModified, and Dashboard has no createdUser field because only its owner edits it.

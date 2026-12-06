@@ -1,0 +1,8 @@
+{
+  "id": "3552",
+  "project": "aprom",
+  "number": 3552,
+  "subject": "Use userCreate schema to validate Language and Timezone for user model",
+  "description": "For now, both fields are using \"userSchema\" named schema which doesn't exist in the user/controller. The definition for validating these fields existing in the schema is named as \"userCreate\" schema. So use this to avoid any kind of error during the validation of the field.",
+  "comments": []
+}

@@ -1,0 +1,1 @@
+<h1>Upload size limits</h1><p>Gaia caps an upload at 10 MB. The size is stored as reported by the client.</p><h2>Upload</h2><p><code>fileSize</code> is a varchar (the client sends a string such as &quot;2.4 MB&quot;), so sorting by size needs a parse. <code>Upload</code> has no <code>deleted</code> field: removing an attachment deletes the row and the file.</p>

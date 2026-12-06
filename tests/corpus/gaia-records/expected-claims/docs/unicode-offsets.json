@@ -1,0 +1,150 @@
+[
+  {
+    "subject": "model:Idea",
+    "predicate": "has_field",
+    "value": {
+      "field": "title"
+    },
+    "quote": "👉 Idea has title and status.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 173,
+      "offsetEnd": 201
+    }
+  },
+  {
+    "subject": "model:Idea",
+    "predicate": "has_field",
+    "value": {
+      "field": "status"
+    },
+    "quote": "👉 Idea has title and status.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 173,
+      "offsetEnd": 201
+    }
+  },
+  {
+    "subject": "field:Idea.description",
+    "predicate": "field_type",
+    "value": {
+      "field": "description",
+      "type": "text"
+    },
+    "quote": "Ein Idee hat einen Titel; ایک آئیڈیا کا عنوان ہوتا ہے۔ description is a text.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 202,
+      "offsetEnd": 279
+    }
+  },
+  {
+    "subject": "model:Ideaplan",
+    "predicate": "has_field",
+    "value": {
+      "field": "ideaId"
+    },
+    "quote": "Ideaplan has ideaId, version and body.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 340,
+      "offsetEnd": 378
+    }
+  },
+  {
+    "subject": "model:Ideaplan",
+    "predicate": "has_field",
+    "value": {
+      "field": "version"
+    },
+    "quote": "Ideaplan has ideaId, version and body.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 340,
+      "offsetEnd": 378
+    }
+  },
+  {
+    "subject": "model:Ideaplan",
+    "predicate": "has_field",
+    "value": {
+      "field": "body"
+    },
+    "quote": "Ideaplan has ideaId, version and body.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 340,
+      "offsetEnd": 378
+    }
+  },
+  {
+    "subject": "field:Ideaplan.version",
+    "predicate": "field_type",
+    "value": {
+      "field": "version",
+      "type": "int"
+    },
+    "quote": "version is an int — the pair (ideaId, version) is unique.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 379,
+      "offsetEnd": 436
+    }
+  },
+  {
+    "subject": "field:Ideaplan.body",
+    "predicate": "field_type",
+    "value": {
+      "field": "body",
+      "type": "text"
+    },
+    "quote": "body is a text holding the plan JSON.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 437,
+      "offsetEnd": 474
+    }
+  },
+  {
+    "subject": "field:Ideaplan.error",
+    "predicate": "field_type",
+    "value": {
+      "field": "error",
+      "type": "text"
+    },
+    "quote": "Fehler 🚫: error is a text, empty when the plan succeeded.",
+    "source": {
+      "type": "doc",
+      "id": "unicode-offsets",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 476,
+      "offsetEnd": 533
+    }
+  }
+]

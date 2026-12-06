@@ -1,0 +1,25 @@
+Conventions for who and when fields
+
+Every Gaia model that people edit records who created and changed it and when. Use the framework names; drafts keep suggesting others.
+
+
+
+
+
+Soft delete uses deleted. Never add isDeleted or deleted_at.
+
+
+
+The creation time is dateCreated and the creator is createdUser.
+
+
+
+The modification time is dateModified; the modifier is modifiedUser.
+
+Comment
+
+Comments record their creation time in createdAt, because the chat client sorts on it.
+
+Exceptions
+
+Membership has no deleted field: a membership is removed, not hidden. Vote has no deleted field either.

@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "issue-model-reference",
+    "title": "Issue model reference",
+    "project": "agaia",
+    "notes": "Clean table with a Type column under a heading naming the model; every row also gives has_field (listed once here for subject only, the extractor should give has_field for every row). \"has `a`, `b` and `c`\" is a list form of the has phrase."
+  },
+  {
+    "slug": "project-fields-no-types",
+    "title": "Project: what the settings screen edits",
+    "project": "aprom",
+    "notes": "Table with a Name column and no Type column (has_field only). \"`openIssueCount` and `runsInProgress` are computed\" names fields without a fixed phrase: no claim. field_type without the model in the sentence takes the model from the heading."
+  },
+  {
+    "slug": "milestone-notes-stale",
+    "title": "Milestone notes (2024)",
+    "project": "agaia",
+    "notes": "A stale doc: three of the five claims contradict the code. \"is an int\" (article \"an\"). \"There is no `x` field\" takes the model from the heading."
+  },
+  {
+    "slug": "field-role-conventions",
+    "title": "Conventions for who and when fields",
+    "project": "agaia",
+    "notes": "The first list states workspace-wide conventions with no model subject. D-012 subjects are model:/field: only, so these should give no claim (and they are D-008 convention material, not conflicts: D-013 says claim vs convention is not a conflict). \"Never add `isDeleted`\" must not become has_field. \"either\" after the second lacks_field."
+  },
+  {
+    "slug": "doc-storage-design",
+    "title": "How a doc is stored",
+    "project": "agaia",
+    "notes": "Three models in one doc, each under its own heading: subject must switch per heading. \"(auto or named)\" between the field and \"and\". Two lacks_field in one sentence."
+  },
+  {
+    "slug": "timelog-api-guide",
+    "title": "Logging time through the API",
+    "project": "agaia",
+    "notes": "Table with a caption paragraph (\"Table 1: Timelog fields\") instead of a heading. The code block holds JSON keys: no claims from it. \"echoes ... `projectShortcode`\" is no fixed phrase: no claim."
+  },
+  {
+    "slug": "repository-registry",
+    "title": "Registering a repository",
+    "project": "agaia",
+    "notes": "\"`projectId` is optional\" is not a type: no field_type claim (\"optional\" is not a type word). \"defaults to `dev`\": no claim."
+  },
+  {
+    "slug": "planned-notification-rules",
+    "title": "Proposal: notification rules",
+    "project": "agaia",
+    "notes": "D-013: a model the code does not have gives claims but no claim_vs_fact. \"It has no `x` field\": pronoun subject, resolved from the heading."
+  },
+  {
+    "slug": "wiki-locking",
+    "title": "Wiki page locking",
+    "project": "aprom",
+    "notes": "No heading: the model comes from the sentence \"`Wiki` has `locked`\" and carries to the next sentences (or not; the extractor decides how far context reaches, the expected file must say). Pair with wiki-cleanup-plan for claim_vs_claim."
+  },
+  {
+    "slug": "wiki-cleanup-plan",
+    "title": "Wiki cleanup plan",
+    "project": "agaia",
+    "notes": "The claim_vs_claim pair spans two projects, so it tests D-013 visibility: a caller who sees only one project sees no conflict pair. \"has no `x` field any more\" (trailing words)."
+  },
+  {
+    "slug": "agent-configuration",
+    "title": "Configuring an agent",
+    "project": "agaia",
+    "notes": "\"and so is `modelConfig`\" is a true statement (modelConfig is text) but not a fixed phrase: precision first, so no claim expected. \"is a varchar holding ...\": trailing words after the type."
+  },
+  {
+    "slug": "standup-notes-no-claims",
+    "title": "Standup notes, week 49",
+    "project": "agaia",
+    "notes": "Negative control: no claims. A table with a Name column under a heading that names no model (\"Release rota\"); model words in prose without code spans (\"the issue has a deleted flag\"); code spans that are commands and branches; \"is a workshop\", \"is a branch\" (not types). Contains placeholder names Person A–D (the placeholder list for the no-personal-names test)."
+  },
+  {
+    "slug": "unicode-offsets",
+    "title": "Ideas and plans — field guide 🧭",
+    "project": "agaia",
+    "notes": "Offset test: astral-plane emoji (two UTF-16 units, one code point) before claims, curly quotes, em dashes, German and Urdu (right-to-left) text. D-012 offsets are code points; a JS or UTF-16 count would drift by one per emoji."
+  },
+  {
+    "slug": "scheduletick-runbook",
+    "title": "Scheduler ticks runbook",
+    "project": "agaia",
+    "notes": "True lacks_field claims on a model that misses role fields (it is an exception in the corpus conventions)."
+  },
+  {
+    "slug": "saved-searches",
+    "title": "Saved searches",
+    "project": "aprom",
+    "notes": "A subtle type conflict: Savedsearch.projectId is char in the code, not varchar. An empty cell (&nbsp;) in a third column must not break the row."
+  },
+  {
+    "slug": "workspace-counters",
+    "title": "Workspace overview counters",
+    "project": "aprom",
+    "notes": "Type synonym: \"boolean\" for Gaia's bool. The claim model must decide whether value.type is normalised (boolean→bool, integer→int, string→varchar) or a synonym is a conflict. A false conflict here is exactly the precision failure D-012 warns about."
+  },
+  {
+    "slug": "user-profile-privacy",
+    "title": "User profile: what other people see",
+    "project": "aprom",
+    "notes": "\"Public: `a`, `b`\" lists are not a fixed phrase: no has_field. Two type claims joined by \"and\" in one sentence."
+  },
+  {
+    "slug": "uploads-old",
+    "title": "Attachments (old design)",
+    "project": "agaia",
+    "notes": "Pair with uploads-limits (same project) for a claim_vs_claim on a field type."
+  },
+  {
+    "slug": "uploads-limits",
+    "title": "Upload size limits",
+    "project": "agaia",
+    "notes": "The type is followed by a parenthesis."
+  },
+  {
+    "slug": "ambiguous-subjects",
+    "title": "Status fields across modules",
+    "project": "agaia",
+    "notes": "Precision test. No heading names a model. \"The `status` field is a varchar everywhere\": no model, no claim. \"Issues and milestones both have\": plural prose, no code span on the model, no claim. \"`Issue` and `Milestone` have `startDate`\": two subjects; DECIDE whether it gives two has_field claims (both true) or none. \"its `status` is free text\": no type word. Only the qualified `Issue.statusId` form is certain."
+  },
+  {
+    "slug": "issuelink-architecture",
+    "title": "Issue links: architecture notes",
+    "project": "agaia",
+    "notes": "A long doc with claims only in one table, captioned by a bold paragraph \"Issuelink fields\". A field literally named `type` (the table parser must not read it as the Type column). \"A single `blockedBy` column on the issue would allow ...\": a counterfactual; no claim (and Issue has no blockedBy, so a has_field here would be a false conflict)."
+  },
+  {
+    "slug": "comments-and-mentions",
+    "title": "Comments and mentions",
+    "project": "agaia",
+    "notes": "A field with the same name as its model (`comment` on `Comment`); case matters. The first paragraph has code spans before any model heading: no claims."
+  },
+  {
+    "slug": "markdown-paste",
+    "title": "Tag model (pasted from a README)",
+    "project": "agaia",
+    "notes": "DECIDE: a pipe table pasted as text and backtick characters that are not code marks. Recommended expectation: no claims (D-012 rules are field tables and code spans; neither is present in the editor structure). If the extractor works on plainText only it cannot tell the backticks apart, which is a reason to read structure from html. Note the isDeleted row would otherwise be a false claim_vs_fact."
+  },
+  {
+    "slug": "release-checklist-tasks",
+    "title": "Docs release checklist",
+    "project": "aprom",
+    "notes": "Task list items. An unchecked task states something not yet true: the expected file must say whether the rule skips unchecked items."
+  },
+  {
+    "slug": "roles-and-permissions",
+    "title": "Roles and permissions",
+    "project": "agaia",
+    "notes": "role_name phrasing: \"The creation time of a <model> is `x`\" and \"the creator is `x`\". The Membership role claim is the aa-5259 mistake (createdAt for dateCreated)."
+  },
+  {
+    "slug": "dashboard-widgets",
+    "title": "Dashboards",
+    "project": "aprom",
+    "notes": "\"is a json\": a type word Gaia does not use for this field (it stores text). Decide whether the type vocabulary is closed (json not a Gaia type → no claim) or open (claim → conflict)."
+  }
+]

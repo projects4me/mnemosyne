@@ -1,0 +1,14 @@
+{
+  "id": "3648",
+  "project": "aprom",
+  "number": 3648,
+  "subject": "Fix errors related to project shortcode field",
+  "description": "As we have new field (projectShortcode & projectId) in timelog & issue model these fields should be properly set so that user shouldn't face any issue while adding timelogs & issue.\n\nFor now I have added projectshortcode in issue creation so it will be created with no bug but there are some issues on creating timelog.",
+  "comments": [
+    "yes it worked!!",
+    "PR Link: https://github.com/projects4me/prometheus/pull/297",
+    "Please try to re-assign the issue to me after merging the PR :). That would be easy for me to change the status of the issue and checkout the assigned issues as well.",
+    "I like that you have identified this problem.\n\nQuick solution,  #3634 - Add a default issue status :: In Review, this way you can mark it as In Review and assign it to me and I can change it to Done or Feedback and assign it back to you\n\nPermanent solution, have a tool to allow automated workflow definitions.",
+    "But why not to use statuses instead of updating the issue subject?"
+  ]
+}

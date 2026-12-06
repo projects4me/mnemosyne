@@ -1,0 +1,7 @@
+Wiki cleanup plan
+
+The wiki module is being retired in favour of Docs. Before it goes, we simplify the model.
+
+Wiki
+
+Locking moved to Docs, so Wiki has no locked field any more. markUp is a text and stays until the export is done.

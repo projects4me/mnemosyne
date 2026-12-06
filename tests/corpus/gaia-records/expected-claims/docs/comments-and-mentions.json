@@ -1,0 +1,132 @@
+[
+  {
+    "subject": "model:Comment",
+    "predicate": "has_field",
+    "value": {
+      "field": "comment"
+    },
+    "quote": "Comment has comment, the HTML body.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 164,
+      "offsetEnd": 199
+    }
+  },
+  {
+    "subject": "field:Comment.comment",
+    "predicate": "field_type",
+    "value": {
+      "field": "comment",
+      "type": "text"
+    },
+    "quote": "comment is a text.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 200,
+      "offsetEnd": 218
+    }
+  },
+  {
+    "subject": "model:Comment",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "Comment has no projectId field: the project comes from the related record.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 219,
+      "offsetEnd": 293
+    }
+  },
+  {
+    "subject": "model:Mention",
+    "predicate": "has_field",
+    "value": {
+      "field": "userId"
+    },
+    "quote": "Mention has userId, projectId and isNotified.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 304,
+      "offsetEnd": 349
+    }
+  },
+  {
+    "subject": "model:Mention",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "Mention has userId, projectId and isNotified.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 304,
+      "offsetEnd": 349
+    }
+  },
+  {
+    "subject": "model:Mention",
+    "predicate": "has_field",
+    "value": {
+      "field": "isNotified"
+    },
+    "quote": "Mention has userId, projectId and isNotified.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 304,
+      "offsetEnd": 349
+    }
+  },
+  {
+    "subject": "field:Mention.isNotified",
+    "predicate": "field_type",
+    "value": {
+      "field": "isNotified",
+      "type": "bool"
+    },
+    "quote": "isNotified is a bool.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 350,
+      "offsetEnd": 371
+    }
+  },
+  {
+    "subject": "model:Mention",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "dateModified"
+    },
+    "quote": "Mentions are never edited, so Mention has no dateModified field.",
+    "source": {
+      "type": "doc",
+      "id": "comments-and-mentions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 372,
+      "offsetEnd": 436
+    }
+  }
+]

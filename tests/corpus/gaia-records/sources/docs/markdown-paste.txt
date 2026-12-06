@@ -1,0 +1,13 @@
+Tag model (pasted from a README)
+
+Pasted from an old README; the table came across as text.
+
+Tag
+
+| Field | Type |
+|-------|------|
+| tag | varchar |
+| projectId | varchar |
+| isDeleted | bool |
+
+`Tag` has `deleted` — the README used backticks, which the editor kept as plain characters.

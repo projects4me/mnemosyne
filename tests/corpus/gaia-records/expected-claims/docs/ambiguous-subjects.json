@@ -1,0 +1,19 @@
+[
+  {
+    "subject": "field:Issue.statusId",
+    "predicate": "field_type",
+    "value": {
+      "field": "statusId",
+      "type": "varchar"
+    },
+    "quote": "Issue.statusId is a varchar pointing at Issuestatus.",
+    "source": {
+      "type": "doc",
+      "id": "ambiguous-subjects",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 296,
+      "offsetEnd": 348
+    }
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "subject": "model:Comment",
+    "predicate": "role_name",
+    "value": {
+      "role": "creation_time",
+      "field": "createdAt"
+    },
+    "quote": "Comments record their creation time in createdAt, because the chat client sorts on it.",
+    "source": {
+      "type": "doc",
+      "id": "field-role-conventions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 388,
+      "offsetEnd": 474
+    }
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "Membership has no deleted field: a membership is removed, not hidden.",
+    "source": {
+      "type": "doc",
+      "id": "field-role-conventions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 488,
+      "offsetEnd": 557
+    }
+  },
+  {
+    "subject": "model:Vote",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "Vote has no deleted field either.",
+    "source": {
+      "type": "doc",
+      "id": "field-role-conventions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 558,
+      "offsetEnd": 591
+    }
+  }
+]

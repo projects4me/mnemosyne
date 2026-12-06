@@ -1,0 +1,68 @@
+[
+  {
+    "subject": "field:Upload.fileSize",
+    "predicate": "field_type",
+    "value": {
+      "field": "fileSize",
+      "type": "int"
+    },
+    "quote": "fileSize is an int in bytes.",
+    "source": {
+      "type": "doc",
+      "id": "uploads-old",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 86,
+      "offsetEnd": 114
+    }
+  },
+  {
+    "subject": "field:Upload.fileThumbnail",
+    "predicate": "field_type",
+    "value": {
+      "field": "fileThumbnail",
+      "type": "bool"
+    },
+    "quote": "fileThumbnail is a bool.",
+    "source": {
+      "type": "doc",
+      "id": "uploads-old",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 115,
+      "offsetEnd": 139
+    }
+  },
+  {
+    "subject": "model:Upload",
+    "predicate": "has_field",
+    "value": {
+      "field": "filePath"
+    },
+    "quote": "Upload has filePath and fileMime.",
+    "source": {
+      "type": "doc",
+      "id": "uploads-old",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 140,
+      "offsetEnd": 173
+    }
+  },
+  {
+    "subject": "model:Upload",
+    "predicate": "has_field",
+    "value": {
+      "field": "fileMime"
+    },
+    "quote": "Upload has filePath and fileMime.",
+    "source": {
+      "type": "doc",
+      "id": "uploads-old",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 140,
+      "offsetEnd": 173
+    }
+  }
+]

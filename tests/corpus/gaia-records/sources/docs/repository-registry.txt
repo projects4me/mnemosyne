@@ -1,0 +1,13 @@
+Registering a repository
+
+A workspace lists the Git repositories its projects build from. Mnemosyne indexes each one at the head of its base branch.
+
+Repository
+
+Repository has url, baseBranch and workspaceId. projectId is optional: a repository shared by every project leaves it empty.
+
+baseBranch is a varchar and defaults to dev in the form.
+
+
+
+Do not store credentials in url. The form rejects https://user:token@….

@@ -1,0 +1,35 @@
+[
+  {
+    "subject": "model:Wiki",
+    "predicate": "lacks_field",
+    "value": {
+      "field": "locked"
+    },
+    "quote": "Locking moved to Docs, so Wiki has no locked field any more.",
+    "source": {
+      "type": "doc",
+      "id": "wiki-cleanup-plan",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 117,
+      "offsetEnd": 177
+    }
+  },
+  {
+    "subject": "field:Wiki.markUp",
+    "predicate": "field_type",
+    "value": {
+      "field": "markUp",
+      "type": "text"
+    },
+    "quote": "markUp is a text and stays until the export is done.",
+    "source": {
+      "type": "doc",
+      "id": "wiki-cleanup-plan",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 178,
+      "offsetEnd": 230
+    }
+  }
+]

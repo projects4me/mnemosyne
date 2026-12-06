@@ -1,0 +1,10 @@
+{
+  "id": "3656",
+  "project": "agaia",
+  "number": 3656,
+  "subject": "Add projectShortcode and issueNumber field in conversation room model",
+  "description": "",
+  "comments": [
+    "PR Link: https://github.com/projects4me/gaia/pull/137"
+  ]
+}

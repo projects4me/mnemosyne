@@ -1,0 +1,10 @@
+{
+  "id": "4941",
+  "project": "aprom",
+  "number": 4941,
+  "subject": "Workspaces: edit the workspace manager in Settings and show it on the Overview",
+  "description": "The engineer can't change a workspace's manager. Gaia adds Workspace.managerId (g-ws-manager).\n- models/workspace.js: managerId and the manager belongsTo (async, inverse set), plus Mirage.\n- Workspace Details form (the shared details form from aprom-4827, used by create and Settings): a Manager field, FormFields::FieldRelate with relate-simple over users, as the project form does.\n- Overview header (templates/app/workspace/index.hbs l.35-40): show the manager's avatar block captioned \"Workspace Manager\" instead of the creator.\n- Translations and tests (change the manager, header shows it).\nAcceptance: the manager can be changed in Settings and is shown on the Overview.\nEstimated files: 6",
+  "comments": [
+    "PR opened: prometheus#980 (commit a4cb74a7, based on fa7293da).\nThe form binds managerId, as the project form does with projectManager. No Mirage change was needed because the Mirage models come from the Ember Data models. The CSS class changed from workspace-creator to workspace-manager.\nTests\nlint: OK\nember: pass 1975, fail 0\nRESULT: PASSNot sent to CodeRabbit: 0 of 25 reviews used in the last 24 hours (small PRs go to you from 10). Please review by hand; CodeRabbit may add a review later when credit frees up.\nSize: 11 hand-written file(s), estimated 6\nCost so far: 9.2k output tokens, 27 tur …"
+  ]
+}

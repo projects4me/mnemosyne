@@ -1,2 +1,4 @@
 # Frozen copies of Gaia sources: byte-exact, never line-ending normalised (the manifest hashes the bytes).
 gaia/** -text
+# The records corpus is byte-exact too (docs come from the renderer, issues and decisions are copied).
+gaia-records/sources/** -text

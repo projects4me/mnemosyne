@@ -1,0 +1,135 @@
+[
+  {
+    "subject": "field:Agent.maxTurns",
+    "predicate": "field_type",
+    "value": {
+      "field": "maxTurns",
+      "type": "int"
+    },
+    "quote": "maxTurns is an int; leave it empty for the default.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 151,
+      "offsetEnd": 202
+    }
+  },
+  {
+    "subject": "field:Agent.maxRunsPerIssue",
+    "predicate": "field_type",
+    "value": {
+      "field": "maxRunsPerIssue",
+      "type": "int"
+    },
+    "quote": "maxRunsPerIssue is an int.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 206,
+      "offsetEnd": 232
+    }
+  },
+  {
+    "subject": "field:Agent.rolePrompt",
+    "predicate": "field_type",
+    "value": {
+      "field": "rolePrompt",
+      "type": "text"
+    },
+    "quote": "rolePrompt is a text, and so is modelConfig (JSON).",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 236,
+      "offsetEnd": 287
+    }
+  },
+  {
+    "subject": "field:Agent.permissionMode",
+    "predicate": "field_type",
+    "value": {
+      "field": "permissionMode",
+      "type": "varchar"
+    },
+    "quote": "permissionMode is a varchar holding one of the Claude Code permission modes.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 291,
+      "offsetEnd": 367
+    }
+  },
+  {
+    "subject": "model:Agent",
+    "predicate": "has_field",
+    "value": {
+      "field": "apiKey"
+    },
+    "quote": "Agent has apiKey for agents that call a provider directly.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 371,
+      "offsetEnd": 429
+    }
+  },
+  {
+    "subject": "model:Agentcredential",
+    "predicate": "has_field",
+    "value": {
+      "field": "clientId"
+    },
+    "quote": "Agentcredential has clientId and lastUsedAt; lastUsedAt is a datetime.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 478,
+      "offsetEnd": 548
+    }
+  },
+  {
+    "subject": "model:Agentcredential",
+    "predicate": "has_field",
+    "value": {
+      "field": "lastUsedAt"
+    },
+    "quote": "Agentcredential has clientId and lastUsedAt; lastUsedAt is a datetime.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 478,
+      "offsetEnd": 548
+    }
+  },
+  {
+    "subject": "field:Agentcredential.lastUsedAt",
+    "predicate": "field_type",
+    "value": {
+      "field": "lastUsedAt",
+      "type": "datetime"
+    },
+    "quote": "Agentcredential has clientId and lastUsedAt; lastUsedAt is a datetime.",
+    "source": {
+      "type": "doc",
+      "id": "agent-configuration",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 478,
+      "offsetEnd": 548
+    }
+  }
+]

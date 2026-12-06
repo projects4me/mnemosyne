@@ -1,0 +1,19 @@
+Scheduler ticks runbook
+
+A tick is claimed once per slot by one service client, so a scheduled job runs once even with several replicas.
+
+Scheduletick
+
+Scheduletick has name, slot and serviceClientId. slot is a datetime, truncated to the minute. Ticks are never edited: Scheduletick has no dateModified field and no createdUser field.
+
+When a job runs twice
+
+
+
+
+
+Look up the ticks for the job name and slot.
+
+
+
+If two rows exist the unique index is missing; run the migration again.

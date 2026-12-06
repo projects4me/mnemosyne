@@ -1,0 +1,8 @@
+{
+  "id": "3495",
+  "project": "aprom",
+  "number": 3495,
+  "subject": "Fully Rely on yup",
+  "description": "Currently, the frontend uses a custom implementation to handle password validation, especially for matching the password and confirmPassword fields while creating user model. This custom logic adds unnecessary complexity to our validation code. Instead, we should use the validation capabilities provided by Yup and add customizations related to the metadata. This will make us fully rely on metadata and on Yup APIs.\n\nImplementation:\n\n- Remove unnecessary code related to actual and dependent fields from .js and .hbs files.\n\n- Remove validateDependentField function.\n\n- Handle translated error in a more generic way e.g. error of type oneOf should be handle by the key passed from the metadata:\n\nvalidations: {\ndefault: {\ntype: \"string\",\nrules: [\n{\nname: \"required\"\n},\n{\nname: 'oneOf',\nvalue: [\n[ref('password')],\n'passwordMustMatch' // Translation key\n    ]\n   }\n  ]\n }\n}\n\nor go with some other method to handle translations.\n\n- update the setValidationMessages method and update the message with appropriate translations against the error type.\n\n- Add more customization in generate-schema utility to pass multiple args to the schema method e.g. Schema.required().test(value1,value2,value3)",
+  "comments": []
+}

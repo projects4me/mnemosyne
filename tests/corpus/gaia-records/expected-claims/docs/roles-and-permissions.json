@@ -1,0 +1,166 @@
+[
+  {
+    "subject": "model:Role",
+    "predicate": "has_field",
+    "value": {
+      "field": "name"
+    },
+    "quote": "Role has name, description and groupEntity.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 119,
+      "offsetEnd": 162
+    }
+  },
+  {
+    "subject": "model:Role",
+    "predicate": "has_field",
+    "value": {
+      "field": "description"
+    },
+    "quote": "Role has name, description and groupEntity.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 119,
+      "offsetEnd": 162
+    }
+  },
+  {
+    "subject": "model:Role",
+    "predicate": "has_field",
+    "value": {
+      "field": "groupEntity"
+    },
+    "quote": "Role has name, description and groupEntity.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 119,
+      "offsetEnd": 162
+    }
+  },
+  {
+    "subject": "model:Role",
+    "predicate": "has_field",
+    "value": {
+      "field": "deleted"
+    },
+    "quote": "Role has deleted.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 163,
+      "offsetEnd": 180
+    }
+  },
+  {
+    "subject": "model:Role",
+    "predicate": "role_name",
+    "value": {
+      "role": "creation_time",
+      "field": "dateCreated"
+    },
+    "quote": "The creation time of a role is dateCreated; the creator is createdUser.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 181,
+      "offsetEnd": 252
+    }
+  },
+  {
+    "subject": "model:Role",
+    "predicate": "role_name",
+    "value": {
+      "role": "creator",
+      "field": "createdUser"
+    },
+    "quote": "The creation time of a role is dateCreated; the creator is createdUser.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 181,
+      "offsetEnd": 252
+    }
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "userId"
+    },
+    "quote": "Membership has userId and projectId.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 266,
+      "offsetEnd": 302
+    }
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "has_field",
+    "value": {
+      "field": "projectId"
+    },
+    "quote": "Membership has userId and projectId.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 266,
+      "offsetEnd": 302
+    }
+  },
+  {
+    "subject": "field:Membership.lastActivityDate",
+    "predicate": "field_type",
+    "value": {
+      "field": "lastActivityDate",
+      "type": "datetime"
+    },
+    "quote": "Memberships track when someone was last active: lastActivityDate is a datetime.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 303,
+      "offsetEnd": 382
+    }
+  },
+  {
+    "subject": "model:Membership",
+    "predicate": "role_name",
+    "value": {
+      "role": "creation_time",
+      "field": "createdAt"
+    },
+    "quote": "The creation time of a membership is createdAt.",
+    "source": {
+      "type": "doc",
+      "id": "roles-and-permissions",
+      "projectId": "agaia",
+      "field": "plainText",
+      "offsetStart": 383,
+      "offsetEnd": 430
+    }
+  }
+]

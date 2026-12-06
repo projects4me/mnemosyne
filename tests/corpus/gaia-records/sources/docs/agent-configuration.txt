@@ -1,0 +1,31 @@
+Configuring an agent
+
+An agent is a user with a role prompt and limits. Its settings live on the agent record; its credentials live apart.
+
+Agent
+
+
+
+
+
+maxTurns is an int; leave it empty for the default.
+
+
+
+maxRunsPerIssue is an int.
+
+
+
+rolePrompt is a text, and so is modelConfig (JSON).
+
+
+
+permissionMode is a varchar holding one of the Claude Code permission modes.
+
+
+
+Agent has apiKey for agents that call a provider directly.
+
+Agentcredential
+
+The OAuth client of an agent. Agentcredential has clientId and lastUsedAt; lastUsedAt is a datetime.

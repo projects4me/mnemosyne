@@ -1,0 +1,8 @@
+{
+  "id": "4007",
+  "project": "aprom",
+  "number": 4007,
+  "subject": "Add timezone field to user profile model and API",
+  "description": "Update the user profile EmberJS model to include a timezone field. Modify the API integration to send and receive timezone data during user profile operations (get, update). Ensure proper serialization/deserialization of timezone strings. Update adapters and serializers as needed.",
+  "comments": []
+}

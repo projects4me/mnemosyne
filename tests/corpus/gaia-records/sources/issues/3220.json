@@ -1,0 +1,8 @@
+{
+  "id": "3220",
+  "project": "agaia",
+  "number": 3220,
+  "subject": "Create different Social link fields",
+  "description": "Create different social media links as \"platform_url\"  on behalf each User in order to add their social media information.",
+  "comments": []
+}

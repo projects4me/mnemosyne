@@ -1,0 +1,11 @@
+Status fields across modules
+
+Several modules have a status. They are not the same list.
+
+The status field is a varchar everywhere. Issues and milestones both have status, but issues also keep statusId.
+
+Issue and Milestone have startDate.
+
+Compare Project: its status is free text in old data.
+
+Issue.statusId is a varchar pointing at Issuestatus.
