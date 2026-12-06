@@ -12,4 +12,8 @@ from app.services.facts_service import FactsService
 def build_facts_service(settings: Settings, engine: Engine | None) -> FactsService | None:
     if engine is None:
         return None
-    return FactsService(sql_facts_views(engine), timedelta(hours=settings.stale_after_hours))
+    return FactsService(
+        sql_facts_views(engine),
+        timedelta(hours=settings.stale_after_hours),
+        max_candidate_rules=settings.max_candidate_rules,
+    )

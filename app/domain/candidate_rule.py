@@ -1,6 +1,7 @@
 """Candidate rules (D-014): substitutions people keep making to Clio's suggestions. Hints, never conventions."""
 
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -23,3 +24,5 @@ class CandidateRule:
     support: int
     contradictions: int
     examples: tuple[RuleExample, ...]
+    # When the rule was last recomputed; set on rules read back from the store.
+    updated_at: datetime | None = None

@@ -11,9 +11,11 @@ from sqlalchemy import Connection
 from sqlalchemy.exc import OperationalError
 
 from app.config import Settings
+from app.domain.candidate_rule import CandidateRule, RuleExample
 from app.domain.facts import Evidence, Fact, Kind
 from app.domain.journal import ChangeStatus, FileChange
 from app.main import create_app
+from app.repositories.candidate_rule_store import CandidateRuleStore
 from app.repositories.fact_store import BuildKind, FactStore, SourceFile
 from app.repositories.facts_view import SqlFactsView
 from app.repositories.journal_store import JournalStore
@@ -273,3 +275,96 @@ async def test_a_database_error_is_503(app: FastAPI) -> None:
 
     assert status == 503 and body["error"]["code"] == "index_unavailable"
     assert "down" not in str(body)
+
+
+def rule(project: str, source: str, support: int, contradictions: int = 0, examples: bool = True) -> CandidateRule:
+    shown = (RuleExample("sg-1", "d-1", f"`{source}`", "`kept`"),) if examples else ()
+    return CandidateRule(project, source, "kept", support, contradictions, shown)
+
+
+DOC_READER = member("p1", readable={"Doc": frozenset({"title"}), "Doccontent": frozenset({"plainText"})})
+
+
+async def test_candidate_rules_of_visible_projects_come_back_apart_from_conventions(
+    app: FastAPI, db_connection: Connection, gateway: FakeGateway, now: Now
+) -> None:
+    gateway.tokens[TOKEN] = DOC_READER
+    index(FactStore(db_connection), "r-p1")
+    now.value = finished_at(db_connection, "r-p1")
+    CandidateRuleStore(db_connection).replace("p1", [rule("p1", "createdBy", 4, 1)])
+
+    _, body = await get(app, "subject=model:Workspace")
+
+    [item] = body["candidateRules"]
+    assert item["kind"] == "candidate_rule" and item["hint"] is True and item["projectId"] == "p1"
+    assert item["rule"] == "identifier_substitution" and item["from"] == "createdBy" and item["to"] == "kept"
+    assert (item["support"], item["contradictions"]) == (4, 1)
+    assert item["examples"] == [{"suggestionId": "sg-1", "docId": "d-1", "suggested": "`createdBy`", "kept": "`kept`"}]
+    assert item["updatedAt"].endswith("Z")
+    assert [c["subject"] for c in body["conventions"]] == ["convention:field_role.soft_delete"]
+    assert "createdBy" not in str(body["conventions"]) and "createdBy" not in str(body["facts"])
+
+
+async def test_rules_of_a_hidden_project_never_appear(
+    app: FastAPI, db_connection: Connection, gateway: FakeGateway
+) -> None:
+    gateway.tokens[TOKEN] = DOC_READER
+    CandidateRuleStore(db_connection).replace("p3", [rule("p3", "secretName", 9)])
+    CandidateRuleStore(db_connection).replace("p1", [rule("p1", "shown", 3)])
+
+    status, body = await get(app, "subject=model:Nothing")
+    _, nobody = await get(app, "subject=model:Nothing", "nobody")
+
+    assert status == 200 and [item["from"] for item in body["candidateRules"]] == ["shown"]
+    assert "secretName" not in str(body)
+    assert nobody.get("candidateRules") is None  # the unauthenticated error body has no rules
+
+
+async def test_rules_are_ordered_by_support_and_limited(
+    app: FastAPI, db_connection: Connection, gateway: FakeGateway
+) -> None:
+    gateway.tokens[TOKEN] = DOC_READER
+    CandidateRuleStore(db_connection).replace("p1", [rule("p1", "a", 3), rule("p1", "b", 7), rule("p1", "c", 5)])
+    app.state.facts_service._max_candidate_rules = 2
+
+    _, body = await get(app, "subject=model:Nothing")
+
+    assert [item["from"] for item in body["candidateRules"]] == ["b", "c"]
+
+
+async def test_examples_are_left_out_for_a_caller_who_cannot_read_doc_text(
+    app: FastAPI, db_connection: Connection
+) -> None:
+    CandidateRuleStore(db_connection).replace("p1", [rule("p1", "createdBy", 4, 1)])
+
+    _, body = await get(app, "subject=model:Nothing")
+
+    [item] = body["candidateRules"]
+    assert item["examples"] == [] and (item["support"], item["contradictions"]) == (4, 1)
+    assert "`createdBy`" not in str(body)
+
+
+@pytest.mark.parametrize(
+    "readable",
+    [
+        {"Doc": frozenset({"title"})},
+        {"Doccontent": frozenset({"plainText"})},
+        {"Doc": frozenset({"title"}), "Doccontent": frozenset({"other"})},
+        {"Doc": frozenset({"plainText"}), "Doccontent": frozenset({"other"})},
+    ],
+)
+async def test_examples_stay_hidden_for_a_partial_doc_grant(
+    app: FastAPI, db_connection: Connection, gateway: FakeGateway, readable: dict[str, frozenset[str]]
+) -> None:
+    gateway.tokens[TOKEN] = member("p1", readable=readable)
+    CandidateRuleStore(db_connection).replace("p1", [rule("p1", "createdBy", 4, 1)])
+
+    _, body = await get(app, "subject=model:Nothing")
+
+    assert body["candidateRules"][0]["examples"] == []
+
+
+async def test_no_rules_is_an_empty_list(app: FastAPI) -> None:
+    _, body = await get(app, "subject=model:Nothing")
+
+    assert body["candidateRules"] == []

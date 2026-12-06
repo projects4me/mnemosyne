@@ -78,3 +78,6 @@ class Settings(BaseSettings):
 
     # How many distinct suggestions of a project must make a substitution before it is a candidate rule (D-014).
     learn_min_support: int = Field(default=3, gt=0)
+
+    # The most candidate rules one GET /facts answer lists, highest support first (D-014).
+    max_candidate_rules: int = Field(default=20, gt=0)

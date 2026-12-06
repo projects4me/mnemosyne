@@ -13,9 +13,11 @@ from sqlalchemy.exc import OperationalError
 
 from app.config import Settings
 from app.conventions.roles import load_lexicon
+from app.domain.candidate_rule import CandidateRule
 from app.domain.conventions import Convention
 from app.domain.facts import Evidence
 from app.main import create_app
+from app.repositories.candidate_rule_store import CandidateRuleStore
 from app.repositories.fact_store import BuildKind, FactStore, SourceFile
 from app.repositories.facts_view import SqlFactsView
 from app.repositories.registry_store import RegistryStore
@@ -223,3 +225,13 @@ async def test_an_unreadable_index_is_503(app: FastAPI, now: Now) -> None:
     status, answer = await post(app, {"draft": "x"})
 
     assert status == 503 and answer["error"]["code"] == "index_unavailable"
+
+
+async def test_a_candidate_rule_is_never_a_violation(app: FastAPI, db_connection: Connection, now: Now) -> None:
+    index(db_connection, "r-p1")
+    now.value = finished_at(db_connection, "r-p1")
+    CandidateRuleStore(db_connection).replace("p1", [CandidateRule("p1", "createdBy", "createdUser", 9, 0, ())])
+
+    _, body = await post(app, {"draft": "Fields: `createdBy`, `deleted`, `dateCreated`.", "subject": "model:Workspace"})
+
+    assert body["valid"] is True and body["violations"] == []

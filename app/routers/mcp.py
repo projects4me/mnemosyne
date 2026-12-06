@@ -43,7 +43,10 @@ def build_mcp_server(app: FastAPI) -> FastMCP:
     """The MCP server; the tools run the app's use cases, the session manager is created for `/mcp`."""
     server = FastMCP("Mnemosyne", stateless_http=True, json_response=True)
 
-    @server.tool(name="mnemosyne_facts", description="What is true about a subject, with sources and staleness.")
+    @server.tool(
+        name="mnemosyne_facts",
+        description="What is true about a subject, with sources and staleness, and candidate rules (hints only).",
+    )
     async def mnemosyne_facts(
         subject: str, ctx: Context[Any, Any, Request], repository: str | None = None
     ) -> dict[str, Any]:
