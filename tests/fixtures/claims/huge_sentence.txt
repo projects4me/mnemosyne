@@ -1,0 +1,3 @@
+Issue
+
+Issue has subject, which is long: a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about and a value the sentence keeps going about. owner is a varchar.

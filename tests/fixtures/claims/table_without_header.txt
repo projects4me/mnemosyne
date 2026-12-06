@@ -1,0 +1,13 @@
+Issue
+
+
+
+subject
+
+varchar
+
+
+
+owner
+
+varchar

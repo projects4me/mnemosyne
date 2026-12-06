@@ -1,0 +1,7 @@
+Issue
+
+Issue has subject and owner.
+
+owner is a varchar.
+
+never closed
