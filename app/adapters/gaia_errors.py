@@ -23,3 +23,7 @@ class GaiaUnavailable(GaiaError):
 
 class GaiaRequestRejected(GaiaError):
     """Gaia refused the request itself (a 4xx other than 401/403/429)."""
+
+
+class GaiaMalformedReply(GaiaUnavailable):
+    """Gaia answered 2xx but a record in the reply is missing a field Mnemosyne needs or holds an impossible value."""
