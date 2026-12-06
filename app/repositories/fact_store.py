@@ -11,7 +11,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import Connection, Row, bindparam, delete, func, insert, select, update
+from sqlalchemy import Connection, Row, bindparam, delete, func, insert, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.domain.conventions import Convention, ConventionException
@@ -157,6 +157,18 @@ class FactStore:
 
     def facts_about(self, subject: str, repository_ids: Collection[str]) -> list[Fact]:
         """The facts whose subject equals `subject` ignoring case, from the given repositories only."""
+        return self._facts_where(func.lower(facts.c.subject) == subject.lower(), repository_ids)
+
+    def facts_of_model(self, model: str, repository_ids: Collection[str]) -> list[Fact]:
+        """The facts about a model and about its fields (`model:<Model>`, `field:<Model>.<field>`), ignoring case,
+        from the given repositories only."""
+        about = or_(
+            func.lower(facts.c.subject) == f"{MODEL_PREFIX}{model.lower()}",
+            func.lower(facts.c.subject).startswith(f"field:{model.lower()}.", autoescape=True),
+        )
+        return self._facts_where(about, repository_ids)
+
+    def _facts_where(self, condition: Any, repository_ids: Collection[str]) -> list[Fact]:
         if not repository_ids:
             return []
         statement = (
@@ -173,10 +185,7 @@ class FactStore:
                 source_files.c.path,
             )
             .join(source_files, source_files.c.id == facts.c.source_file_id)
-            .where(
-                func.lower(facts.c.subject) == subject.lower(),
-                source_files.c.repository_id.in_(bindparam("repository_ids", expanding=True)),
-            )
+            .where(condition, source_files.c.repository_id.in_(bindparam("repository_ids", expanding=True)))
             .order_by(facts.c.subject, facts.c.predicate, facts.c.id)
         )
         rows = self._connection.execute(statement, {"repository_ids": list(repository_ids)}).all()
