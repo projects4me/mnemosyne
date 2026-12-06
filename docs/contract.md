@@ -540,7 +540,7 @@ project they are not in, an issue description their role may not read), the answ
 
 ### Example: possibly stale
 
-The last Gaia poll failed, so the doc may have been fixed since the conflict was computed:
+The last Gaia claim build failed, so the doc may have been fixed since the conflict was computed (the `gaia` entry is as old as the last successful claim build; reasons `source_changed`, `index_old`, `build_failed`):
 
 ```json
 {
@@ -560,7 +560,7 @@ The last Gaia poll failed, so the doc may have been fixed since the conflict was
   "truncated": false,
   "index": [
     { "repository": "8f1c…-gaia", "indexedAt": "2026-12-05T02:00:12Z", "indexedCommit": "9d2d788", "stale": false, "reasons": [] },
-    { "source": "gaia", "indexedAt": "2026-12-04T09:10:00Z", "stale": true, "reasons": ["poll_failed", "index_old"] }
+    { "source": "gaia", "indexedAt": "2026-12-04T09:10:00Z", "stale": true, "reasons": ["build_failed", "index_old"] }
   ],
   "stale": true
 }
@@ -672,7 +672,7 @@ The last two polls failed; hits are from the last good poll:
   "mode": "hybrid",
   "hits": [ "… as in the first example …" ],
   "index": [
-    { "source": "gaia", "indexedAt": "2026-12-05T09:00:00Z", "stale": true, "reasons": ["poll_failed", "index_old"] }
+    { "source": "gaia", "indexedAt": "2026-12-05T09:00:00Z", "stale": true, "reasons": ["build_failed", "index_old"] }
   ],
   "stale": true
 }

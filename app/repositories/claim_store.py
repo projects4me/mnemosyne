@@ -6,7 +6,9 @@ sources that changed; a decision claim is kept under its repository. Like the ot
 the caller opened and owns the transaction of.
 """
 
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
@@ -20,9 +22,11 @@ from sqlalchemy import (
     Row,
     Table,
     Text,
+    and_,
     delete,
     func,
     insert,
+    or_,
     select,
     text,
     update,
@@ -71,6 +75,14 @@ claim_builds = Table(
 )
 
 
+@dataclass(frozen=True)
+class StoredClaim:
+    """A claim with the time it was stored (`indexed_at`)."""
+
+    claim: Claim
+    indexed_at: datetime
+
+
 class ClaimStore:
     """Replaces and reads claims and records the Gaia claim builds."""
 
@@ -105,6 +117,57 @@ class ClaimStore:
     def repository_claims(self, repository_id: str) -> list[Claim]:
         """The decision-record claims of one repository, in a stable order."""
         return self._claims(claims.c.repository_id == repository_id)
+
+    def visible_claims(
+        self,
+        model: str,
+        project_ids: Mapping[str, Collection[str]],
+        fields: Mapping[str, Collection[str]],
+        repository_ids: Collection[str],
+    ) -> list[StoredClaim]:
+        """The claims about `model` and its fields (ignoring case) that the caller sees, filtered in SQL: a Gaia claim
+        when its source type, field and project are all allowed (D-011), a decision-record claim when its repository
+        is in `repository_ids`. Anything else is not read at all."""
+        allowed = [
+            and_(
+                claims.c.source_type == source_type,
+                claims.c.source_field.in_(list(names)),
+                claims.c.project_id.in_(list(project_ids[source_type])),
+            )
+            for source_type, names in fields.items()
+            if names and project_ids.get(source_type)
+        ]
+        if repository_ids:
+            allowed.append(claims.c.repository_id.in_(list(repository_ids)))
+        if not allowed:
+            return []
+        about = or_(
+            func.lower(claims.c.subject) == f"model:{model.lower()}",
+            func.lower(claims.c.subject).startswith(f"field:{model.lower()}.", autoescape=True),
+        )
+        rows = self._connection.execute(
+            select(claims).where(about, or_(*allowed)).order_by(claims.c.subject, claims.c.identity, claims.c.id)
+        ).all()
+        return [StoredClaim(_claim_of(row), row.indexed_at) for row in rows]
+
+    def last_build_failed(self) -> bool:
+        """Whether the most recent finished claim build failed (a running build does not count)."""
+        status = self._connection.execute(
+            select(claim_builds.c.status)
+            .where(claim_builds.c.status != BuildStatus.RUNNING.value)
+            .order_by(claim_builds.c.id.desc())
+            .limit(1)
+        ).scalar_one_or_none()
+        return status == BuildStatus.FAILED.value
+
+    def last_successful_build_at(self) -> datetime | None:
+        """When the latest successful claim build finished; None when none has."""
+        return self._connection.execute(
+            select(claim_builds.c.finished_at)
+            .where(claim_builds.c.status == BuildStatus.SUCCEEDED.value)
+            .order_by(claim_builds.c.id.desc())
+            .limit(1)
+        ).scalar_one_or_none()
 
     def start_build(self, kind: BuildKind, models: Collection[str] = ()) -> int:
         """Records a running Gaia claim build that resolves subjects against `models` and returns its id."""

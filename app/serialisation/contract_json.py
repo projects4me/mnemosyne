@@ -276,3 +276,21 @@ def _rule_example_to_json(example: RuleExample) -> dict[str, JsonValue]:
         "suggested": example.suggested,
         "kept": example.kept,
     }
+
+
+def conflict_side_to_json(side: Claim | Fact) -> dict[str, JsonValue]:
+    """One side of a conflict: a claim keeps its source and quote (D-012), a fact its code evidence (D-005)."""
+    if isinstance(side, Claim):
+        return {
+            "role": "claim",
+            "predicate": side.predicate.value,
+            "value": dict(side.value),
+            "source": source_to_json(side.source),
+            "quote": side.quote,
+        }
+    return {
+        "role": "fact",
+        "predicate": side.predicate,
+        "value": side.value,
+        "evidence": [evidence_to_json(item) for item in side.evidence],
+    }

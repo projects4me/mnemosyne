@@ -5,7 +5,7 @@ changes (`source_journal`).
 Like the other stores, it works on a connection the caller opened and owns the transaction of (unit of work).
 """
 
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from datetime import datetime
 from typing import Any
 
@@ -206,6 +206,20 @@ class SourceStore:
             .order_by(source_journal.c.id)
         )
         return [SourceJournalEntry(row.id, row.type, row.gaia_id) for row in rows]
+
+    def has_pending_changes(self) -> bool:
+        """Whether some journal entry is not consumed by a claim build yet."""
+        return (
+            self._connection.execute(
+                select(source_journal.c.id).where(source_journal.c.consumed_by_build.is_(None)).limit(1)
+            ).first()
+            is not None
+        )
+
+    def ai_enabled_among(self, project_ids: Iterable[str]) -> frozenset[str]:
+        """The given projects the copy covers: the ones whose Projectai switch is on (D-010)."""
+        wanted = frozenset(project_ids)
+        return self.synced_projects() & wanted
 
     def mark_consumed(self, entry_ids: Sequence[int], build_id: int) -> None:
         if entry_ids:
