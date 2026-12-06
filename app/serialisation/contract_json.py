@@ -5,8 +5,10 @@ not a valid domain object, so a malformed expected file or row fails loudly inst
 """
 
 from collections.abc import Callable, Mapping
+from datetime import UTC
 from typing import TypeGuard, TypeVar
 
+from app.domain.candidate_rule import CandidateRule, RuleExample
 from app.domain.claims import Claim, ClaimPredicate, SourceRef, SourceType
 from app.domain.conventions import Convention, ConventionException
 from app.domain.facts import CONVENTION_PREDICATE, Evidence, Fact, JsonValue, Kind
@@ -250,3 +252,27 @@ def _is_json(value: object) -> TypeGuard[JsonValue]:
 
 def _evidence_list(obj: Mapping[str, object]) -> tuple[Evidence, ...]:
     return tuple(evidence_from_json(item) for item in _list(obj, "evidence"))
+
+
+def candidate_rule_to_json(rule: CandidateRule) -> dict[str, JsonValue]:
+    return {
+        "kind": "candidate_rule",
+        "hint": True,
+        "projectId": rule.project_id,
+        "rule": "identifier_substitution",
+        "from": rule.source,
+        "to": rule.target,
+        "support": rule.support,
+        "contradictions": rule.contradictions,
+        "examples": [_rule_example_to_json(item) for item in rule.examples],
+        "updatedAt": rule.updated_at.astimezone(UTC).isoformat().replace("+00:00", "Z") if rule.updated_at else None,
+    }
+
+
+def _rule_example_to_json(example: RuleExample) -> dict[str, JsonValue]:
+    return {
+        "suggestionId": example.suggestion_id,
+        "docId": example.doc_id,
+        "suggested": example.suggested,
+        "kept": example.kept,
+    }

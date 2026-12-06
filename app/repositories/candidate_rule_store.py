@@ -1,8 +1,9 @@
 """The candidate_rules table (migration 0008): a project's rules, replaced as a whole when they are recomputed."""
 
+from collections.abc import Collection
 from typing import Any
 
-from sqlalchemy import Column, Connection, DateTime, Integer, MetaData, Table, Text, delete, func, insert
+from sqlalchemy import Column, Connection, DateTime, Integer, MetaData, Table, Text, delete, func, insert, select
 from sqlalchemy.dialects.postgresql import JSONB
 
 from app.domain.candidate_rule import CandidateRule, RuleExample
@@ -33,6 +34,33 @@ class CandidateRuleStore:
         rows = [_row(rule) for rule in rules if rule.project_id == project_id]
         if rows:
             self._connection.execute(insert(candidate_rules), rows)
+
+    def for_projects(self, project_ids: Collection[str], limit: int) -> list[CandidateRule]:
+        """The rules of `project_ids`, highest support first, fewest contradictions first, at most `limit`."""
+        if not project_ids or limit <= 0:
+            return []
+        rows = self._connection.execute(
+            select(candidate_rules)
+            .where(candidate_rules.c.project_id.in_(sorted(set(project_ids))))
+            .order_by(
+                candidate_rules.c.support.desc(),
+                candidate_rules.c.contradictions,
+                candidate_rules.c.project_id,
+                candidate_rules.c.from_token,
+                candidate_rules.c.to_token,
+            )
+            .limit(limit)
+        )
+        return [_rule(row) for row in rows]
+
+
+def _rule(row: Any) -> CandidateRule:
+    examples = tuple(
+        RuleExample(item["suggestionId"], item["docId"], item["suggested"], item["kept"]) for item in row.examples
+    )
+    return CandidateRule(
+        row.project_id, row.from_token, row.to_token, row.support, row.contradictions, examples, row.updated_at
+    )
 
 
 def _row(rule: CandidateRule) -> dict[str, Any]:

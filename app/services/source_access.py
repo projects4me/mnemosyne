@@ -69,3 +69,10 @@ def visible_source_scope(caller: Caller, ai_projects: AiProjectReader) -> Source
         if names:
             fields[source] = names
     return SourceScope({source: projects for source in fields}, fields)
+
+
+def can_read_doc_text(caller: Caller) -> bool:
+    """Whether the caller may read a doc's text (the Doc title or body fields, and the Doccontent behind it), the
+    condition for showing the changed text of a candidate-rule example (D-011)."""
+    readable = {resource.lower(): names for resource, names in caller.readable.items()}
+    return "plainText" in readable.get("doccontent", frozenset()) and bool(readable.get("doc"))
