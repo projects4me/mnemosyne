@@ -18,8 +18,9 @@ from app.factories.health import build_health_check
 from app.factories.identity import build_service_identity
 from app.factories.learn import build_candidate_rules_service, build_learn_service
 from app.factories.schedule import build_scheduler
+from app.factories.search import build_search_service
 from app.factories.validate import build_validate_service
-from app.routers import conflicts, facts, health, learn, mcp, validate
+from app.routers import conflicts, facts, health, learn, mcp, search, validate
 from app.routers.cors import install_cors
 from app.routers.errors import install_error_handlers
 from app.services.schedule import Scheduler
@@ -61,6 +62,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.caller_resolver = build_caller_resolver(settings, gaia)
     app.state.facts_service = build_facts_service(settings, engine)
     app.state.conflicts_service = build_conflicts_service(settings, engine)
+    app.state.search_service = build_search_service(settings, engine)
     app.state.validate_service = build_validate_service(settings, engine)
     app.state.learn_service = build_learn_service(settings, engine)
     app.state.candidate_rules_service = build_candidate_rules_service(settings, engine)
@@ -69,6 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(facts.router)
     app.include_router(conflicts.router)
+    app.include_router(search.router)
     app.include_router(validate.router)
     app.include_router(learn.router)
     app.include_router(mcp.router)

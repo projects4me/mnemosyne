@@ -22,13 +22,20 @@ from app.domain.facts import Fact, Kind
 from app.repositories.claim_store import StoredClaim
 from app.services.access import Caller, RegistryReader, visible_repository_ids
 from app.services.facts_service import InvalidSubject, normalise_subject
-from app.services.index_freshness import IndexInfo, IndexSource, StaleReason, describe_index
+from app.services.index_freshness import (
+    GaiaIndexInfo,
+    GaiaIndexSource,
+    IndexInfo,
+    IndexSource,
+    describe_gaia_index,
+    describe_index,
+)
 from app.services.source_access import AiProjectReader, visible_source_scope
 
 MAX_CONFLICTS = 100
 
 
-class ConflictsView(IndexSource, AiProjectReader, Protocol):
+class ConflictsView(IndexSource, GaiaIndexSource, AiProjectReader, Protocol):
     """Everything the use case reads, from one consistent view of the index (the SQL one is a transaction)."""
 
     @property
@@ -44,12 +51,6 @@ class ConflictsView(IndexSource, AiProjectReader, Protocol):
         repository_ids: Collection[str],
     ) -> list[StoredClaim]: ...
 
-    def gaia_built_at(self) -> datetime | None: ...
-
-    def gaia_last_build_failed(self) -> bool: ...
-
-    def gaia_sources_pending(self) -> bool: ...
-
 
 ConflictsViewOpener = Callable[[], AbstractContextManager[ConflictsView]]
 
@@ -57,18 +58,6 @@ ConflictsViewOpener = Callable[[], AbstractContextManager[ConflictsView]]
 class ConflictsStatus(StrEnum):
     OK = "ok"
     NOT_FOUND = "not_found"
-
-
-@dataclass(frozen=True)
-class GaiaIndexInfo:
-    """When the Gaia claims were last built and whether that may be out of date."""
-
-    indexed_at: datetime
-    reasons: tuple[StaleReason, ...]
-
-    @property
-    def stale(self) -> bool:
-        return bool(self.reasons)
 
 
 @dataclass(frozen=True)
@@ -150,7 +139,7 @@ class ConflictsService:
             wanted = visible if repository is None else visible & {repository}
             builds = view.latest_successful_builds(wanted)
             index = describe_index(view, builds, self._stale_after, now)
-            gaia = self._gaia_index(view, now)
+            gaia = describe_gaia_index(view, self._stale_after, now)
             if target is None:
                 return ConflictsAnswer(normalised, ConflictsStatus.NOT_FOUND, (), False, index, gaia)
             scope = visible_source_scope(caller, view)
@@ -168,19 +157,6 @@ class ConflictsService:
         truncated = len(served) > MAX_CONFLICTS
         status = ConflictsStatus.OK if known else ConflictsStatus.NOT_FOUND
         return ConflictsAnswer(normalised, status, served[:MAX_CONFLICTS], truncated, index, gaia)
-
-    def _gaia_index(self, view: ConflictsView, now: datetime) -> GaiaIndexInfo | None:
-        built_at = view.gaia_built_at()
-        if built_at is None:
-            return None
-        reasons: list[StaleReason] = []
-        if view.gaia_sources_pending():
-            reasons.append(StaleReason.SOURCE_CHANGED)
-        if now - built_at > self._stale_after:
-            reasons.append(StaleReason.INDEX_OLD)
-        if view.gaia_last_build_failed():
-            reasons.append(StaleReason.BUILD_FAILED)
-        return GaiaIndexInfo(built_at, tuple(reasons))
 
 
 def _serve(

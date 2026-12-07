@@ -10,10 +10,10 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.routers.caller import CurrentCaller
 from app.routers.errors import ApiError
-from app.routers.models import CamelModel, IndexModel, index_model
+from app.routers.models import CamelModel, GaiaIndexModel, IndexModel, gaia_index_model, index_model
 from app.serialisation.contract_json import conflict_side_to_json
 from app.services.access import Caller
-from app.services.conflicts_service import ConflictsAnswer, ConflictsService, GaiaIndexInfo, ServedConflict
+from app.services.conflicts_service import ConflictsAnswer, ConflictsService, ServedConflict
 from app.services.facts_service import InvalidSubject
 
 router = APIRouter()
@@ -27,13 +27,6 @@ class ConflictModel(CamelModel):
     sides: list[dict[str, JsonValue]]
     indexed_at: datetime
     possibly_stale: bool
-
-
-class GaiaIndexModel(CamelModel):
-    source: Literal["gaia"]
-    indexed_at: datetime
-    stale: bool
-    reasons: list[str]
 
 
 class ConflictsResponse(CamelModel):
@@ -58,19 +51,10 @@ def _conflict_model(served: ServedConflict) -> ConflictModel:
     )
 
 
-def _gaia_model(gaia: GaiaIndexInfo) -> GaiaIndexModel:
-    return GaiaIndexModel(
-        source="gaia",
-        indexed_at=gaia.indexed_at,
-        stale=gaia.stale,
-        reasons=[reason.value for reason in gaia.reasons],
-    )
-
-
 def _response(answer: ConflictsAnswer) -> ConflictsResponse:
     index: list[IndexModel | GaiaIndexModel] = [index_model(entry) for entry in answer.index]
     if answer.gaia is not None:
-        index.append(_gaia_model(answer.gaia))
+        index.append(gaia_index_model(answer.gaia))
     return ConflictsResponse(
         subject=answer.subject,
         status=answer.status.value,

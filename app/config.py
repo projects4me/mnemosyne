@@ -76,6 +76,8 @@ class Settings(BaseSettings):
     embedder: Literal["fastembed", "off"] = "off"
     embedding_model: str = "nomic-ai/nomic-embed-text-v1.5"
     embedding_batch_size: int = Field(default=32, gt=0)
+    # The most hits one GET /search may ask for (the contract's maximum is 50).
+    search_max_limit: int = Field(default=50, gt=0)
 
     # The longest draft POST /validate accepts, in characters; a longer one is answered with 413.
     max_draft_chars: int = Field(default=100_000, gt=0)

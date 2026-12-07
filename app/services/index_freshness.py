@@ -29,6 +29,43 @@ class IndexInfo:
         return bool(self.reasons)
 
 
+@dataclass(frozen=True)
+class GaiaIndexInfo:
+    """When the Gaia sources were last built into claims and chunks and whether that may be out of date."""
+
+    indexed_at: datetime
+    reasons: tuple[StaleReason, ...]
+
+    @property
+    def stale(self) -> bool:
+        return bool(self.reasons)
+
+
+class GaiaIndexSource(Protocol):
+    """The Gaia build reads the freshness of the Gaia sources needs."""
+
+    def gaia_built_at(self) -> datetime | None: ...
+
+    def gaia_last_build_failed(self) -> bool: ...
+
+    def gaia_sources_pending(self) -> bool: ...
+
+
+def describe_gaia_index(source: GaiaIndexSource, stale_after: timedelta, now: datetime) -> GaiaIndexInfo | None:
+    """None when no Gaia build has succeeded yet."""
+    built_at = source.gaia_built_at()
+    if built_at is None:
+        return None
+    reasons: list[StaleReason] = []
+    if source.gaia_sources_pending():
+        reasons.append(StaleReason.SOURCE_CHANGED)
+    if now - built_at > stale_after:
+        reasons.append(StaleReason.INDEX_OLD)
+    if source.gaia_last_build_failed():
+        reasons.append(StaleReason.BUILD_FAILED)
+    return GaiaIndexInfo(built_at, tuple(reasons))
+
+
 class IndexSource(Protocol):
     """The index reads staleness needs."""
 
