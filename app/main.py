@@ -66,7 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.validate_service = build_validate_service(settings, engine)
     app.state.learn_service = build_learn_service(settings, engine)
     app.state.candidate_rules_service = build_candidate_rules_service(settings, engine)
-    app.state.mcp_server = mcp.build_mcp_server(app)
+    app.state.mcp_server = mcp.build_mcp_server(app, settings.search_max_limit)
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(facts.router)

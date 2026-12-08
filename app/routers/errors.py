@@ -27,9 +27,11 @@ async def _api_error_response(_request: Request, error: Exception) -> JSONRespon
     )
 
 
+INVALID_REQUEST_MESSAGE = "A parameter is missing or malformed."
+
+
 async def _invalid_request_response(_request: Request, _error: Exception) -> JSONResponse:
-    message = "A parameter is missing or malformed."
-    return JSONResponse({"error": {"code": "invalid_request", "message": message}}, status_code=400)
+    return JSONResponse({"error": {"code": "invalid_request", "message": INVALID_REQUEST_MESSAGE}}, status_code=400)
 
 
 def install_error_handlers(app: FastAPI) -> None:
