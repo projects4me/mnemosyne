@@ -17,6 +17,8 @@ services:
     build:
       context: .
       target: test
+    # An init process as PID 1 reaps the git processes the tests start (pytest as PID 1 leaves them as zombies).
+    init: true
     depends_on:
       db:
         condition: service_healthy

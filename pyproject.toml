@@ -28,6 +28,7 @@ dev = [
     "pytest==8.3.4",
     "pytest-asyncio==0.25.0",
     "pytest-cov==6.0.0",
+    "pytest-xdist==3.6.1",
     "ruff==0.8.4",
 ]
 # Not installed in the test image: tests use the fake embedder, so no model is ever downloaded.
@@ -47,7 +48,10 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["integration: needs the Postgres+pgvector database (DATABASE_URL); unit tests need none"]
-addopts = "--cov=app --cov-report=term-missing"
+# Workers: one per core, at most 8. A worker runs its tests one at a time on its own database, so 8 stay well under
+# Postgres' default max_connections (100), here and in CI. Debug a single test with -n 0 (pdb and -s need it).
+# worksteal: an idle worker takes queued tests from a busy one, so the long stateful shards don't pile up on one worker.
+addopts = "-n auto --maxprocesses=8 --dist worksteal --cov=app --cov-report=term-missing"
 
 [tool.coverage.run]
 branch = true
