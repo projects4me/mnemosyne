@@ -54,6 +54,12 @@ contents = st.integers(min_value=0, max_value=len(CONTENTS) - 1)
 paths = st.sampled_from(PATHS)
 
 
+# 200 examples in all, as ten runs the workers can take in parallel. Each run draws its own random seed, as
+# before (Hypothesis prints a @seed to reproduce a failure).
+SHARDS = 10
+EXAMPLES_PER_SHARD = 20
+
+
 class IncrementalEqualsFull(RuleBasedStateMachine):
     def __init__(self, engine: Engine) -> None:
         super().__init__()
@@ -132,11 +138,13 @@ class IncrementalEqualsFull(RuleBasedStateMachine):
 
 
 @pytest.mark.integration
-def test_an_incremental_build_always_equals_a_full_rebuild(migrated_engine: Engine) -> None:
+@pytest.mark.parametrize("shard", range(SHARDS))
+def test_an_incremental_build_always_equals_a_full_rebuild(migrated_engine: Engine, shard: int) -> None:
+    # shard only makes the parametrized cases; each case runs EXAMPLES_PER_SHARD fresh examples.
     run_state_machine_as_test(
         lambda: IncrementalEqualsFull(migrated_engine),
         settings=settings(
-            max_examples=200,
+            max_examples=EXAMPLES_PER_SHARD,
             stateful_step_count=8,
             deadline=None,
             database=None,

@@ -51,6 +51,12 @@ slots = st.sampled_from(SLOTS)
 projects = st.sampled_from(PROJECTS)
 
 
+# 200 examples in all, as eight runs the workers can take in parallel. Each run draws its own random seed, as
+# before (Hypothesis prints a @seed to reproduce a failure).
+SHARDS = 8
+EXAMPLES_PER_SHARD = 25
+
+
 class IncrementalClaimsEqualFull(RuleBasedStateMachine):
     def __init__(self, engine: Engine, loop: asyncio.AbstractEventLoop) -> None:
         super().__init__()
@@ -139,13 +145,15 @@ class IncrementalClaimsEqualFull(RuleBasedStateMachine):
 
 
 @pytest.mark.integration
-def test_incremental_claims_always_equal_a_full_rebuild(migrated_engine: Engine) -> None:
+@pytest.mark.parametrize("shard", range(SHARDS))
+def test_incremental_claims_always_equal_a_full_rebuild(migrated_engine: Engine, shard: int) -> None:
+    # shard only makes the parametrized cases; each case runs EXAMPLES_PER_SHARD fresh examples.
     loop = asyncio.new_event_loop()
     try:
         run_state_machine_as_test(
             lambda: IncrementalClaimsEqualFull(migrated_engine, loop),
             settings=settings(
-                max_examples=200,
+                max_examples=EXAMPLES_PER_SHARD,
                 stateful_step_count=10,
                 deadline=None,
                 database=None,
