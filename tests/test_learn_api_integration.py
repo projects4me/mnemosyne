@@ -86,6 +86,7 @@ def rows(connection: Connection) -> list[Any]:
         {"outcome": "accepted", "kept": "| `isDeleted` |"},
         {"outcome": "edited"},
         {"outcome": "rejected", "kept": ""},
+        {"outcome": "expired", "kept": ""},
     ],
 )
 async def test_each_outcome_is_stored(app: FastAPI, db_connection: Connection, changes: dict[str, Any]) -> None:
@@ -179,9 +180,29 @@ async def test_an_empty_or_overlong_id_is_400(app: FastAPI, db_connection: Conne
 @pytest.mark.parametrize(
     "changes",
     [
+        {"mode": "proactive", "outcome": "accepted", "kept": "| `isDeleted` |"},
+        {"mode": "proactive", "outcome": "edited"},
+        {"mode": "proactive", "outcome": "rejected", "kept": ""},
+        {"mode": "proactive", "outcome": "expired", "kept": ""},
+    ],
+)
+async def test_proactive_mode_stores_every_outcome(
+    app: FastAPI, db_connection: Connection, changes: dict[str, Any]
+) -> None:
+    status, _ = await post(app, body(**changes))
+
+    assert status == 202
+    (row,) = rows(db_connection)
+    assert (row.mode, row.outcome) == (changes["mode"], changes["outcome"])
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
         {"outcome": "accepted"},  # kept differs from suggested
         {"outcome": "edited", "kept": "| `isDeleted` |"},  # kept equals suggested
         {"outcome": "rejected"},  # kept not empty
+        {"outcome": "expired"},  # kept not empty
         {"outcome": "ignored"},
         {"mode": "chat"},
         {"unknown": 1},
