@@ -59,7 +59,9 @@ def _observe(item: Feedback) -> _Observed:
         return _Observed(item, diff(item.suggested, item.kept), frozenset())
     if item.outcome is Outcome.ACCEPTED:
         return _Observed(item, None, words(item.kept))
-    return _Observed(item, None, frozenset())
+    if item.outcome is Outcome.EXPIRED:
+        return _Observed(item, None, frozenset())  # never seen by the user: nothing learned
+    return _Observed(item, None, frozenset())  # rejected: nothing kept, nothing learned
 
 
 def _project_rules(

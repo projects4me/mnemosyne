@@ -367,13 +367,13 @@ diff between `suggested` and `kept` itself, and updates the project's candidate 
 | `suggestionId` | yes | Clio's id for the suggestion; the idempotency key |
 | `projectId` | yes | The Gaia project of the doc; the caller must be a member |
 | `docId` | yes | The Gaia `Doc` id |
-| `mode` | yes | `ask` or `review` (Clio D-002) |
-| `outcome` | yes | `accepted`, `edited` (edited, then accepted) or `rejected` |
+| `mode` | yes | `ask`, `review` (Clio D-002) or `proactive` |
+| `outcome` | yes | `accepted`, `edited` (edited, then accepted), `rejected` or `expired` (nobody answered before it expired; stored, never feeds candidate rules) |
 | `grounded` | yes | `false` when Clio labelled the suggestion ungrounded (Clio D-005) |
 | `suggested` | yes | The text Clio offered; at most `MNEMOSYNE_MAX_LEARN_CHARS` characters (default 20000) |
-| `kept` | yes | The text the person kept: equal to `suggested` for `accepted`, empty for `rejected`; same limit |
+| `kept` | yes | The text the person kept: equal to `suggested` for `accepted`, empty for `rejected` and `expired`; same limit |
 
-`accepted` with `kept` different from `suggested`, `rejected` with a non-empty `kept`, or `edited` with `kept`
+`accepted` with `kept` different from `suggested`, `rejected` or `expired` with a non-empty `kept`, or `edited` with `kept`
 equal to `suggested` is `400 invalid_request`. Unknown keys are `400`. Nothing else of the doc is sent (Clio D-006).
 
 ### Response: stored for learning
@@ -736,8 +736,8 @@ Input schema:
     "suggestionId": { "type": "string", "description": "Clio's id for the suggestion; the idempotency key" },
     "projectId": { "type": "string", "description": "Gaia project id of the doc" },
     "docId": { "type": "string", "description": "Gaia Doc id" },
-    "mode": { "type": "string", "enum": ["ask", "review"] },
-    "outcome": { "type": "string", "enum": ["accepted", "edited", "rejected"] },
+    "mode": { "type": "string", "enum": ["ask", "review", "proactive"] },
+    "outcome": { "type": "string", "enum": ["accepted", "edited", "rejected", "expired"] },
     "grounded": { "type": "boolean" },
     "suggested": { "type": "string", "maxLength": 20000 },
     "kept": { "type": "string", "maxLength": 20000 }

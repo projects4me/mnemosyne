@@ -171,3 +171,14 @@ def test_the_rules_do_not_depend_on_the_order_of_the_outcomes(outcomes: list[Fee
     rng.shuffle(shuffled)
 
     assert mine(shuffled, min_support=1) == mine(outcomes, min_support=1)
+
+
+def test_expired_outcomes_are_ignored() -> None:
+    expired = [
+        Feedback(f"x{n}", "p1", "d1", Mode.PROACTIVE, Outcome.EXPIRED, True, "| `isDeleted` |", "") for n in range(5)
+    ]
+
+    (rule,) = mine(renames(3) + expired, min_support=3)
+
+    assert (rule.support, rule.contradictions) == (3, 0)
+    assert mine(expired, min_support=1) == []

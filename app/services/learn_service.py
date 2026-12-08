@@ -82,3 +82,5 @@ class LearnService:
             raise InvalidOutcome("An edited suggestion keeps different text.")
         if item.outcome is Outcome.REJECTED and item.kept:
             raise InvalidOutcome("A rejected suggestion keeps no text.")
+        if item.outcome is Outcome.EXPIRED and item.kept:
+            raise InvalidOutcome("An expired suggestion keeps no text.")

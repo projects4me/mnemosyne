@@ -7,12 +7,14 @@ from enum import StrEnum
 class Mode(StrEnum):
     ASK = "ask"
     REVIEW = "review"
+    PROACTIVE = "proactive"
 
 
 class Outcome(StrEnum):
     ACCEPTED = "accepted"
     EDITED = "edited"
     REJECTED = "rejected"
+    EXPIRED = "expired"  # nobody answered the suggestion; stored, never mined
 
 
 @dataclass(frozen=True)

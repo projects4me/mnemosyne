@@ -88,8 +88,8 @@ async def test_the_tool_list_has_the_new_tools_with_the_contract_inputs(app: Fas
     }
     learn = tools["mnemosyne_learn"].inputSchema
     assert set(learn["required"]) == set(body())
-    assert learn["properties"]["mode"]["enum"] == ["ask", "review"]
-    assert learn["properties"]["outcome"]["enum"] == ["accepted", "edited", "rejected"]
+    assert learn["properties"]["mode"]["enum"] == ["ask", "review", "proactive"]
+    assert learn["properties"]["outcome"]["enum"] == ["accepted", "edited", "rejected", "expired"]
     conflicts = tools["mnemosyne_conflicts"].inputSchema
     assert conflicts["required"] == ["subject"] and set(conflicts["properties"]) == {"subject", "repository"}
     search = tools["mnemosyne_search"].inputSchema
@@ -108,6 +108,16 @@ async def test_learn_returns_the_rest_payload_and_stores_once(app: FastAPI, db_c
     assert result.structuredContent == {"suggestionId": "sg-1", "status": "stored", "duplicate": False}
     expected = await rest(app, "POST", "/learn", json=body())
     assert expected == {**result.structuredContent, "duplicate": True}
+    assert feedback_rows(db_connection) == 1
+
+
+@serving
+async def test_learn_takes_proactive_mode_and_expired_outcome(app: FastAPI, db_connection: Connection) -> None:
+    stored = await call_tool(app, "mnemosyne_learn", body(mode="proactive", outcome="expired", kept=""))
+    refused = await call_tool(app, "mnemosyne_learn", body(suggestionId="sg-2", mode="proactive", outcome="expired"))
+
+    assert not stored.isError and stored.structuredContent["status"] == "stored"
+    assert refused.isError
     assert feedback_rows(db_connection) == 1
 
 
