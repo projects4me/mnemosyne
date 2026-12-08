@@ -100,7 +100,7 @@ class FactStore:
                 for item in evidence
             ]
             if rows:
-                self._connection.execute(pg_insert(facts).values(rows).on_conflict_do_nothing())
+                self._connection.execute(pg_insert(facts).on_conflict_do_nothing(), rows)
         logger.info("Replaced the facts of %s in repository %s: %d rows", source.path, source.repository_id, len(rows))
 
     def delete_file(self, repository_id: str, path: str) -> bool:
