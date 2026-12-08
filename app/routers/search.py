@@ -63,14 +63,15 @@ def _response(answer: SearchAnswer) -> SearchResponse:
     )
 
 
-def answer_search(app: FastAPI, caller: Caller, query: str, types: str | None, limit: int | None) -> SearchResponse:
+def answer_search(
+    app: FastAPI, caller: Caller, query: str, types: list[str] | None, limit: int | None
+) -> SearchResponse:
     """The search use case as the contract answers it; failures are `ApiError`s."""
     service: SearchService | None = app.state.search_service
     if service is None:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.")
-    names = None if types is None else [name.strip() for name in types.split(",")]
     try:
-        return _response(service.search(caller, query, names, limit))
+        return _response(service.search(caller, query, types, limit))
     except EmptyQuery as error:
         raise ApiError(422, "invalid_request", str(error)) from None
     except InvalidSearch as error:
@@ -87,4 +88,5 @@ def get_search(
     types: Annotated[str | None, Query()] = None,
     limit: Annotated[int | None, Query()] = None,
 ) -> SearchResponse:
-    return answer_search(request.app, caller, q, types, limit)
+    names = None if types is None else [name.strip() for name in types.split(",")]
+    return answer_search(request.app, caller, q, names, limit)

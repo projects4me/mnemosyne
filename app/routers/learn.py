@@ -1,6 +1,8 @@
 """POST /learn: take the outcome of a Clio suggestion (docs/contract.md)."""
 
-from fastapi import APIRouter, BackgroundTasks, Request
+from collections.abc import Callable
+
+from fastapi import APIRouter, BackgroundTasks, FastAPI, Request
 from pydantic import ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -8,6 +10,7 @@ from app.domain.feedback import Feedback, Mode, Outcome
 from app.routers.caller import CurrentCaller
 from app.routers.errors import ApiError
 from app.routers.models import CamelModel
+from app.services.access import Caller
 from app.services.candidate_rules_service import CandidateRulesService
 from app.services.learn_service import (
     IdempotencyConflict,
@@ -40,11 +43,14 @@ class LearnResponse(CamelModel):
     duplicate: bool
 
 
-@router.post("/learn", response_model=LearnResponse, response_model_by_alias=True, status_code=202)
-def post_learn(
-    request: Request, background: BackgroundTasks, caller: CurrentCaller, body: LearnRequest
+def answer_learn(
+    app: FastAPI, caller: Caller, body: LearnRequest, schedule: Callable[[Callable[[str], object], str], None]
 ) -> LearnResponse:
-    service: LearnService | None = request.app.state.learn_service
+    """The learn use case as the contract answers it; failures are `ApiError`s.
+
+    `schedule` runs the candidate-rule refresh after the answer (REST: a background task; MCP: right away).
+    """
+    service: LearnService | None = app.state.learn_service
     if service is None:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.")
     item = Feedback(
@@ -71,8 +77,15 @@ def post_learn(
         ) from None
     except SQLAlchemyError:
         raise ApiError(503, "index_unavailable", "The index is not available; try again later.") from None
-    rules: CandidateRulesService | None = request.app.state.candidate_rules_service
+    rules: CandidateRulesService | None = app.state.candidate_rules_service
     if rules is not None and not learned.duplicate:
-        # After the response: the rule update is asynchronous (202).
-        background.add_task(rules.refresh, item.project_id)
+        schedule(rules.refresh, item.project_id)
     return LearnResponse(suggestion_id=learned.suggestion_id, status="stored", duplicate=learned.duplicate)
+
+
+@router.post("/learn", response_model=LearnResponse, response_model_by_alias=True, status_code=202)
+def post_learn(
+    request: Request, background: BackgroundTasks, caller: CurrentCaller, body: LearnRequest
+) -> LearnResponse:
+    # After the response: the rule update is asynchronous (202).
+    return answer_learn(request.app, caller, body, background.add_task)

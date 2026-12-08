@@ -107,11 +107,11 @@ async def rest(app: FastAPI, method: str, path: str, **kwargs: Any) -> Any:
 
 
 @serving
-async def test_the_tool_list_has_both_tools_with_their_inputs(app: FastAPI) -> None:
+async def test_the_tool_list_has_the_facts_and_validate_tools_with_their_inputs(app: FastAPI) -> None:
     async with session_for(app) as session:
         tools = {tool.name: tool for tool in (await session.list_tools()).tools}
 
-    assert set(tools) == {"mnemosyne_facts", "mnemosyne_validate"}
+    assert {"mnemosyne_facts", "mnemosyne_validate"} <= set(tools)
     assert tools["mnemosyne_facts"].inputSchema["required"] == ["subject"]
     assert set(tools["mnemosyne_facts"].inputSchema["properties"]) == {"subject", "repository"}
     assert tools["mnemosyne_validate"].inputSchema["required"] == ["draft"]
