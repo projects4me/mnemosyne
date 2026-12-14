@@ -1,0 +1,53 @@
+# Deployed by .github/workflows/cd-ovh.yml: CD copies this chart to OVH_MNEMOSYNE_HELM_PATH and runs
+# `helm upgrade --install mnemosyne . -f values-dev.yaml`. Change settings here, never on the server.
+# Secrets are not here: CD writes them from GitHub secrets into the Secret mnemosyne-cd-secrets (README "Deployment").
+
+image:
+  repository: ghcr.io/projects4me/mnemosyne
+  # CD deploys the immutable sha-<commit> tag (--set image.tag), so a cached image is always the right one.
+  pullPolicy: IfNotPresent
+  # latest is only for a manual upgrade on the server, which should pass --set image.tag=sha-<commit> as CD does.
+  tag: latest
+
+# The app always serves on 8000 (app/__main__.py).
+port: 8000
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: true
+  host: mnemosyne.projects4.me
+  path: /
+  pathType: Prefix
+  tls:
+    enabled: true
+    issuer: letsencrypt
+
+# The bare repository mirrors and the sealed Gaia credential (MNEMOSYNE_DATA_DIR).
+data:
+  size: 5Gi
+
+# Mnemosyne's own Postgres with pgvector. The password is POSTGRES_PASSWORD in the Secret; Postgres takes it only when
+# it creates the database, the first time the volume is used.
+db:
+  image: pgvector/pgvector:pg16
+  name: mnemosyne
+  size: 5Gi
+
+# Non-secret settings (.env.example).
+env:
+  - name: MNEMOSYNE_LOG_LEVEL
+    value: info
+  - name: MNEMOSYNE_GAIA_URL
+    # The public host: the in-cluster Gaia Service name on the server is not verified yet; switch once it is.
+    value: https://devapi.projects4.me
+  - name: MNEMOSYNE_GAIA_SERVICE_NAME
+    value: Mnemosyne
+  - name: MNEMOSYNE_CORS_ORIGINS
+    value: https://prom.projects4.me
+
+secretName: mnemosyne-cd-secrets
+
+resources: {}

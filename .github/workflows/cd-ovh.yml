@@ -1,0 +1,168 @@
+name: Deploy Mnemosyne | OVH
+
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+  # Redeploy by hand (Actions → Run workflow on main), without a PR.
+  workflow_dispatch:
+
+jobs:
+  Deploy:
+    # A PR closed without merging must not build or deploy its branch.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    # One deploy at a time: a manual run and a merge must not race on the release. The group is on the job, after its
+    # `if`, so a skipped run (a PR closed without merging) never joins it and cannot replace a pending deploy.
+    concurrency:
+      group: deploy-mnemosyne
+      cancel-in-progress: false
+    # GITHUB_TOKEN pushes the image to GHCR.
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout to Repository
+        uses: actions/checkout@v4
+
+      - name: Set up the image tag
+        run: |
+          echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            # A manual run deploys the branch it was started on; its image is tagged with the commit.
+            if [ "$GITHUB_REF_NAME" != main ]; then
+              echo "Run this workflow on main, not $GITHUB_REF_NAME" >&2
+              exit 1
+            fi
+            echo "SOURCE_BRANCH=sha-${GITHUB_SHA::7}" >> $GITHUB_ENV
+          else
+            # A branch name with / is not a valid image tag.
+            echo "SOURCE_BRANCH=${GITHUB_HEAD_REF//\//-}" >> $GITHUB_ENV
+          fi
+
+      # The database password, percent-encoded so the chart can put it in the app's database URL whatever its
+      # characters. Masked in the log; never echoed.
+      - name: Encode the database password
+        env:
+          MNEMOSYNE_DB_PASSWORD: ${{ secrets.MNEMOSYNE_DB_PASSWORD }}
+        run: |
+          : "${MNEMOSYNE_DB_PASSWORD:?the MNEMOSYNE_DB_PASSWORD secret is not available to this workflow}"
+          encoded=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["MNEMOSYNE_DB_PASSWORD"], safe=""))')
+          echo "::add-mask::$encoded"
+          echo "MNEMOSYNE_DB_PASSWORD_URLENCODED=$encoded" >> "$GITHUB_ENV"
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Mnemosyne
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          target: serve
+          # sha-<commit> is what the release runs (immutable, so a rollback really runs the old image); the branch
+          # tag and latest are for people.
+          tags: |
+            ghcr.io/projects4me/mnemosyne:sha-${{ env.SHORT_SHA }}
+            ghcr.io/projects4me/mnemosyne:${{ env.SOURCE_BRANCH }}
+            ghcr.io/projects4me/mnemosyne:latest
+          context: .
+          file: Dockerfile
+
+      # The chart lives in this repo (helm/): copy it over the server's folder on every deploy, so the server copy is
+      # never edited by hand. templates/ is cleared first, so a template removed here is gone there too.
+      - name: Clear the server's chart templates
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.OVH_HOST }}
+          username: ${{ secrets.OVH_USERNAME }}
+          key: ${{ secrets.OVH_KEY }}
+          port: ${{ secrets.OVH_PORT }}
+          script: |
+            set -e
+            dir='${{ secrets.OVH_MNEMOSYNE_HELM_PATH }}'
+            case "$dir" in
+              /*/*) rm -rf "$dir/templates" ;;
+              *) echo "OVH_MNEMOSYNE_HELM_PATH must be an absolute folder below /, not '$dir'" >&2; exit 1 ;;
+            esac
+
+      - name: Copy the chart
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.OVH_HOST }}
+          username: ${{ secrets.OVH_USERNAME }}
+          key: ${{ secrets.OVH_KEY }}
+          port: ${{ secrets.OVH_PORT }}
+          source: helm
+          target: ${{ secrets.OVH_MNEMOSYNE_HELM_PATH }}
+          strip_components: 1
+          overwrite: true
+
+      - name: Write the deploy secret
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          MNEMOSYNE_DB_PASSWORD: ${{ secrets.MNEMOSYNE_DB_PASSWORD }}
+          MNEMOSYNE_DB_PASSWORD_URLENCODED: ${{ env.MNEMOSYNE_DB_PASSWORD_URLENCODED }}
+          MNEMOSYNE_CREDENTIAL_KEYS: ${{ secrets.MNEMOSYNE_CREDENTIAL_KEYS }}
+          MNEMOSYNE_CREDENTIAL_KEY_ID: ${{ secrets.MNEMOSYNE_CREDENTIAL_KEY_ID }}
+          MNEMOSYNE_GAIA_ENROLLMENT_TOKEN: ${{ secrets.MNEMOSYNE_GAIA_ENROLLMENT_TOKEN }}
+        with:
+          host: ${{ secrets.OVH_HOST }}
+          username: ${{ secrets.OVH_USERNAME }}
+          key: ${{ secrets.OVH_KEY }}
+          port: ${{ secrets.OVH_PORT }}
+          envs: MNEMOSYNE_DB_PASSWORD,MNEMOSYNE_DB_PASSWORD_URLENCODED,MNEMOSYNE_CREDENTIAL_KEYS,MNEMOSYNE_CREDENTIAL_KEY_ID,MNEMOSYNE_GAIA_ENROLLMENT_TOKEN
+          script: |
+            set -e
+            # Deploy secrets live in GitHub; write them to the k8s Secret the chart reads (mnemosyne-cd-secrets) before
+            # the upgrade. Values go through stdin, never a command line, and are never echoed. A failed create leaves
+            # apply with no input, which fails the step (no pipefail: the login shell may be dash).
+            : "${MNEMOSYNE_DB_PASSWORD:?the MNEMOSYNE_DB_PASSWORD secret is not available to this workflow}"
+            : "${MNEMOSYNE_DB_PASSWORD_URLENCODED:?the database password was not encoded}"
+            : "${MNEMOSYNE_CREDENTIAL_KEYS:?the MNEMOSYNE_CREDENTIAL_KEYS secret is not available to this workflow}"
+            : "${MNEMOSYNE_CREDENTIAL_KEY_ID:?the MNEMOSYNE_CREDENTIAL_KEY_ID secret is not available to this workflow}"
+            # The host runs k3s: kubectl is the k3s subcommand there (an interactive alias, not on this shell's PATH).
+            if command -v kubectl >/dev/null 2>&1; then KUBECTL=kubectl
+            elif command -v k3s >/dev/null 2>&1; then KUBECTL="k3s kubectl"
+            else echo "neither kubectl nor k3s found on the deploy host" >&2; exit 1; fi
+            {
+              # POSTGRES_PASSWORD is for the database pod only; the app gets MNEMOSYNE_* keys (helm/templates).
+              printf 'POSTGRES_PASSWORD=%s\n' "$MNEMOSYNE_DB_PASSWORD"
+              printf 'MNEMOSYNE_DB_PASSWORD_URLENCODED=%s\n' "$MNEMOSYNE_DB_PASSWORD_URLENCODED"
+              printf 'MNEMOSYNE_CREDENTIAL_KEYS=%s\n' "$MNEMOSYNE_CREDENTIAL_KEYS"
+              printf 'MNEMOSYNE_CREDENTIAL_KEY_ID=%s\n' "$MNEMOSYNE_CREDENTIAL_KEY_ID"
+              # Optional and single-use: only the first enrollment reads it (the credential is then kept in /data).
+              if [ -n "$MNEMOSYNE_GAIA_ENROLLMENT_TOKEN" ]; then
+                printf 'MNEMOSYNE_GAIA_ENROLLMENT_TOKEN=%s\n' "$MNEMOSYNE_GAIA_ENROLLMENT_TOKEN"
+              fi
+            } | $KUBECTL --kubeconfig ${{ secrets.KUBECONFIG_PATH }} create secret generic mnemosyne-cd-secrets \
+                  --from-env-file=/dev/stdin --dry-run=client -o yaml \
+              | $KUBECTL --kubeconfig ${{ secrets.KUBECONFIG_PATH }} apply -f -
+
+      - name: Deploy Mnemosyne
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          SHORT_SHA: ${{ env.SHORT_SHA }}
+        with:
+          host: ${{ secrets.OVH_HOST }}
+          username: ${{ secrets.OVH_USERNAME }}
+          key: ${{ secrets.OVH_KEY }}
+          port: ${{ secrets.OVH_PORT }}
+          # Longer than helm's --timeout plus its rollback: a killed session would leave the release pending.
+          command_timeout: 20m
+          envs: SHORT_SHA
+          script: |
+            set -e
+            : "${SHORT_SHA:?the image tag was not set}"
+            cd '${{ secrets.OVH_MNEMOSYNE_HELM_PATH }}'
+            # The release runs this commit's immutable image. --wait: the run fails when a pod never gets ready (bad
+            # secret, image pull, migration); --atomic rolls that back. The first install pulls and initialises Postgres
+            # too, hence the longer timeout.
+            helm --kubeconfig ${{ secrets.KUBECONFIG_PATH }} upgrade --install mnemosyne . -f values-dev.yaml \
+              --set image.tag="sha-$SHORT_SHA" --wait --timeout 10m --atomic

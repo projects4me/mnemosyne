@@ -1,5 +1,5 @@
 # Test image: the repo's checks (lint, format, types, tests with the coverage gate).
-# Serve image (`serve`): the service itself, for the local stack; production images are a later issue.
+# Serve image (`serve`): the service itself, for the local stack and the deployed image (.github/workflows/cd-ovh.yml).
 FROM python:3.11-slim AS test
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
