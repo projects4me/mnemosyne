@@ -1,0 +1,16 @@
+# The app's volume at /data (deployment.yaml).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-data
+  labels:
+    app: {{ .Release.Name }}
+  annotations:
+    # Uninstalling the release keeps the mirrors and the enrolled Gaia credential.
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.data.size }}

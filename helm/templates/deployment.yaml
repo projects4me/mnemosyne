@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: {{ .Release.Name }}
+spec:
+  # One scheduler and one data volume: one pod only, and the old pod stops before the new one starts.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+      annotations:
+        # A new value on every upgrade, so each deploy restarts the pod and it reads the Secret CD has just written.
+        deployedAt: "{{ now | unixEpoch }}"
+    spec:
+      initContainers:
+      # The image migrates on start (alembic upgrade head): wait until the database answers.
+      - name: wait-for-db
+        image: {{ .Values.db.image }}
+        command: ["sh", "-c", "until pg_isready -h {{ .Release.Name }}-db -p 5432 -U postgres; do sleep 2; done"]
+      containers:
+      - name: {{ .Release.Name }}
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        # Only MNEMOSYNE_* keys from the Secret, one by one: Mnemosyne passes every other variable on to git, which talks
+        # to outside hosts (app/adapters/git_subprocess.py WITHHELD_VARIABLES), so POSTGRES_PASSWORD must not be here.
+        env:
+          {{- range list "MNEMOSYNE_DB_PASSWORD_URLENCODED" "MNEMOSYNE_CREDENTIAL_KEYS" "MNEMOSYNE_CREDENTIAL_KEY_ID" }}
+          - name: {{ . }}
+            valueFrom:
+              secretKeyRef:
+                name: {{ $.Values.secretName }}
+                key: {{ . }}
+          {{- end }}
+          # Set only when the GitHub secret is; single-use, read by the first enrollment.
+          - name: MNEMOSYNE_GAIA_ENROLLMENT_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.secretName }}
+                key: MNEMOSYNE_GAIA_ENROLLMENT_TOKEN
+                optional: true
+          # The database this chart runs (db-deployment.yaml); the password is percent-encoded by CD.
+          - name: MNEMOSYNE_DATABASE_URL
+            value: "postgresql+psycopg://postgres:$(MNEMOSYNE_DB_PASSWORD_URLENCODED)@{{ .Release.Name }}-db:5432/{{ .Values.db.name }}"
+          - name: MNEMOSYNE_DATA_DIR
+            value: /data
+          {{- range .Values.env }}
+          - name: {{ .name }}
+            value: {{ .value | quote }}
+          {{- end }}
+        ports:
+        - containerPort: {{ .Values.port }}
+        # /health answers 200 while the service runs, with the database and Gaia identity state in its body.
+        # The image migrates before it serves: allow up to 5 minutes for that before the other probes start.
+        startupProbe:
+          httpGet:
+            path: /health
+            port: {{ .Values.port }}
+          periodSeconds: 5
+          failureThreshold: 60
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: {{ .Values.port }}
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: {{ .Values.port }}
+          periodSeconds: 20
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        {{- with .Values.resources }}
+        resources:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: {{ .Release.Name }}-data

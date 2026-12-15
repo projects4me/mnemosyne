@@ -68,6 +68,36 @@ The manual way:
 5. Store a repository's credential (secret on stdin only): `python -m app.cli credentials set <repositoryId> < secret.txt`.
 6. Serve: `python -m app`. Ask with a Gaia token: `GET /facts?subject=Contact`, `POST /validate`, or the MCP tools at `/mcp`.
 
+## Deployment
+Merging a PR into `main` (or Actions → Run workflow on `main`) runs `.github/workflows/cd-ovh.yml`:
+1. Builds the Dockerfile's `serve` target and pushes `ghcr.io/projects4me/mnemosyne:sha-<commit>`, `:<source branch>`
+   and `:latest`. The release runs the immutable `sha-<commit>` tag, so a rolled-back release runs the old image again.
+2. Copies the chart in `helm/` over the server folder `OVH_MNEMOSYNE_HELM_PATH` (its `templates/` cleared first). Change
+   the chart and `helm/values-dev.yaml` here, never on the server.
+3. Writes the k8s Secret `mnemosyne-cd-secrets` from GitHub secrets (with the database password also
+   percent-encoded, for the database URL the chart builds), then runs `helm upgrade --install mnemosyne . -f values-dev.yaml --wait --atomic`.
+
+The image migrates on start (`alembic upgrade head`) and `--atomic` rolls back the pods, not the schema: a migration
+must keep working with the previous release's code (add first, remove in a later release).
+
+The chart runs one Mnemosyne pod (port 8000, `/health` probes, a volume at `/data` for the mirrors and the sealed Gaia
+credential) and its own `pgvector/pgvector:pg16` Postgres (`mnemosyne-db:5432`, its own volume), with an ingress at
+`mnemosyne.projects4.me`. Both volumes are kept when the release is uninstalled.
+
+GitHub secrets (repository): `OVH_MNEMOSYNE_HELM_PATH`; `MNEMOSYNE_DB_PASSWORD` (written as `POSTGRES_PASSWORD`;
+Postgres takes it only when it first creates the database, so changing it later also needs `ALTER USER` in the
+database); `MNEMOSYNE_CREDENTIAL_KEYS` and `MNEMOSYNE_CREDENTIAL_KEY_ID`; optional `MNEMOSYNE_GAIA_ENROLLMENT_TOKEN`.
+Organization: `OVH_HOST`, `OVH_USERNAME`, `OVH_KEY`, `OVH_PORT`, `KUBECONFIG_PATH`.
+
+After the first deploy:
+- Enrollment: with an enrollment token Mnemosyne is approved at once; without one, its log shows a user code for an admin
+  to approve in Gaia under Settings > Services. `GET /health` shows `gaiaIdentity: ready` once it is enrolled.
+- Database password: Postgres keeps the password of its first start, even from a failed first install (the volume
+  is kept). If `MNEMOSYNE_DB_PASSWORD` changes afterwards, run `ALTER USER postgres PASSWORD '…'` in the `mnemosyne-db`
+  pod, or, while the database holds nothing yet, delete the `mnemosyne-db` PersistentVolumeClaim and deploy again.
+- Repository credentials: `kubectl exec -i deploy/mnemosyne -- python -m app.cli credentials set <repositoryId> < secret.txt`
+  (the secret on stdin only).
+
 ## Acceptance scenario (v1)
 `tests/acceptance/test_v1.py` runs it with everything real except Gaia (a fake gateway):
 1. A temporary git repository holding the frozen Gaia corpus (`tests/corpus`) is registered in the fake Gaia; its
